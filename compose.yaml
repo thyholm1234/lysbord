@@ -1,0 +1,18 @@
+services:
+  lysbord:
+    build: .
+    image: lysbord
+    restart: unless-stopped
+    ports:
+      - "${LYSBORD_PORT:-8080}:8080"
+    read_only: true
+    tmpfs: [/data, /config, /tmp]
+    cap_drop: [ALL]
+    # the caddy program carries this file capability and does not start without it
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 1m
+      timeout: 5s
+      start_period: 5s

@@ -1,0 +1,26 @@
+[package]
+name = "lysbord-camera"
+version = "1.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "RAW files through LightCraft's decoder, camera profiles and base tone, in the browser"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lightcraft-engine = { git = "https://github.com/storytold/lightcraft", tag = "v0.24.0", default-features = false }
+lightcraft-raw = { git = "https://github.com/storytold/lightcraft", tag = "v0.24.0" }
+lightcraft-meta = { git = "https://github.com/storytold/lightcraft", tag = "v0.24.0" }
+lightcraft-pipeline = { git = "https://github.com/storytold/lightcraft", tag = "v0.24.0" }
+lightcraft-develop = { git = "https://github.com/storytold/lightcraft", tag = "v0.24.0" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

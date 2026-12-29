@@ -1,0 +1,373 @@
+[
+{
+"model": "Canon EOS 5D Mark II",
+"name": "Canon EOS 5D Mark II",
+"file": "Canon EOS 5D Mark II.dcp",
+"profile": "dcp:canon-eos-5d-mark-ii-canon-eos-5d-mark-ii",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "CANON EOS 5D MARK IV",
+"name": "Canon EOS 5D Mark IV",
+"file": "Canon EOS 5D Mark IV.dcp",
+"profile": "dcp:canon-eos-5d-mark-iv-canon-eos-5d-mark-iv",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS 800D",
+"name": "Canon EOS 800D",
+"file": "CANON EOS 800D.dcp",
+"profile": "dcp:canon-eos-800d-canon-eos-800d",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS M50",
+"name": "Canon EOS M50",
+"file": "CANON EOS M50.dcp",
+"profile": "dcp:canon-eos-m50-canon-eos-m50",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS M6 MARK II",
+"name": "Canon EOS M6 Mark II",
+"file": "Canon EOS M6 Mark II.dcp",
+"profile": "dcp:canon-eos-m6-mark-ii-canon-eos-m6-mark-ii",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS R",
+"name": "Canon EOS R",
+"file": "Canon EOS R.dcp",
+"profile": "dcp:canon-eos-r-canon-eos-r",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS R5",
+"name": "Canon EOS R5",
+"file": "Canon EOS R5.dcp",
+"profile": "dcp:canon-eos-r5-canon-eos-r5",
+"licence": "public domain"
+},
+{
+"model": "CANON EOS R6",
+"name": "Canon EOS R6",
+"file": "Canon EOS R6.dcp",
+"profile": "dcp:canon-eos-r6-canon-eos-r6",
+"licence": "public domain"
+},
+{
+"model": "Canon EOS R8",
+"name": "Canon EOS R8",
+"file": "Canon EOS R8.dcp",
+"profile": "dcp:canon-eos-r8-canon-eos-r8",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "Canon EOS RP",
+"name": "Canon EOS RP",
+"file": "Canon EOS RP.dcp",
+"profile": "dcp:canon-eos-rp-canon-eos-rp",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "CANON EOS REBEL SL3",
+"name": "Canon EOS Rebel SL3",
+"file": "CANON EOS 250D.dcp",
+"profile": "dcp:canon-eos-rebel-sl3-canon-eos-250d",
+"licence": "public domain"
+},
+{
+"model": "Canon EOS-1D X Mark III",
+"name": "Canon EOS-1D X Mark III",
+"file": "Canon EOS-1D X Mark III.dcp",
+"profile": "dcp:canon-eos-1d-x-mark-iii-canon-eos-1d-x-mark-iii",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "Canon EOS-1Ds Mark II",
+"name": "Canon EOS-1Ds Mark II",
+"file": "Canon EOS-1Ds Mark II.dcp",
+"profile": "dcp:canon-eos-1ds-mark-ii-canon-eos-1ds-mark-ii",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "CANON POWERSHOT G1 X MARK II",
+"name": "Canon PowerShot G1 X Mark II",
+"file": "Canon PowerShot G1 X Mark II.dcp",
+"profile": "dcp:canon-powershot-g1-x-mark-ii-canon-powershot-g1-x-mark-ii",
+"licence": "public domain"
+},
+{
+"model": "CANON POWERSHOT G5 X MARK II",
+"name": "Canon PowerShot G5 X Mark II",
+"file": "CANON POWERSHOT G5 X MARK II.dcp",
+"profile": "dcp:canon-powershot-g5-x-mark-ii-canon-powershot-g5-x-mark-ii",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-A5",
+"name": "Fujifilm X-A5",
+"file": "FUJIFILM X-A5.dcp",
+"profile": "dcp:fujifilm-x-a5-fujifilm-x-a5",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-A7",
+"name": "Fujifilm X-A7",
+"file": "FUJIFILM X-A7.dcp",
+"profile": "dcp:fujifilm-x-a7-fujifilm-x-a7",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-E3",
+"name": "Fujifilm X-E3",
+"file": "FUJIFILM X-E3.dcp",
+"profile": "dcp:fujifilm-x-e3-fujifilm-x-e3",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-H1",
+"name": "Fujifilm X-H1",
+"file": "FUJIFILM X-H1.dcp",
+"profile": "dcp:fujifilm-x-h1-fujifilm-x-h1",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-PRO3",
+"name": "Fujifilm X-PRO3",
+"file": "FUJIFILM X-Pro3.dcp",
+"profile": "dcp:fujifilm-x-pro3-fujifilm-x-pro3",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-S10",
+"name": "Fujifilm X-S10",
+"file": "FUJIFILM X-S10.dcp",
+"profile": "dcp:fujifilm-x-s10-fujifilm-x-s10",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-T3",
+"name": "Fujifilm X-T3",
+"file": "FUJIFILM X-T3.dcp",
+"profile": "dcp:fujifilm-x-t3-fujifilm-x-t3",
+"licence": "public domain"
+},
+{
+"model": "FUJIFILM X-T4",
+"name": "Fujifilm X-T4",
+"file": "FUJIFILM X-T4.dcp",
+"profile": "dcp:fujifilm-x-t4-fujifilm-x-t4",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "NIKON D3300",
+"name": "Nikon D3300",
+"file": "NIKON D3300.dcp",
+"profile": "dcp:nikon-d3300-nikon-d3300",
+"licence": "public domain"
+},
+{
+"model": "NIKON D500",
+"name": "Nikon D500",
+"file": "NIKON D500.dcp",
+"profile": "dcp:nikon-d500-nikon-d500",
+"licence": "public domain"
+},
+{
+"model": "NIKON D5300",
+"name": "Nikon D5300",
+"file": "NIKON D5300.dcp",
+"profile": "dcp:nikon-d5300-nikon-d5300",
+"licence": "public domain"
+},
+{
+"model": "NIKON D610",
+"name": "Nikon D610",
+"file": "NIKON D610.dcp",
+"profile": "dcp:nikon-d610-nikon-d610",
+"licence": "public domain"
+},
+{
+"model": "NIKON D7100",
+"name": "Nikon D7100",
+"file": "NIKON D7100.dcp",
+"profile": "dcp:nikon-d7100-nikon-d7100",
+"licence": "public domain"
+},
+{
+"model": "NIKON D7500",
+"name": "Nikon D7500",
+"file": "NIKON D7500.dcp",
+"profile": "dcp:nikon-d7500-nikon-d7500",
+"licence": "public domain"
+},
+{
+"model": "NIKON D800",
+"name": "Nikon D800",
+"file": "NIKON D800.dcp",
+"profile": "dcp:nikon-d800-nikon-d800",
+"licence": "public domain"
+},
+{
+"model": "NIKON D850",
+"name": "Nikon D850",
+"file": "NIKON D850.dcp",
+"profile": "dcp:nikon-d850-nikon-d850",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 5",
+"name": "Nikon Z 5",
+"file": "NIKON Z 5.dcp",
+"profile": "dcp:nikon-z-5-nikon-z-5",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 50",
+"name": "Nikon Z 50",
+"file": "NIKON Z 50.dcp",
+"profile": "dcp:nikon-z-50-nikon-z-50",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 6",
+"name": "Nikon Z 6",
+"file": "NIKON Z 6.dcp",
+"profile": "dcp:nikon-z-6-nikon-z-6",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 6_2",
+"name": "Nikon Z 6_2",
+"file": "NIKON Z 6_2.dcp",
+"profile": "dcp:nikon-z-6-2-nikon-z-6-2",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 7",
+"name": "Nikon Z 7",
+"file": "NIKON Z 7.dcp",
+"profile": "dcp:nikon-z-7-nikon-z-7",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 8",
+"name": "Nikon Z 8",
+"file": "NIKON Z 8.dcp",
+"profile": "dcp:nikon-z-8-nikon-z-8",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z 9",
+"name": "Nikon Z 9",
+"file": "NIKON Z 9.dcp",
+"profile": "dcp:nikon-z-9-nikon-z-9",
+"licence": "public domain"
+},
+{
+"model": "NIKON Z F",
+"name": "Nikon Z F",
+"file": "NIKON Z F.dcp",
+"profile": "dcp:nikon-z-f-nikon-z-f",
+"licence": "public domain"
+},
+{
+"model": "OLYMPUS E-M1",
+"name": "Olympus E-M1",
+"file": "OLYMPUS E-M1.dcp",
+"profile": "dcp:olympus-e-m1-olympus-e-m1",
+"licence": "public domain"
+},
+{
+"model": "OLYMPUS E-M5MARKII",
+"name": "Olympus E-M5MARKII",
+"file": "OLYMPUS E-M5MarkII.dcp",
+"profile": "dcp:olympus-e-m5markii-olympus-e-m5markii",
+"licence": "public domain"
+},
+{
+"model": "PANASONIC DC-S5M2",
+"name": "Panasonic DC-S5M2",
+"file": "PANASONIC DC-S5M2.dcp",
+"profile": "dcp:panasonic-dc-s5m2-panasonic-dc-s5m2",
+"licence": "public domain"
+},
+{
+"model": "PANASONIC DMC-LX100",
+"name": "Panasonic DMC-LX100",
+"file": "PANASONIC DMC-LX100.dcp",
+"profile": "dcp:panasonic-dmc-lx100-panasonic-dmc-lx100",
+"licence": "public domain"
+},
+{
+"model": "PENTAX K-50",
+"name": "Pentax K-50",
+"file": "PENTAX K-50.dcp",
+"profile": "dcp:pentax-k-50-pentax-k-50",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-6400",
+"name": "Sony A6400 (ILCE-6400)",
+"file": "SONY ILCE-6400.dcp",
+"profile": "dcp:sony-ilce-6400-sony-ilce-6400",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-6600",
+"name": "Sony A6600 (ILCE-6600)",
+"file": "SONY ILCE-6600.dcp",
+"profile": "dcp:sony-ilce-6600-sony-ilce-6600",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-7",
+"name": "Sony A7 (ILCE-7)",
+"file": "SONY ILCE-7.dcp",
+"profile": "dcp:sony-ilce-7-sony-ilce-7",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-7M4",
+"name": "Sony A7 IV (ILCE-7M4)",
+"file": "SONY ILCE-7M4.dcp",
+"profile": "dcp:sony-ilce-7m4-sony-ilce-7m4",
+"licence": "RawTherapee CC0"
+},
+{
+"model": "SONY ILCE-7C",
+"name": "Sony A7C (ILCE-7C)",
+"file": "SONY ILCE-7C.dcp",
+"profile": "dcp:sony-ilce-7c-sony-ilce-7c",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-7RM4",
+"name": "Sony A7R IV (ILCE-7RM4)",
+"file": "SONY ILCE-7RM4.dcp",
+"profile": "dcp:sony-ilce-7rm4-sony-ilce-7rm4",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-7SM3",
+"name": "Sony A7S III (ILCE-7SM3)",
+"file": "SONY ILCE-7SM3.dcp",
+"profile": "dcp:sony-ilce-7sm3-sony-ilce-7sm3",
+"licence": "public domain"
+},
+{
+"model": "SONY ILCE-9",
+"name": "Sony A9 (ILCE-9)",
+"file": "SONY ILCE-9.dcp",
+"profile": "dcp:sony-ilce-9-sony-ilce-9",
+"licence": "public domain"
+},
+{
+"model": "SONY DSC-RX100M6",
+"name": "Sony DSC-RX100M6",
+"file": "SONY DSC-RX100M6.dcp",
+"profile": "dcp:sony-dsc-rx100m6-sony-dsc-rx100m6",
+"licence": "public domain"
+}
+]

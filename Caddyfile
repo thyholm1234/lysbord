@@ -1,0 +1,35 @@
+{
+	admin off
+}
+
+# :8080 is plain HTTP. Set LYSBORD_SITE to a domain name to let Caddy fetch a certificate and serve HTTPS itself.
+{$LYSBORD_SITE::8080} {
+	root * /srv
+	encode {
+		zstd
+		gzip
+		match {
+			header Content-Type text/*
+			header Content-Type application/javascript*
+			header Content-Type application/json*
+			header Content-Type application/manifest+json*
+			header Content-Type application/wasm*
+			header Content-Type image/svg+xml*
+		}
+	}
+
+	header {
+		# connect-src 'self': the page can only talk to this server, and the server only hands out files
+		Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Resource-Policy same-origin
+		-Server
+	}
+	# files are checked again on every visit (a 304 when unchanged), so an update shows at once
+	header Cache-Control "no-cache"
+
+	file_server
+}

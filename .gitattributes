@@ -1,0 +1,4 @@
+*.wasm binary
+*.dcp binary
+*.gz binary
+*.f32 binary

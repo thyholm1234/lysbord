@@ -1,0 +1,323 @@
+import { createGpu } from './gpu.js';
+import { spawn } from './worker.js';
+import { fileName, lcpreset, save, zip } from './export.js';
+import * as store from './store.js';
+
+const $ = id => document.getElementById(id);
+const here = p => new URL(p, import.meta.url);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const pct = v => `${(Math.floor(v * 10) / 10).toLocaleString('da-DK', { maximumFractionDigits: 1 })} %`;
+const RAW = /\.(arw|cr2|cr3|nef|nrw|raf|rw2|orf|dng|pef|srw|sr2|3fr|iiq|rwl)$/i;
+const THUMB = 25, FULL = 49;                       // points per axis of the colour tables
+
+const engine = spawn(here('engine-worker.js'));    // previews and exports
+let fitter = null, cameraWorker = null, gpu;       // started when first needed
+
+/* A look: {id, name, group, src, settings, match}; a film: {key, title, sub, kind, looks: [look]}. */
+let library = [], mine = [], cameras = [], camera = null;
+let photo = null;                                  // {name, big, small, rgb, own, raw}
+let tab = 'library', current = null;
+const picked = new Map(), cards = new Map(), tables = new Map();
+
+/* ---------- colour tables ---------- */
+const table = (key, make, n) => {
+  if (!tables.has(key)) tables.set(key, make().then(d => gpu.lut(d, n)).catch(e => { tables.delete(key); throw e; }));
+  return tables.get(key);
+};
+const presetTable = (l, n) => table(`${l.id}|p${n}`, () => engine.ask('bakePreset', { settings: l.settings, n }), n);
+const lutTable = (l, n) => table(`${l.id}|l${n}`, () => engine.ask('bakeLut', { src: l.src, n }), n);
+const lookTable = (l, n) => l.settings ? presetTable(l, n) : lutTable(l, n);
+function forget(l) { for (const [k, t] of tables) if (k.startsWith(l.id + '|')) { t.then(x => gpu.free(x), () => {}); tables.delete(k); } }
+
+/* ---------- photo ---------- */
+async function scaled(src, edge) {
+  const w = src.width, h = src.height, k = Math.min(1, edge / Math.max(w, h));
+  return createImageBitmap(src, { resizeWidth: Math.max(1, Math.round(w * k)), resizeHeight: Math.max(1, Math.round(h * k)), resizeQuality: 'high' });
+}
+function pixels(bitmap) {
+  const c = new OffscreenCanvas(bitmap.width, bitmap.height), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(bitmap, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height).data, o = new Uint8Array(d.length / 4 * 3);
+  for (let i = 0, k = 0; i < d.length; i += 4) { o[k++] = d[i]; o[k++] = d[i + 1]; o[k++] = d[i + 2]; }
+  return o;
+}
+async function usePhoto(source, name, own, raw = false) {
+  const [big, small, tiny] = await Promise.all([scaled(source, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(source, 640), scaled(source, 360)]);
+  if (photo) { gpu.free(photo.tBig); gpu.free(photo.tSmall); }
+  photo = { name, own, raw, w: big.width, h: big.height, big, small, tBig: gpu.photo(big), tSmall: gpu.photo(small), rgb: pixels(tiny) };
+  const c = $('photoThumb'), k = Math.max(c.width / small.width, c.height / small.height);
+  c.getContext('2d').drawImage(small, (c.width - small.width * k) / 2, (c.height - small.height * k) / 2, small.width * k, small.height * k);
+  for (const card of cards.values()) card.dirty = true;
+  paintVisible(); if (current) { drawBig(); showMatch(); }
+}
+async function openPhoto(file) {
+  const say = t => { $('photoMsg').textContent = t; };
+  try {
+    if (RAW.test(file.name)) {
+      say('Åbner RAW-filen …');
+      cameraWorker ??= spawn(here('camera-worker.js'));
+      const bytes = await file.arrayBuffer(), model = await cameraWorker.ask('open', { bytes }, { transfer: [bytes] });
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), hit = cameras.find(c => norm(c.model) === norm(model) || norm(model).endsWith(norm(c.model.replace(/^\S+ /, ''))) && norm(model).startsWith(norm(c.model.split(' ')[0])));
+      setCamera(hit, false);                       // (none for a camera without a profile here: another camera's would be wrong)
+      photoRaw = file.name; await develop();
+      const shown = model.replace(/ CORPORATION/i, '').replace(/^(\S+) \1/i, '$1');
+      say(hit ? `Kameraet er en ${hit.name}. Den neutrale profil er lagt under looket.` : `${shown || 'Kameraet'} har ingen profil her, så LightCrafts standardfarver bruges.`);
+    } else {
+      say('Åbner fotoet …'); const b = await createImageBitmap(file);
+      photoRaw = null; await usePhoto(b, file.name, true); b.close(); say('');
+      $('photo').close();
+    }
+  } catch (e) { console.warn(e); say(RAW.test(file.name) ? 'RAW-filen kunne ikke læses. Prøv en JPEG fra LightCraft.' : 'Filen kunne ikke læses som et billede.'); }
+}
+let photoRaw = null;
+async function develop() {
+  const dcp = camera ? await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer() : null;
+  const d = await cameraWorker.ask('develop', { dcp, edge: gpu.slow ? 1200 : 2000 });
+  await usePhoto(await createImageBitmap(new ImageData(d.rgba, d.width, d.height)), photoRaw, true, true);
+}
+async function setCamera(c, redo = true) {
+  camera = c ?? null; $('camera').value = c?.model ?? ''; $('getCam').hidden = !c;
+  $('camNote').textContent = c ? 'Profilen følger med, når du henter presets. Den bruges på RAW-filer, før filmlooket lægges på. LUT-filer kan ikke indeholde den.' : 'Vælg dit kamera, så følger en neutral farveprofil med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.';
+  try { localStorage.camera = c?.model ?? ''; } catch { /* private mode */ }
+  if (redo && photoRaw) { $('photoMsg').textContent = 'Fremkalder igen …'; await develop(); $('photoMsg').textContent = ''; }
+}
+
+/* ---------- cards ---------- */
+const seen = new IntersectionObserver(es => { for (const e of es) { const c = cards.get(e.target.dataset.key); if (c) { c.visible = e.isIntersecting; } } paintVisible(); }, { rootMargin: '300px' });
+let painting = false;
+async function paintVisible() {
+  if (painting || !photo) return; painting = true;
+  try {
+    for (;;) {
+      const c = [...cards.values()].find(c => c.visible && c.dirty && !c.failed); if (!c) break;
+      c.dirty = false; const l = c.film.looks[c.film.at ?? 0];
+      try {
+        const t = await lookTable(l, THUMB), cv = c.canvas, r = Math.min(2, devicePixelRatio), w = Math.round((cv.clientWidth || 290) * r), h = Math.round(w * 2 / 3);
+        const a = photo.w / photo.h, k = 1.5 / a, uv = k < 1 ? [(1 - k) / 2, 0, k, 1] : [0, (1 - 1 / k) * .35, 1, 1 / k];
+        gpu.draw(w, h, photo.tSmall, null, t, 0, uv);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        cv.getContext('2d').drawImage(gpu.canvas, 0, 0);
+      } catch (e) { console.warn(e); c.failed = true; }
+    }
+  } finally { painting = false; }
+}
+function card(film) {
+  const canvas = el('canvas', { width: 480, height: 320 }), name = el('b', { textContent: film.title }), sub = el('small');
+  const open = el('button', { type: 'button', className: 'card' }, canvas, name, sub);
+  const tick = el('button', { type: 'button', className: 'tick' });
+  const li = el('li', {}, open, tick); li.dataset.key = film.key;
+  const c = { film, li, canvas, tick, visible: false, dirty: true };
+  c.label = () => {
+    const l = film.looks[film.at ?? 0], on = picked.has(l.id);
+    sub.textContent = l.busy != null ? 'Regner preset …' : l.failed ? 'Kunne ikke omregnes' : film.sub(l);
+    tick.setAttribute('aria-pressed', on); tick.setAttribute('aria-label', `Vælg ${l.name}`); tick.hidden = !l.settings;
+    let p = open.querySelector('progress');
+    if (l.busy != null) { p ??= open.appendChild(el('progress', { max: 1 })); p.value = l.busy; } else p?.remove();
+  };
+  open.addEventListener('click', () => show(film));
+  tick.addEventListener('click', () => pick(film.looks[film.at ?? 0]));
+  c.label(); return c;
+}
+function list() {
+  const q = $('q').value.trim().toLowerCase(), kind = new FormData($('filter')).get('kind');
+  const films = tab === 'mine' ? mine : library.filter(f => (!kind || f.kind === kind) && (!q || q.split(/\s+/).every(w => f.search.includes(w))));
+  const old = new Set(cards.keys());
+  const nodes = films.map(f => { old.delete(f.key); if (!cards.has(f.key)) { const c = card(f); cards.set(f.key, c); seen.observe(c.li); } return cards.get(f.key).li; });
+  for (const k of old) cards.get(k).visible = false;
+  $('grid').replaceChildren(...nodes);
+  $('none').hidden = films.length > 0;
+  $('none').textContent = tab === 'mine' ? 'Du har ikke tilføjet nogen LUT\'er endnu.' : 'Ingen film passer til søgningen.';
+}
+function pick(l) {
+  picked.has(l.id) ? picked.delete(l.id) : picked.set(l.id, l);
+  $('tray').hidden = !picked.size; $('count').textContent = `${picked.size} valgt`;
+  for (const c of cards.values()) c.label();
+  if (current) $('pick').setAttribute('aria-pressed', picked.has(look().id)), $('pick').textContent = picked.has(look().id) ? 'Valgt til samlet hentning' : 'Vælg til samlet hentning';
+}
+
+/* ---------- one look ---------- */
+const look = () => current.looks[current.at ?? 0];
+function show(film) {
+  current = film; fill(); $('look').showModal(); fit(); drawBig();
+}
+function fill() {
+  const l = look();
+  $('lookName').textContent = current.title;
+  $('lookMeta').textContent = current.meta;
+  $('papers').hidden = current.looks.length < 2;
+  $('papers').lastElementChild.replaceChildren(...current.looks.map((x, i) => {
+    const b = el('button', { type: 'button', textContent: x.paper ?? 'Selve filmen' }); b.setAttribute('aria-pressed', i === (current.at ?? 0));
+    b.addEventListener('click', () => { current.at = i; const c = cards.get(current.key); if (c) { c.dirty = true; c.label(); paintVisible(); } fill(); drawBig(); });
+    return b;
+  }));
+  $('getPreset').disabled = !l.settings; $('pick').disabled = !l.settings;
+  $('del').hidden = !current.own;
+  $('pick').setAttribute('aria-pressed', picked.has(l.id)); $('pick').textContent = picked.has(l.id) ? 'Valgt til samlet hentning' : 'Vælg til samlet hentning';
+  showMatch();
+}
+async function showMatch() {
+  const l = look(), p = photo; $('refit').hidden = true;
+  if (l.busy != null) { $('match').textContent = `Regner preset, ${Math.round(l.busy * 100)} %`; return; }
+  if (!l.settings) { $('match').textContent = l.failed ? 'LUT\'en kunne ikke regnes om til et preset.' : 'Venter på at blive regnet om.'; return; }
+  $('match').textContent = `Presettet matcher LUT'en ${pct(l.match)} på typiske fotos.`;
+  if (!p?.own) return;
+  try {
+    const s = await engine.ask('score', { src: l.src, settings: l.settings, rgb: p.rgb });
+    if (current && look() === l && photo === p) { $('match').textContent = `Presettet matcher LUT'en ${pct(s)} på dit foto.`; $('refit').hidden = s >= 99 || l.fitted === p; }
+  } catch (e) { console.warn(e); }
+}
+function fit() {
+  if (!photo || !$('look').open) return;
+  const v = $('view'), k = Math.min(v.clientWidth / photo.w, v.clientHeight / photo.h), w = Math.floor(photo.w * k), h = Math.floor(photo.h * k), s = $('split');
+  Object.assign($('big').style, { width: `${w}px`, height: `${h}px` });
+  Object.assign(s.style, { width: `${w + 44}px`, height: `${h}px`, left: `${(v.clientWidth - w) / 2 - 22}px`, top: `${(v.clientHeight - h) / 2}px` });
+}
+let frame = 0;
+function drawBig() { cancelAnimationFrame(frame); frame = requestAnimationFrame(drawNow); }
+async function drawNow() {
+  if (!current || !photo) return;
+  const l = look(), p = photo, vs = $('vsLut').checked, c = $('big');
+  $('tagL').textContent = vs ? 'LUT' : 'Før'; document.querySelector('.tag.r').textContent = l.settings ? 'Preset' : 'LUT';
+  try {
+    const [b, a] = await Promise.all([lookTable(l, FULL), vs ? lutTable(l, FULL) : null]);
+    if (!current || look() !== l || photo !== p) return;
+    const r = Math.min(devicePixelRatio, 2) * (gpu.slow ? .5 : 1), w = Math.max(1, Math.min(p.w, Math.round((c.clientWidth || p.w) * r))), h = Math.max(1, Math.round(w * p.h / p.w));
+    gpu.draw(w, h, p.tBig, a, b, $('split').value / 100);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    c.getContext('2d').drawImage(gpu.canvas, 0, 0);
+  } catch (e) { console.warn(e); $('match').textContent = 'Looket kunne ikke vises. Tjek forbindelsen, og prøv igen.'; }
+}
+
+/* ---------- own LUTs ---------- */
+function ownFilm(r) {
+  const l = { id: r.id, name: r.name, group: 'Mine LUT\'er', src: r.src, settings: r.settings, match: r.match, log: r.log };
+  return { key: r.id, own: true, title: r.name, kind: 'own', looks: [l], record: r, meta: r.log ? 'Ligner en LUT til LOG-video og passer næppe til almindelige fotos.' : 'Din egen LUT', sub: x => x.settings ? `Match ${pct(x.match)}` : 'Venter' };
+}
+const ERR = { nosize: 'der mangler en LUT-størrelse', hald: 'billedet er ikke en HaldCLUT', combined: 'filen blander 1D og 3D', size: 'LUT-størrelsen understøttes ikke', domain: 'værdiområdet er ugyldigt', row: 'der er en ugyldig linje' };
+async function addLuts(files) {
+  setTab('mine'); const bad = [];
+  for (const f of files) try {
+    let src;
+    if (/\.png$/i.test(f.name)) {
+      const b = await createImageBitmap(f, { colorSpaceConversion: 'none' }); if (b.width !== b.height) throw new Error('hald');
+      const x = new OffscreenCanvas(b.width, b.height).getContext('2d'); x.drawImage(b, 0, 0); src = { rgba: new Uint8Array(x.getImageData(0, 0, b.width, b.height).data.buffer), side: b.width };
+    } else src = { text: await f.text() };
+    const { log } = await engine.ask('check', { src });
+    const r = { id: `own-${crypto.randomUUID?.() ?? Date.now() + '-' + Math.random().toString(36).slice(2)}`, name: f.name.replace(/\.[^.]+$/, '').replaceAll('_', ' '), src, log, at: Date.now() };
+    mine.unshift(ownFilm(r)); store.put(r);
+  } catch (e) { bad.push(`${f.name}: ${ERR[e.message] ?? (e.message.startsWith('count') ? 'antallet af værdier passer ikke med størrelsen' : 'filen kunne ikke læses')}.`); }
+  $('status').textContent = bad.join(' '); list(); fitNext();
+}
+let fitting = null;
+async function refit(film, l, rgb, p) {
+  fitting = film; l.busy = 0; const c = () => cards.get(film.key)?.label(), detail = () => current === film && look() === l && showMatch(); c(); detail();
+  fitter ??= spawn(here('engine-worker.js'));
+  try {
+    const r = await fitter.ask('fit', { src: l.src, photo: rgb }, { progress: v => { l.busy = v; c(); detail(); } });
+    forget(l); l.settings = r.settings; l.match = r.match; l.fitted = p;
+    if (film.own) { Object.assign(film.record, { settings: r.settings, match: r.match }); store.put(film.record); }
+  } catch (e) { if (e.message !== 'stop') { console.warn(e); l.failed = !l.settings; } }
+  l.busy = null; fitting = null; c();
+  const k = cards.get(film.key); if (k) k.dirty = true; paintVisible();
+  if (current === film) { fill(); drawBig(); }
+}
+async function fitNext() {
+  if (fitting) return;
+  for (;;) { const f = mine.find(f => !f.looks[0].settings && !f.looks[0].failed); if (!f) break; await refit(f, f.looks[0], photo?.own ? photo.rgb : new Uint8Array(), photo?.own ? photo : null); }
+}
+
+/* ---------- downloads ---------- */
+const files = async (looks, { presets = true, luts = true }) => {
+  const out = [];
+  if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera) });
+  if (presets && camera) out.push({ name: camera.file, data: new Uint8Array(await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer()) });
+  if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await engine.ask('text', { src: l.src, title: l.name }) });
+  return out;
+};
+async function busy(button, text, f) {
+  const old = button.textContent; button.disabled = true; button.textContent = text;
+  try { await f(); } catch (e) { console.warn(e); button.textContent = 'Kunne ikke hentes'; await new Promise(r => setTimeout(r, 1800)); }
+  button.disabled = false; button.textContent = old;
+}
+$('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => {
+  const l = look();
+  camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l]));
+}));
+$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await engine.ask('text', { src: l.src, title: l.name })); }));
+$('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
+$('getCam').addEventListener('click', async () => save(camera.file, await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).blob()));
+
+/* ---------- wiring ---------- */
+function setTab(t) {
+  tab = t; for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.tab === t);
+  $('filter').hidden = t === 'mine'; $('mineTop').hidden = t !== 'mine'; $('status').textContent = '';
+  list();
+}
+document.querySelector('nav').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.tab; if (t) setTab(t); });
+$('filter').addEventListener('input', list); $('filter').addEventListener('submit', e => e.preventDefault());
+$('clear').addEventListener('click', () => { for (const l of [...picked.values()]) pick(l); });
+$('photoBtn').addEventListener('click', () => { $('photoMsg').textContent = ''; $('photo').showModal(); });
+$('addPhoto').addEventListener('click', () => $('photoFile').click());
+$('photoFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) openPhoto(f); });
+$('addLut').addEventListener('click', () => $('lutFile').click());
+$('lutFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; addLuts(f); });
+$('camera').addEventListener('change', e => setCamera(cameras.find(c => c.model === e.target.value)).catch(x => { console.warn(x); $('photoMsg').textContent = 'Fotoet kunne ikke fremkaldes med profilen.'; }));
+$('split').addEventListener('input', drawBig); $('vsLut').addEventListener('change', drawBig);
+$('pick').addEventListener('click', () => pick(look()));
+$('refit').addEventListener('click', () => { if (fitting) { $('match').textContent = 'En anden LUT er ved at blive regnet om. Prøv igen om lidt.'; return; } refit(current, look(), photo.rgb, photo).then(fitNext); });
+$('del').addEventListener('click', () => {
+  const f = current; $('look').close(); mine = mine.filter(x => x !== f); if (picked.has(f.looks[0].id)) pick(f.looks[0]);
+  if (fitting === f) { fitter.stop(); fitter = null; } forget(f.looks[0]); store.remove(f.key); cards.get(f.key)?.li.remove(); cards.delete(f.key); list();
+});
+$('look').addEventListener('close', () => { current = null; });
+for (const d of document.querySelectorAll('dialog')) {
+  d.querySelector('[data-close]').addEventListener('click', () => d.close());
+  if (!('closedBy' in HTMLDialogElement.prototype)) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
+}
+new ResizeObserver(() => { fit(); if (current) drawBig(); }).observe($('view'));
+let depth = 0;
+addEventListener('dragenter', e => { if (e.dataTransfer?.types.includes('Files')) { depth++; document.body.classList.add('drop'); } });
+addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; document.body.classList.remove('drop'); } });
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', async e => {
+  e.preventDefault(); depth = 0; document.body.classList.remove('drop');
+  const luts = [], photos = [], hald = new Set([64, 125, 216, 343, 512, 729, 1000, 1331, 1728, 2197, 2744, 3375, 4096]);
+  for (const f of e.dataTransfer.files) {
+    if (/\.cube$/i.test(f.name)) luts.push(f);
+    else if (/\.png$/i.test(f.name)) { const b = await createImageBitmap(f).catch(() => null); (b && b.width === b.height && hald.has(b.width) ? luts : photos).push(f); b?.close(); } else photos.push(f);
+  }
+  if (photos.length) { if (RAW.test(photos[0].name) && !$('photo').open) $('photo').showModal(); await openPhoto(photos[0]); }
+  if (luts.length) addLuts(luts);
+});
+
+/* ---------- start ---------- */
+async function startGpu() {
+  gpu = await createGpu(new URLSearchParams(location.search).get('gpu'), async () => {
+    tables.clear(); await startGpu(); photo.tBig = gpu.photo(photo.big); photo.tSmall = gpu.photo(photo.small);
+    for (const c of cards.values()) c.dirty = true; paintVisible(); if (current) drawBig();
+  });
+  $('gpuName').textContent = gpu.name;
+}
+const json = async p => { const r = await fetch(here(p)); if (!r.ok) throw new Error(p); return r.json(); };
+try {
+  const [looks, presets, cams, own] = await Promise.all([json('../library/looks.json'), json('../library/presets.json'), json('../profiles/index.json'), store.all(), startGpu()]);
+  const KIND = { negative: 'Farvenegativ', slide: 'Diasfilm', cine: 'Biograffilm', bw: 'Sort-hvid' }, films = new Map();
+  for (const l of looks) {
+    if (!presets[l.id]) continue;
+    const sub = [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year].filter(Boolean).join(' · ');
+    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => x.paper ? `På ${x.paper}` : sub });
+    const f = films.get(l.film); f.looks.push({ id: l.id, name: l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, src: { lib: l.id }, ...presets[l.id] });
+    f.search = `${f.title} ${f.meta} ${f.looks.map(x => x.paper).join(' ')}`.toLowerCase();
+  }
+  for (const f of films.values()) f.at = Math.max(0, f.looks.findIndex(l => l.paper === 'Polymax Grade 2'));   // the normal grade
+  const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'Kodak Vision3 500T 5219'];
+  const rank = f => { const i = first.indexOf(f.key); return i < 0 ? 99 : i; };
+  library = [...films.values()].sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, 'da', { numeric: true }));
+  cameras = cams; $('camera').append(...cams.map(c => el('option', { value: c.model, textContent: c.name })));
+  mine = own.sort((a, b) => b.at - a.at).map(ownFilm);
+  let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }
+  if (saved) setCamera(cameras.find(c => c.model === saved), false);
+  list();
+  const img = await createImageBitmap(await (await fetch(here('../img/fyr.webp'))).blob());
+  await usePhoto(img, 'Fyrtårn', false); fitNext();
+} catch (e) { console.error(e); $('none').hidden = false; $('none').textContent = 'Lysbord kunne ikke starte. Genindlæs siden, eller prøv en nyere browser.'; }

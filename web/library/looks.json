@@ -1,0 +1,1892 @@
+[
+{
+"id": "agfa-vista-100-portra-endura",
+"film": "Agfa Vista 100",
+"print": "Portra Endura",
+"maker": "Agfa",
+"kind": "negative",
+"year": 2001,
+"iso": 100,
+"ev": 0.69
+},
+{
+"id": "agfa-vista-100-endura-premier",
+"film": "Agfa Vista 100",
+"print": "Endura Premier",
+"maker": "Agfa",
+"kind": "negative",
+"year": 2001,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "agfa-vista-100-supra-endura",
+"film": "Agfa Vista 100",
+"print": "Supra Endura",
+"maker": "Agfa",
+"kind": "negative",
+"year": 2001,
+"iso": 100,
+"ev": 0.7
+},
+{
+"id": "agfa-vista-100-fuji-crystal-archive",
+"film": "Agfa Vista 100",
+"print": "Fuji Crystal Archive",
+"maker": "Agfa",
+"kind": "negative",
+"year": 2001,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "agfa-vista-100-vision-2383",
+"film": "Agfa Vista 100",
+"print": "Vision 2383",
+"maker": "Agfa",
+"kind": "negative",
+"year": 2001,
+"iso": 100,
+"ev": 0.77
+},
+{
+"id": "fuji-c200-portra-endura",
+"film": "Fuji C200",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2017,
+"iso": 200,
+"ev": 0.69
+},
+{
+"id": "fuji-c200-endura-premier",
+"film": "Fuji C200",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2017,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "fuji-c200-supra-endura",
+"film": "Fuji C200",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2017,
+"iso": 200,
+"ev": 0.7
+},
+{
+"id": "fuji-c200-fuji-crystal-archive",
+"film": "Fuji C200",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2017,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "fuji-c200-vision-2383",
+"film": "Fuji C200",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2017,
+"iso": 200,
+"ev": 0.77
+},
+{
+"id": "fuji-eterna-500-vision-2383",
+"film": "Fuji Eterna 500",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.79
+},
+{
+"id": "fuji-eterna-500-vision-premier-2393",
+"film": "Fuji Eterna 500",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.75
+},
+{
+"id": "fuji-eterna-500-fuji-3513di",
+"film": "Fuji Eterna 500",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.67
+},
+{
+"id": "fuji-eterna-500-fuji-3523xd",
+"film": "Fuji Eterna 500",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.74
+},
+{
+"id": "fuji-eterna-500-portra-endura",
+"film": "Fuji Eterna 500",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.68
+},
+{
+"id": "fuji-eterna-500-vivid-vision-2383",
+"film": "Fuji Eterna 500 Vivid",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.78
+},
+{
+"id": "fuji-eterna-500-vivid-vision-premier-2393",
+"film": "Fuji Eterna 500 Vivid",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.75
+},
+{
+"id": "fuji-eterna-500-vivid-fuji-3513di",
+"film": "Fuji Eterna 500 Vivid",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.67
+},
+{
+"id": "fuji-eterna-500-vivid-fuji-3523xd",
+"film": "Fuji Eterna 500 Vivid",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.74
+},
+{
+"id": "fuji-eterna-500-vivid-portra-endura",
+"film": "Fuji Eterna 500 Vivid",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.68
+},
+{
+"id": "fuji-fp-100c",
+"film": "Fuji FP-100C",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": 2002,
+"iso": 128,
+"ev": -0.02
+},
+{
+"id": "fuji-instax-color",
+"film": "Fuji Instax color",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 1000,
+"ev": -0.15
+},
+{
+"id": "fuji-natura-1600-portra-endura",
+"film": "Fuji Natura 1600",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2003,
+"iso": 1600,
+"ev": 0.69
+},
+{
+"id": "fuji-natura-1600-endura-premier",
+"film": "Fuji Natura 1600",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2003,
+"iso": 1600,
+"ev": 0.68
+},
+{
+"id": "fuji-natura-1600-supra-endura",
+"film": "Fuji Natura 1600",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2003,
+"iso": 1600,
+"ev": 0.7
+},
+{
+"id": "fuji-natura-1600-fuji-crystal-archive",
+"film": "Fuji Natura 1600",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2003,
+"iso": 1600,
+"ev": 0.68
+},
+{
+"id": "fuji-natura-1600-vision-2383",
+"film": "Fuji Natura 1600",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2003,
+"iso": 1600,
+"ev": 0.77
+},
+{
+"id": "fuji-pro-160c-portra-endura",
+"film": "Fuji Pro 160C",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.69
+},
+{
+"id": "fuji-pro-160c-endura-premier",
+"film": "Fuji Pro 160C",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-160c-supra-endura",
+"film": "Fuji Pro 160C",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.7
+},
+{
+"id": "fuji-pro-160c-fuji-crystal-archive",
+"film": "Fuji Pro 160C",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-160c-vision-2383",
+"film": "Fuji Pro 160C",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.77
+},
+{
+"id": "fuji-pro-160s-portra-endura",
+"film": "Fuji Pro 160S",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-160s-endura-premier",
+"film": "Fuji Pro 160S",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-160s-supra-endura",
+"film": "Fuji Pro 160S",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.7
+},
+{
+"id": "fuji-pro-160s-fuji-crystal-archive",
+"film": "Fuji Pro 160S",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.67
+},
+{
+"id": "fuji-pro-160s-vision-2383",
+"film": "Fuji Pro 160S",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 160,
+"ev": 0.79
+},
+{
+"id": "fuji-pro-400h-portra-endura",
+"film": "Fuji Pro 400H",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-400h-endura-premier",
+"film": "Fuji Pro 400H",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "fuji-pro-400h-supra-endura",
+"film": "Fuji Pro 400H",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 400,
+"ev": 0.7
+},
+{
+"id": "fuji-pro-400h-fuji-crystal-archive",
+"film": "Fuji Pro 400H",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 400,
+"ev": 0.67
+},
+{
+"id": "fuji-pro-400h-vision-2383",
+"film": "Fuji Pro 400H",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2004,
+"iso": 400,
+"ev": 0.78
+},
+{
+"id": "fuji-provia-100f",
+"film": "Fuji Provia 100F",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": 2000,
+"iso": 100,
+"ev": 0.86
+},
+{
+"id": "fuji-provia-100f-ilfochrome",
+"film": "Fuji Provia 100F",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2000,
+"iso": 100,
+"ev": 0.76
+},
+{
+"id": "fuji-provia-100f-ektachrome-radiance-iii",
+"film": "Fuji Provia 100F",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2000,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "fuji-superia-reala-portra-endura",
+"film": "Fuji Superia Reala",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 100,
+"ev": 0.69
+},
+{
+"id": "fuji-superia-reala-endura-premier",
+"film": "Fuji Superia Reala",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "fuji-superia-reala-supra-endura",
+"film": "Fuji Superia Reala",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 100,
+"ev": 0.7
+},
+{
+"id": "fuji-superia-reala-fuji-crystal-archive",
+"film": "Fuji Superia Reala",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "fuji-superia-reala-vision-2383",
+"film": "Fuji Superia Reala",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 100,
+"ev": 0.77
+},
+{
+"id": "fuji-superia-x-tra-400-portra-endura",
+"film": "Fuji Superia X-Tra 400",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 400,
+"ev": 0.69
+},
+{
+"id": "fuji-superia-x-tra-400-endura-premier",
+"film": "Fuji Superia X-Tra 400",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "fuji-superia-x-tra-400-supra-endura",
+"film": "Fuji Superia X-Tra 400",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 400,
+"ev": 0.7
+},
+{
+"id": "fuji-superia-x-tra-400-fuji-crystal-archive",
+"film": "Fuji Superia X-Tra 400",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "fuji-superia-x-tra-400-vision-2383",
+"film": "Fuji Superia X-Tra 400",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 1998,
+"iso": 400,
+"ev": 0.77
+},
+{
+"id": "fuji-velvia-50",
+"film": "Fuji Velvia 50",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": 2007,
+"iso": 50,
+"ev": 0.8
+},
+{
+"id": "fuji-velvia-50-ilfochrome",
+"film": "Fuji Velvia 50",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2007,
+"iso": 50,
+"ev": 0.76
+},
+{
+"id": "fuji-velvia-50-ektachrome-radiance-iii",
+"film": "Fuji Velvia 50",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2007,
+"iso": 50,
+"ev": 0.68
+},
+{
+"id": "kodachrome-64",
+"film": "Kodachrome 64",
+"print": null,
+"maker": "Kodak",
+"kind": "slide",
+"year": 1974,
+"iso": 64,
+"ev": 0.79
+},
+{
+"id": "kodachrome-64-ilfochrome",
+"film": "Kodachrome 64",
+"print": "Ilfochrome",
+"maker": "Kodak",
+"kind": "slide",
+"year": 1974,
+"iso": 64,
+"ev": 0.76
+},
+{
+"id": "kodachrome-64-ektachrome-radiance-iii",
+"film": "Kodachrome 64",
+"print": "Ektachrome Radiance III",
+"maker": "Kodak",
+"kind": "slide",
+"year": 1974,
+"iso": 64,
+"ev": 0.68
+},
+{
+"id": "kodak-5222-polymax-grade-0",
+"film": "Kodak 5222",
+"print": "Polymax Grade 0",
+"maker": "Kodak",
+"kind": "bw",
+"year": 1959,
+"iso": 250,
+"ev": 1.64
+},
+{
+"id": "kodak-5222-polymax-grade-2",
+"film": "Kodak 5222",
+"print": "Polymax Grade 2",
+"maker": "Kodak",
+"kind": "bw",
+"year": 1959,
+"iso": 250,
+"ev": 1.49
+},
+{
+"id": "kodak-5222-polymax-grade-4",
+"film": "Kodak 5222",
+"print": "Polymax Grade 4",
+"maker": "Kodak",
+"kind": "bw",
+"year": 1959,
+"iso": 250,
+"ev": 1.16
+},
+{
+"id": "kodak-5222-kodak-2302",
+"film": "Kodak 5222",
+"print": "Kodak 2302",
+"maker": "Kodak",
+"kind": "bw",
+"year": 1959,
+"iso": 250,
+"ev": 1.61
+},
+{
+"id": "kodak-5247-kodak-5381",
+"film": "Kodak 5247",
+"print": "Kodak 5381",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.85
+},
+{
+"id": "kodak-5247-vision-2383",
+"film": "Kodak 5247",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.78
+},
+{
+"id": "kodak-5247-vision-premier-2393",
+"film": "Kodak 5247",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.75
+},
+{
+"id": "kodak-5247-fuji-3513di",
+"film": "Kodak 5247",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.67
+},
+{
+"id": "kodak-5247-fuji-3523xd",
+"film": "Kodak 5247",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.74
+},
+{
+"id": "kodak-5247-portra-endura",
+"film": "Kodak 5247",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1950,
+"iso": 16,
+"ev": 0.68
+},
+{
+"id": "kodak-5247-ii-kodak-5383",
+"film": "Kodak 5247 II",
+"print": "Kodak 5383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.69
+},
+{
+"id": "kodak-5247-ii-vision-2383",
+"film": "Kodak 5247 II",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.78
+},
+{
+"id": "kodak-5247-ii-vision-premier-2393",
+"film": "Kodak 5247 II",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.75
+},
+{
+"id": "kodak-5247-ii-fuji-3513di",
+"film": "Kodak 5247 II",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.67
+},
+{
+"id": "kodak-5247-ii-fuji-3523xd",
+"film": "Kodak 5247 II",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.74
+},
+{
+"id": "kodak-5247-ii-portra-endura",
+"film": "Kodak 5247 II",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1974,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "kodak-5248-kodak-5381",
+"film": "Kodak 5248",
+"print": "Kodak 5381",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.82
+},
+{
+"id": "kodak-5248-vision-2383",
+"film": "Kodak 5248",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.77
+},
+{
+"id": "kodak-5248-vision-premier-2393",
+"film": "Kodak 5248",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.74
+},
+{
+"id": "kodak-5248-fuji-3513di",
+"film": "Kodak 5248",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.67
+},
+{
+"id": "kodak-5248-fuji-3523xd",
+"film": "Kodak 5248",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.73
+},
+{
+"id": "kodak-5248-portra-endura",
+"film": "Kodak 5248",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1952,
+"iso": 25,
+"ev": 0.69
+},
+{
+"id": "kodak-5250-kodak-5381",
+"film": "Kodak 5250",
+"print": "Kodak 5381",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.84
+},
+{
+"id": "kodak-5250-vision-2383",
+"film": "Kodak 5250",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.78
+},
+{
+"id": "kodak-5250-vision-premier-2393",
+"film": "Kodak 5250",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.75
+},
+{
+"id": "kodak-5250-fuji-3513di",
+"film": "Kodak 5250",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.67
+},
+{
+"id": "kodak-5250-fuji-3523xd",
+"film": "Kodak 5250",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.74
+},
+{
+"id": "kodak-5250-portra-endura",
+"film": "Kodak 5250",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1959,
+"iso": 50,
+"ev": 0.68
+},
+{
+"id": "kodak-aerochrome-iii-infrared-film-1443",
+"film": "Kodak Aerochrome III Infrared Film 1443",
+"print": null,
+"maker": "Kodak",
+"kind": "slide",
+"year": 2001,
+"iso": 40,
+"ev": 0.92
+},
+{
+"id": "kodak-aerocolor-iv-2460-portra-endura",
+"film": "Kodak Aerocolor IV 2460",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2009,
+"iso": 125,
+"ev": 0.69
+},
+{
+"id": "kodak-aerocolor-iv-2460-endura-premier",
+"film": "Kodak Aerocolor IV 2460",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2009,
+"iso": 125,
+"ev": 0.68
+},
+{
+"id": "kodak-aerocolor-iv-2460-supra-endura",
+"film": "Kodak Aerocolor IV 2460",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2009,
+"iso": 125,
+"ev": 0.7
+},
+{
+"id": "kodak-aerocolor-iv-2460-fuji-crystal-archive",
+"film": "Kodak Aerocolor IV 2460",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2009,
+"iso": 125,
+"ev": 0.68
+},
+{
+"id": "kodak-aerocolor-iv-2460-vision-2383",
+"film": "Kodak Aerocolor IV 2460",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2009,
+"iso": 125,
+"ev": 0.77
+},
+{
+"id": "kodak-exr-100t-5248-kodak-exr-5386",
+"film": "Kodak EXR 100T 5248",
+"print": "Kodak EXR 5386",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.8
+},
+{
+"id": "kodak-exr-100t-5248-vision-2383",
+"film": "Kodak EXR 100T 5248",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.79
+},
+{
+"id": "kodak-exr-100t-5248-vision-premier-2393",
+"film": "Kodak EXR 100T 5248",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.75
+},
+{
+"id": "kodak-exr-100t-5248-fuji-3513di",
+"film": "Kodak EXR 100T 5248",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.67
+},
+{
+"id": "kodak-exr-100t-5248-fuji-3523xd",
+"film": "Kodak EXR 100T 5248",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.74
+},
+{
+"id": "kodak-exr-100t-5248-portra-endura",
+"film": "Kodak EXR 100T 5248",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "kodak-exr-200t-5293-kodak-5384",
+"film": "Kodak EXR 200T 5293",
+"print": "Kodak 5384",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.69
+},
+{
+"id": "kodak-exr-200t-5293-vision-2383",
+"film": "Kodak EXR 200T 5293",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.78
+},
+{
+"id": "kodak-exr-200t-5293-vision-premier-2393",
+"film": "Kodak EXR 200T 5293",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.75
+},
+{
+"id": "kodak-exr-200t-5293-fuji-3513di",
+"film": "Kodak EXR 200T 5293",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.67
+},
+{
+"id": "kodak-exr-200t-5293-fuji-3523xd",
+"film": "Kodak EXR 200T 5293",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.74
+},
+{
+"id": "kodak-exr-200t-5293-portra-endura",
+"film": "Kodak EXR 200T 5293",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1982,
+"iso": 250,
+"ev": 0.68
+},
+{
+"id": "kodak-ektachrome-100d",
+"film": "Kodak Ektachrome 100D",
+"print": null,
+"maker": "Kodak",
+"kind": "slide",
+"year": 2018,
+"iso": 100,
+"ev": 0.73
+},
+{
+"id": "kodak-ektachrome-100d-ilfochrome",
+"film": "Kodak Ektachrome 100D",
+"print": "Ilfochrome",
+"maker": "Kodak",
+"kind": "slide",
+"year": 2018,
+"iso": 100,
+"ev": 0.77
+},
+{
+"id": "kodak-ektachrome-100d-ektachrome-radiance-iii",
+"film": "Kodak Ektachrome 100D",
+"print": "Ektachrome Radiance III",
+"maker": "Kodak",
+"kind": "slide",
+"year": 2018,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "kodak-ektar-100-portra-endura",
+"film": "Kodak Ektar 100",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2008,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "kodak-ektar-100-endura-premier",
+"film": "Kodak Ektar 100",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2008,
+"iso": 100,
+"ev": 0.68
+},
+{
+"id": "kodak-ektar-100-supra-endura",
+"film": "Kodak Ektar 100",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2008,
+"iso": 100,
+"ev": 0.7
+},
+{
+"id": "kodak-ektar-100-fuji-crystal-archive",
+"film": "Kodak Ektar 100",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2008,
+"iso": 100,
+"ev": 0.67
+},
+{
+"id": "kodak-ektar-100-vision-2383",
+"film": "Kodak Ektar 100",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2008,
+"iso": 100,
+"ev": 0.78
+},
+{
+"id": "kodak-gold-200-portra-endura",
+"film": "Kodak Gold 200",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "kodak-gold-200-endura-premier",
+"film": "Kodak Gold 200",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "kodak-gold-200-supra-endura",
+"film": "Kodak Gold 200",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 200,
+"ev": 0.7
+},
+{
+"id": "kodak-gold-200-fuji-crystal-archive",
+"film": "Kodak Gold 200",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 200,
+"ev": 0.67
+},
+{
+"id": "kodak-gold-200-vision-2383",
+"film": "Kodak Gold 200",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 200,
+"ev": 0.78
+},
+{
+"id": "kodak-portra-160-portra-endura",
+"film": "Kodak Portra 160",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2011,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-160-endura-premier",
+"film": "Kodak Portra 160",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2011,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-160-supra-endura",
+"film": "Kodak Portra 160",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2011,
+"iso": 160,
+"ev": 0.7
+},
+{
+"id": "kodak-portra-160-fuji-crystal-archive",
+"film": "Kodak Portra 160",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2011,
+"iso": 160,
+"ev": 0.67
+},
+{
+"id": "kodak-portra-160-vision-2383",
+"film": "Kodak Portra 160",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2011,
+"iso": 160,
+"ev": 0.79
+},
+{
+"id": "kodak-portra-400-portra-endura",
+"film": "Kodak Portra 400",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2010,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-400-endura-premier",
+"film": "Kodak Portra 400",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2010,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-400-supra-endura",
+"film": "Kodak Portra 400",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2010,
+"iso": 400,
+"ev": 0.7
+},
+{
+"id": "kodak-portra-400-fuji-crystal-archive",
+"film": "Kodak Portra 400",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2010,
+"iso": 400,
+"ev": 0.67
+},
+{
+"id": "kodak-portra-400-vision-2383",
+"film": "Kodak Portra 400",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2010,
+"iso": 400,
+"ev": 0.79
+},
+{
+"id": "kodak-portra-800-portra-endura",
+"film": "Kodak Portra 800",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-endura-premier",
+"film": "Kodak Portra 800",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-supra-endura",
+"film": "Kodak Portra 800",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.7
+},
+{
+"id": "kodak-portra-800-fuji-crystal-archive",
+"film": "Kodak Portra 800",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.67
+},
+{
+"id": "kodak-portra-800-vision-2383",
+"film": "Kodak Portra 800",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.79
+},
+{
+"id": "kodak-portra-800-1600-portra-endura",
+"film": "Kodak Portra 800 @1600",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.69
+},
+{
+"id": "kodak-portra-800-1600-endura-premier",
+"film": "Kodak Portra 800 @1600",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-1600-supra-endura",
+"film": "Kodak Portra 800 @1600",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.7
+},
+{
+"id": "kodak-portra-800-1600-fuji-crystal-archive",
+"film": "Kodak Portra 800 @1600",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-1600-vision-2383",
+"film": "Kodak Portra 800 @1600",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.77
+},
+{
+"id": "kodak-portra-800-3200-portra-endura",
+"film": "Kodak Portra 800 @3200",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.69
+},
+{
+"id": "kodak-portra-800-3200-endura-premier",
+"film": "Kodak Portra 800 @3200",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-3200-supra-endura",
+"film": "Kodak Portra 800 @3200",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.7
+},
+{
+"id": "kodak-portra-800-3200-fuji-crystal-archive",
+"film": "Kodak Portra 800 @3200",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.68
+},
+{
+"id": "kodak-portra-800-3200-vision-2383",
+"film": "Kodak Portra 800 @3200",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1998,
+"iso": 800,
+"ev": 0.77
+},
+{
+"id": "kodak-tri-x-400-polymax-grade-0",
+"film": "Kodak Tri-X 400",
+"print": "Polymax Grade 0",
+"maker": "Kodak",
+"kind": "bw",
+"year": 2007,
+"iso": 400,
+"ev": 1.74
+},
+{
+"id": "kodak-tri-x-400-polymax-grade-2",
+"film": "Kodak Tri-X 400",
+"print": "Polymax Grade 2",
+"maker": "Kodak",
+"kind": "bw",
+"year": 2007,
+"iso": 400,
+"ev": 1.57
+},
+{
+"id": "kodak-tri-x-400-polymax-grade-4",
+"film": "Kodak Tri-X 400",
+"print": "Polymax Grade 4",
+"maker": "Kodak",
+"kind": "bw",
+"year": 2007,
+"iso": 400,
+"ev": 1.22
+},
+{
+"id": "kodak-tri-x-400-kodak-2302",
+"film": "Kodak Tri-X 400",
+"print": "Kodak 2302",
+"maker": "Kodak",
+"kind": "bw",
+"year": 2007,
+"iso": 400,
+"ev": 1.71
+},
+{
+"id": "kodak-ultramax-400-portra-endura",
+"film": "Kodak Ultramax 400",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "kodak-ultramax-400-endura-premier",
+"film": "Kodak Ultramax 400",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 400,
+"ev": 0.68
+},
+{
+"id": "kodak-ultramax-400-supra-endura",
+"film": "Kodak Ultramax 400",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 400,
+"ev": 0.7
+},
+{
+"id": "kodak-ultramax-400-fuji-crystal-archive",
+"film": "Kodak Ultramax 400",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 400,
+"ev": 0.67
+},
+{
+"id": "kodak-ultramax-400-vision-2383",
+"film": "Kodak Ultramax 400",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 2007,
+"iso": 400,
+"ev": 0.79
+},
+{
+"id": "kodak-vericolor-iii-portra-endura",
+"film": "Kodak Vericolor III",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1983,
+"iso": 160,
+"ev": 0.69
+},
+{
+"id": "kodak-vericolor-iii-endura-premier",
+"film": "Kodak Vericolor III",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1983,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "kodak-vericolor-iii-supra-endura",
+"film": "Kodak Vericolor III",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1983,
+"iso": 160,
+"ev": 0.7
+},
+{
+"id": "kodak-vericolor-iii-fuji-crystal-archive",
+"film": "Kodak Vericolor III",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1983,
+"iso": 160,
+"ev": 0.68
+},
+{
+"id": "kodak-vericolor-iii-vision-2383",
+"film": "Kodak Vericolor III",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": 1983,
+"iso": 160,
+"ev": 0.77
+},
+{
+"id": "kodak-verita-200d-5206-vision-2383",
+"film": "Kodak Verita 200D 5206",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2026,
+"iso": 200,
+"ev": 0.79
+},
+{
+"id": "kodak-verita-200d-5206-vision-premier-2393",
+"film": "Kodak Verita 200D 5206",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2026,
+"iso": 200,
+"ev": 0.76
+},
+{
+"id": "kodak-verita-200d-5206-fuji-3513di",
+"film": "Kodak Verita 200D 5206",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2026,
+"iso": 200,
+"ev": 0.67
+},
+{
+"id": "kodak-verita-200d-5206-fuji-3523xd",
+"film": "Kodak Verita 200D 5206",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2026,
+"iso": 200,
+"ev": 0.74
+},
+{
+"id": "kodak-verita-200d-5206-portra-endura",
+"film": "Kodak Verita 200D 5206",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2026,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "kodak-vision-320t-5277-vision-2383",
+"film": "Kodak Vision 320T 5277",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 0.8
+},
+{
+"id": "kodak-vision-320t-5277-vision-premier-2393",
+"film": "Kodak Vision 320T 5277",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 0.76
+},
+{
+"id": "kodak-vision-320t-5277-fuji-3513di",
+"film": "Kodak Vision 320T 5277",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 0.66
+},
+{
+"id": "kodak-vision-320t-5277-fuji-3523xd",
+"film": "Kodak Vision 320T 5277",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 0.74
+},
+{
+"id": "kodak-vision-320t-5277-portra-endura",
+"film": "Kodak Vision 320T 5277",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 0.68
+},
+{
+"id": "kodak-vision3-200t-5213-vision-2383",
+"film": "Kodak Vision3 200T 5213",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2010,
+"iso": 200,
+"ev": 0.8
+},
+{
+"id": "kodak-vision3-200t-5213-vision-premier-2393",
+"film": "Kodak Vision3 200T 5213",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2010,
+"iso": 200,
+"ev": 0.76
+},
+{
+"id": "kodak-vision3-200t-5213-fuji-3513di",
+"film": "Kodak Vision3 200T 5213",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2010,
+"iso": 200,
+"ev": 0.66
+},
+{
+"id": "kodak-vision3-200t-5213-fuji-3523xd",
+"film": "Kodak Vision3 200T 5213",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2010,
+"iso": 200,
+"ev": 0.74
+},
+{
+"id": "kodak-vision3-200t-5213-portra-endura",
+"film": "Kodak Vision3 200T 5213",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2010,
+"iso": 200,
+"ev": 0.68
+},
+{
+"id": "kodak-vision3-250d-5207-vision-2383",
+"film": "Kodak Vision3 250D 5207",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 0.8
+},
+{
+"id": "kodak-vision3-250d-5207-vision-premier-2393",
+"film": "Kodak Vision3 250D 5207",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 0.76
+},
+{
+"id": "kodak-vision3-250d-5207-fuji-3513di",
+"film": "Kodak Vision3 250D 5207",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 0.66
+},
+{
+"id": "kodak-vision3-250d-5207-fuji-3523xd",
+"film": "Kodak Vision3 250D 5207",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 0.74
+},
+{
+"id": "kodak-vision3-250d-5207-portra-endura",
+"film": "Kodak Vision3 250D 5207",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 0.68
+},
+{
+"id": "kodak-vision3-500t-5219-vision-2383",
+"film": "Kodak Vision3 500T 5219",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.79
+},
+{
+"id": "kodak-vision3-500t-5219-vision-premier-2393",
+"film": "Kodak Vision3 500T 5219",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.76
+},
+{
+"id": "kodak-vision3-500t-5219-fuji-3513di",
+"film": "Kodak Vision3 500T 5219",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.67
+},
+{
+"id": "kodak-vision3-500t-5219-fuji-3523xd",
+"film": "Kodak Vision3 500T 5219",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.74
+},
+{
+"id": "kodak-vision3-500t-5219-portra-endura",
+"film": "Kodak Vision3 500T 5219",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 0.68
+},
+{
+"id": "kodak-vision3-50d-5203-vision-2383",
+"film": "Kodak Vision3 50D 5203",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2011,
+"iso": 50,
+"ev": 0.8
+},
+{
+"id": "kodak-vision3-50d-5203-vision-premier-2393",
+"film": "Kodak Vision3 50D 5203",
+"print": "Vision Premier 2393",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2011,
+"iso": 50,
+"ev": 0.76
+},
+{
+"id": "kodak-vision3-50d-5203-fuji-3513di",
+"film": "Kodak Vision3 50D 5203",
+"print": "Fuji 3513DI",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2011,
+"iso": 50,
+"ev": 0.66
+},
+{
+"id": "kodak-vision3-50d-5203-fuji-3523xd",
+"film": "Kodak Vision3 50D 5203",
+"print": "Fuji 3523XD",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2011,
+"iso": 50,
+"ev": 0.74
+},
+{
+"id": "kodak-vision3-50d-5203-portra-endura",
+"film": "Kodak Vision3 50D 5203",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2011,
+"iso": 50,
+"ev": 0.68
+}
+]

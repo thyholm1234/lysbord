@@ -1,0 +1,76 @@
+# Lysbord
+
+Bladr i filmlooks på dit eget foto, og hent dem som LUT (`.cube`) og som preset til [LightCraft](https://github.com/storytold/lightcraft).
+
+- **Bibliotek:** 189 looks fra 41 film, simuleret med [Spectral Film LUT](https://github.com/JanLohse/spectral_film_lut).
+- **Mine LUT'er:** læg egne `.cube`-filer eller HaldCLUT-billeder ind. De regnes om til presets med almindelige indstillinger.
+- **Kameralag:** vælg dit kamera, så følger en neutral DCP-profil med presettene. Kæden bliver kamera → neutral → film.
+- **RAW:** åbn en RAW-fil direkte. Den fremkaldes med LightCrafts egen RAW-motor.
+- **Alt sker på brugerens enhed.** Serveren udleverer kun filer. Browseren har kun lov til at kontakte Lysbords egen adresse (Content Security Policy).
+
+## Kom i gang
+
+```sh
+docker compose up -d --build
+```
+
+Åbn <http://localhost:8080>. Vælg en anden port med `LYSBORD_PORT=9000 docker compose up -d`.
+
+### WebGPU kræver HTTPS
+
+Browsere slår kun WebGPU til på `localhost` og på HTTPS. Over almindelig HTTP på dit netværk bruger Lysbord WebGL, og farverne er de samme. HTTPS får du på en af to måder:
+
+- Bag din egen reverse proxy: peg den på port 8080.
+- Med Caddys eget certifikat, når domænet peger på serveren, og port 80 og 443 er åbne:
+
+  ```sh
+  LYSBORD_SITE=lysbord.example.dk docker compose -f compose.yaml -f compose.https.yaml up -d --build
+  ```
+
+## Sådan virker det
+
+| Del | Hvad den gør |
+|---|---|
+| `engine/` | Rust → WebAssembly. LightCrafts farvetrin (v0.24.0) og den søgning, der finder indstillinger, som ligner en LUT. |
+| `camera/` | Rust → WebAssembly. LightCrafts RAW-dekoder, kameraprofiler og grundtone. Hentes først, når du åbner en RAW-fil. |
+| `web/js/gpu.js` | Tegner fotoet med WebGPU, ellers WebGL 2, ellers processoren. |
+| `web/library/` | De færdige LUT'er og presets. |
+| `web/profiles/` | Frit licenserede DCP-profiler til 53 kameraer. |
+| `library/generate.py` | Laver biblioteket forfra. |
+
+**Preview:** LightCrafts motor regner presettet ud for et gitter af farver (49 × 49 × 49), og GPU'en lægger resultatet på alle billedpunkter. LightCrafts egne GPU-programmer bruger compute shaders, som WebGL ikke har. Derfor er det gitteret, GPU'en får.
+
+**Match:** andelen af farver, hvor preset og LUT højst er ΔE 2 fra hinanden (CIEDE2000). Tallet vises for hvert look. Ligger det under 99 % på dit eget foto, kan du trykke "Tilpas til mit foto".
+
+**Filmene** forventer scenelys, men et foto er allerede fremkaldt. LUT'erne regner derfor først LightCrafts standardkurve baglæns. De er lavet til færdige sRGB-fotos, ikke til LOG-video.
+
+## Begrænsninger
+
+- Presettene er lavet til LightCrafts farveberegning nummer 28 (v0.24.0) og sætter fotoet til den.
+- En JPEG har allerede kameraets eget look. Kameralaget virker kun på RAW.
+- Korn, halation og skarphed er ikke med. De findes ikke i en LUT.
+- Meget mættede farver rammes dårligere end almindelige fotofarver.
+
+## Udvikling
+
+Appen er almindelige HTML-, CSS- og JavaScript-moduler uden byggetrin. Kør `caddy run` eller en anden filserver på `web/`. Tilføj `?gpu=webgl`, `?gpu=webgpu` eller `?gpu=cpu` til adressen for at vælge tegnemetode.
+
+De byggede WebAssembly-filer ligger i repoet. Efter ændringer i `engine/` eller `camera/`:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.129
+./build-wasm.sh
+```
+
+Biblioteket laves forfra sådan (presettene tager omkring en time på to kerner):
+
+```sh
+pip install spectral_film_lut==0.20.1
+python library/generate.py
+(cd engine && cargo run --release --example fit_library -- ../web/library)
+```
+
+## Licens
+
+Koden i dette repo er MIT. Dele fra andre står i [THIRD_PARTY.md](THIRD_PARTY.md). Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.

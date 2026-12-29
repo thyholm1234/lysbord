@@ -1,0 +1,17 @@
+# HTTPS with a certificate Caddy fetches itself. The domain must point here, with ports 80 and 443 open:
+#   LYSBORD_SITE=lysbord.example.dk docker compose -f compose.yaml -f compose.https.yaml up -d --build
+services:
+  lysbord:
+    environment:
+      LYSBORD_SITE: ${LYSBORD_SITE:?set LYSBORD_SITE to your domain}
+    ports: !override
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    tmpfs: !override [/config, /tmp]
+    volumes:
+      - caddy:/data
+    healthcheck:
+      disable: true
+volumes:
+  caddy:

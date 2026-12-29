@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lysbord</title>
+<meta name="description" content="Bladr i filmlooks på dit eget foto, og hent dem som LUT og LightCraft-preset. Alt regnes på din egen enhed.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="img/fyr.webp" as="fetch" crossorigin="anonymous">
+<link rel="modulepreload" href="js/gpu.js">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#grid">Gå til filmene</a>
+<header>
+  <h1>Lysbord</h1>
+  <nav aria-label="Samlinger">
+    <button type="button" data-tab="library" aria-pressed="true">Bibliotek</button>
+    <button type="button" data-tab="mine" aria-pressed="false">Mine LUT'er</button>
+  </nav>
+  <button type="button" id="photoBtn" class="photo"><canvas id="photoThumb" width="72" height="48" aria-hidden="true"></canvas><span>Skift foto</span></button>
+</header>
+
+<main>
+  <form id="filter" role="search">
+    <label class="vh" for="q">Søg efter film</label>
+    <input type="search" id="q" placeholder="Søg film" autocomplete="off" enterkeyhint="search">
+    <fieldset><legend class="vh">Filmtype</legend>
+      <label><input type="radio" name="kind" value="" checked><span>Alle</span></label>
+      <label><input type="radio" name="kind" value="negative"><span>Negativ</span></label>
+      <label><input type="radio" name="kind" value="slide"><span>Dias</span></label>
+      <label><input type="radio" name="kind" value="cine"><span>Biograf</span></label>
+      <label><input type="radio" name="kind" value="bw"><span>Sort-hvid</span></label>
+    </fieldset>
+  </form>
+  <section id="mineTop" hidden>
+    <button type="button" class="go" id="addLut">Tilføj LUT</button>
+    <p>.cube eller HaldCLUT-billede. Du kan også trække filer ind på siden. De bliver på din enhed og regnes om til presets her.</p>
+  </section>
+  <p id="status" role="status"></p>
+  <ul id="grid"></ul>
+  <p id="none" hidden></p>
+</main>
+
+<aside id="tray" hidden aria-label="Valgte looks">
+  <span id="count"></span>
+  <button type="button" id="clear">Ryd</button>
+  <button type="button" class="go" id="getAll">Hent valgte</button>
+</aside>
+
+<dialog id="look" closedby="any" aria-labelledby="lookName">
+  <div class="view" id="view"><canvas id="big"></canvas>
+    <input type="range" id="split" min="0" max="100" value="50" step="0.1" aria-label="Skillelinje mellem før og efter">
+    <span class="tag l" id="tagL">Før</span><span class="tag r">Preset</span></div>
+  <div class="info">
+    <div><h2 id="lookName"></h2><p id="lookMeta"></p></div>
+    <fieldset id="papers"><legend>Kopieret på</legend><div></div></fieldset>
+    <p id="match"></p>
+    <label class="check"><input type="checkbox" id="vsLut"><span>Sammenlign med LUT'en</span></label>
+    <div class="acts">
+      <button type="button" class="go" id="getPreset">Hent preset</button>
+      <button type="button" class="go alt" id="getLut">Hent LUT</button>
+      <button type="button" id="pick" aria-pressed="false">Vælg til samlet hentning</button>
+      <button type="button" id="refit" hidden>Tilpas til mit foto</button>
+      <button type="button" id="del" hidden>Slet</button>
+    </div>
+  </div>
+  <button type="button" class="close" data-close aria-label="Luk"></button>
+</dialog>
+
+<dialog id="photo" closedby="any" aria-labelledby="photoTitle">
+  <h2 id="photoTitle">Foto og kamera</h2>
+  <button type="button" class="go" id="addPhoto">Vælg foto</button>
+  <p class="dim">JPEG, PNG, WebP eller RAW. Fotoet forlader ikke din enhed.</p>
+  <label for="camera">Kamera</label>
+  <select id="camera"><option value="">Intet kameralag</option></select>
+  <p class="dim" id="camNote">Vælg dit kamera, så følger en neutral farveprofil med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.</p>
+  <button type="button" id="getCam" hidden>Hent kun kameraprofilen</button>
+  <p id="photoMsg" role="status"></p>
+  <button type="button" class="close" data-close aria-label="Luk"></button>
+</dialog>
+
+<footer><details><summary>Sådan bruger du dem</summary>
+  <p><b>Preset:</b> Vælg Import Presets i LightCraft. Hent og importer også kameraprofilen, hvis du har valgt et kamera. Læg looket på, før du retter andet.</p>
+  <p><b>LUT:</b> Lavet til færdige fotos i sRGB, ikke til LOG-video.</p>
+  <p><b>Match:</b> Den del af farverne, hvor presettet er så tæt på LUT'en, at forskellen er svær at se (højst ΔE 2).</p>
+  <p class="dim">Filmene er simuleret med <a href="https://github.com/JanLohse/spectral_film_lut">Spectral Film LUT</a> ud fra producenternes datablade. Preview og presets regnes med <a href="https://github.com/storytold/lightcraft">LightCrafts</a> farvemotor. Lysbord er ikke forbundet med filmproducenterne. Tegner med <span id="gpuName">…</span>.</p>
+</details></footer>
+<input type="file" id="lutFile" accept=".cube,.png,image/png" multiple hidden>
+<input type="file" id="photoFile" hidden>
+<noscript>Lysbord kræver JavaScript og WebAssembly.</noscript>
+</body>
+</html>
