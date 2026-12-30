@@ -32,6 +32,8 @@ Rust 1.95+ (seneste byg: 1.97), mål `wasm32-unknown-unknown`, `wasm-bindgen-cli
 - Ændres kurven i en profil, skal filnavnet (og dermed `profile` i index.json) også ændres. Ellers kobler LightCraft presettene til den gamle profil.
 - LUT'erne regner LightCrafts standardkurve baglæns først (`engine/examples/untone.rs`), fordi filmene forventer scenelys.
 - Indstillinger uden `process` regner LightCraft med sin første proces (V1), og så passer farverne ikke med presettet. `web/js/camera-worker.js` sætter derfor altid 28.
+- En `.cube` i LightCraft bruger samme profilfelt som kameraprofilen, så på RAW falder den bløde kurve ud, og LightCraft bruger sin egen (til A7 IV en indbygget, ikke `RAW_CURVE`). Målt ΔE 3-4 fra Lysbords LUT-visning. Sammenlign derfor preset + kameraprofil, ikke LUT'en, med Lysbord.
+- Tilpasningen vægter toner nær hvid og sort ekstra (`ends` i `engine/src/fit.rs`), ellers rammer afrulningen forbi, selv om matchtallet er højt. `REFIT=1` foran `fit_library` regner alle looks om og beholder den bedste udgave af hver. Den vurderer presettet, som det gemmes: med fire decimaler faldt enkelte looks fra 97 til 53 %.
 - Presets er bundet til LightCrafts proces 28. En ny LightCraft-udgave kan kræve nye fits.
 - `tools/artifact/build.py <mappe>` laver udgaven til claude.ai (filerne samlet i pakker, hentning via Claude).
 

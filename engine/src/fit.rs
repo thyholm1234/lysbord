@@ -30,6 +30,20 @@ pub fn commonness(rgb: [f32; 3]) -> f32 {
     (-(l[1].hypot(l[2]) / 32.0).powf(1.3)).exp()
 }
 
+/// The roll-offs: greys and soft tints near white and black, where a small error in L shows in how the picture ends.
+pub fn ends(cube: &Cube, w: f32) -> Vec<Sample> {
+    const TINTS: [[f32; 3]; 4] = [[1.0, 0.92, 0.84], [0.84, 0.93, 1.0], [1.0, 0.88, 0.92], [0.9, 1.0, 0.9]];
+    let mut v = Vec::new();
+    for i in 0..=24 {
+        let k = i as f32 / 24.0;
+        for g in [0.12 * k, 0.64 + 0.36 * k] {
+            v.push(sample([g; 3], w, cube));
+            v.extend(TINTS.map(|t| sample(t.map(|x| x * g), w / 5.0, cube)));
+        }
+    }
+    v
+}
+
 pub fn training(cube: &Cube, n: usize) -> Vec<Sample> {
     let mut v = Vec::new();
     for i in 0..=48 {
@@ -341,9 +355,10 @@ pub fn photo_samples(cube: &Cube, rgb: &[u8], share: f32) -> Vec<Sample> {
 /// Weight of the skin colours next to the training grid.
 const SKIN: f32 = 0.6;
 
-pub fn fit(cube: &Cube, grid: usize, photo: &[u8], progress: &mut dyn FnMut(f32)) -> Outcome {
+pub fn fit(cube: &Cube, grid: usize, ends_weight: f32, photo: &[u8], progress: &mut dyn FnMut(f32)) -> Outcome {
     let (bw, jpeg) = (is_mono(cube), false);
     let mut s = training(cube, grid);
+    s.extend(ends(cube, ends_weight));
     let w0: f32 = s.iter().map(|s| s.w).sum();
     let typical = include_bytes!("photocolors.bin");
     let wt: f32 = typical.chunks_exact(4).map(|p| f32::from(p[3])).sum();
@@ -398,6 +413,13 @@ pub fn fit(cube: &Cube, grid: usize, photo: &[u8], progress: &mut dyn FnMut(f32)
     Outcome { natural: score(&st, &val), cube: score(&st, &holdout(cube, 4000, false)), p }
 }
 
+/// How well the roll-offs follow the LUT.
+pub fn ends_score(cube: &Cube, s: &lightcraft_develop::DevelopSettings) -> Score { score(&Stages::new(s), &ends(cube, 1.0)) }
+/// One number to choose between fits of the same LUT, lower is better: common colours, the roll-offs, their worst parts.
+pub fn rank(cube: &Cube, s: &lightcraft_develop::DevelopSettings) -> f32 {
+    let (t, e) = (typical_score(cube, s), ends_score(cube, s));
+    t.mean + e.mean + 0.25 * e.p95 + 0.1 * (100.0 - t.within2) + if cube.skin { 0.5 * skin_score(cube, s).mean } else { 0.0 }
+}
 /// The score on the built-in set of photo colours, each counted by how common it is.
 pub fn typical_score(cube: &Cube, s: &lightcraft_develop::DevelopSettings) -> Score {
     let st = Stages::new(s);

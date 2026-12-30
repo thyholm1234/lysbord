@@ -71,7 +71,7 @@ impl Lut {
     /// Fits settings to the LUT; `photo` is 8-bit RGB (may be empty). `progress(0..1)`.
     pub fn fit(&self, photo: &[u8], progress: &js_sys::Function) -> String {
         let mut cb = |f: f32| { let _ = progress.call1(&JsValue::NULL, &JsValue::from_f64(f64::from(f))); };
-        let s = fit::fit(&self.cube, 6, photo, &mut cb).p.settings();
+        let s = fit::fit(&self.cube, 6, 6.0, photo, &mut cb).p.settings();
         let v = serde_json::to_value(&s).unwrap_or_default();
         let pick = |k: &str| v[k].clone();
         serde_json::json!({"match": fit::typical_score(&self.cube, &s).within2, "settings": {"process": pick("process"), "treatment": "color", "curve": pick("curve"),
