@@ -1,0 +1,23 @@
+[package]
+name = "lysbord-korn"
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "Film grain, made or from your own scan, on the edit copy LightCraft hands to its other editor"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = "0.18"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "webp"] }
+tiff = "0.11"
+flate2 = "1"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+[profile.dev]
+opt-level = 2

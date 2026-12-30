@@ -59,6 +59,9 @@ Browsere slår kun WebGPU til på `localhost` og på HTTPS. Over almindelig HTTP
 - Korn, halation og skarphed er ikke med. De findes ikke i en LUT.
 - Meget mættede farver rammes dårligere end almindelige fotofarver.
 
+## Korn til LightCraft
+[Lysbord Korn](grain/README.md) er et lille program, der lægger filmkorn på et foto fra LightCraft, med 39 films eget korn eller korn fra dine egne scanninger.
+
 ## Udvikling
 
 Appen er almindelige HTML-, CSS- og JavaScript-moduler uden byggetrin. Kør `caddy run` eller en anden filserver på `web/`. Tilføj `?gpu=webgl`, `?gpu=webgpu` eller `?gpu=cpu` til adressen for at vælge tegnemetode.
