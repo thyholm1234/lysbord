@@ -73,4 +73,12 @@ python library/generate.py
 
 ## Licens
 
-Koden i dette repo er MIT. Dele fra andre står i [THIRD_PARTY.md](THIRD_PARTY.md), og alle licenstekster i [web/licenser.txt](web/licenser.txt). Bibliotekets LUT'er og presets er også MIT. Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.
+Copyright (C) 2026 thyholm1234.
+
+| Del | Licens | Kort fortalt |
+|---|---|---|
+| Koden | [AGPL-3.0-or-later](LICENSE) | Alle må bruge, ændre og sælge den. Den, der deler en ændret udgave eller kører den som hjemmeside for andre, skal give brugerne koden på samme vilkår. |
+| Bibliotekets LUT'er og presets (`web/library/`) | [CC BY-NC-SA 4.0](LICENSE-LIBRARY) | De må bruges og deles ikke-kommercielt, når Lysbord nævnes. Ændrede udgaver skal deles på samme vilkår. |
+| Dele fra andre | [THIRD_PARTY.md](THIRD_PARTY.md) | Beholder deres egne licenser. |
+
+Presets, du laver af dine egne LUT'er, hører ikke til biblioteket, og Lysbord stiller ingen krav til dem. Kører du en ændret Lysbord for andre, så ret linket til kildekoden nederst på siden. Alle licenstekster står i [web/licenser.txt](web/licenser.txt). Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.

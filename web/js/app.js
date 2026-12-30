@@ -232,11 +232,15 @@ async function fitNext() {
 }
 
 /* ---------- downloads ---------- */
+const NOTICE = 'Lysbord, https://github.com/thyholm1234/lysbord\nCC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/\n';
+const fromLibrary = l => !mine.some(f => f.looks.includes(l));
+const cube = async l => (fromLibrary(l) ? NOTICE.replace(/^/gm, '# ').replace(/# $/, '') : '') + await engine.ask('text', { src: l.src, title: l.name });
 const files = async (looks, { presets = true, luts = true }) => {
   const out = [];
   if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera) });
   if (presets && camera) out.push({ name: camera.file, data: new Uint8Array(await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer()) });
-  if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await engine.ask('text', { src: l.src, title: l.name }) });
+  if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
+  if (looks.some(fromLibrary)) out.push({ name: 'LICENS.txt', data: `Gælder LUT'er og presets fra biblioteket:\n${NOTICE}` });
   return out;
 };
 async function busy(button, text, f) {
@@ -248,7 +252,7 @@ $('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …'
   const l = look();
   camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l]));
 }));
-$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await engine.ask('text', { src: l.src, title: l.name })); }));
+$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await cube(l)); }));
 $('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
 $('getCam').addEventListener('click', async () => save(camera.file, await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).blob()));
 

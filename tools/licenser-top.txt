@@ -1,5 +1,11 @@
 LICENSER
 
+Lysbord, copyright (C) 2026 thyholm1234.
+Koden: GNU AGPL version 3 eller senere, uden nogen garanti.
+Kildekode: https://github.com/thyholm1234/lysbord
+Bibliotekets LUT'er og presets: Creative Commons Navngivelse-IkkeKommerciel-DelPåSammeVilkår 4.0,
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
 Appen bruger materiale fra andre. Her står, hvem der har lavet det, og hvilke vilkår der gælder.
 
 Eksempelfoto: "china.jpg" af Daniel Büchele (danielbuechele på Flickr),

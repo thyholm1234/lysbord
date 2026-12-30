@@ -37,7 +37,7 @@ def main():
     groups, found, bad = {}, {}, []
     allp = {(p["name"], p["version"]): p for f in folders for p in crates(f)}
     for k, p in sorted(allp.items()):
-        if not allowed(p["license"] or "?"): bad.append(f"{k}: {p['license']}")
+        if not k[0].startswith("lysbord") and not allowed(p["license"] or "?"): bad.append(f"{k}: {p['license']}")
         found[k] = texts(p)
     sibling = {"alloc-stdlib": "alloc-no-stdlib", "zune-inflate": "zune-jpeg"}  # same repository, the text is only in one of them
     for (name, ver), t in found.items():
@@ -56,7 +56,7 @@ def main():
     rust = "Permission is hereby granted" + lc.split("Permission is hereby granted", 1)[1]
     part.append(f"{line}\nRusts standardbibliotek\n{line}\n\nCopyright (c) The Rust Project Contributors\n\n{rust}")
     part += [f"{line}\n" + "\n".join(sorted(set(n))) + f"\n{line}\n\n{x}" for x, n in sorted(groups.values(), key=lambda g: g[1][0])]
-    if len(sys.argv) < 2: part.insert(1, f"{line}\nLysbord\n{line}\n\n{own}")
+    if len(sys.argv) < 2: part[1:1] = [f"{line}\nLysbord: koden\n{line}\n\n{own}", f"{line}\nLysbord: bibliotekets LUT'er og presets\n{line}\n\n" + (ROOT / "LICENSE-LIBRARY").read_text().strip()]
     out.write_text("\n\n\n".join(part) + "\n")
     print(out, len(allp), "crates,", len(groups), "texts,", out.stat().st_size, "bytes")
 main()
