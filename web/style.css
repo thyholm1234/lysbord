@@ -31,6 +31,7 @@ nav [aria-pressed=true]{background:var(--up);color:var(--ink)}
 #filter label:hover span{color:var(--ink)}
 #filter label:has(:checked) span{background:var(--up);color:var(--ink)}
 #filter label:has(:focus-visible) span{outline:2px solid var(--ink);outline-offset:-2px}
+#total{color:var(--dim);margin-inline-start:auto}
 #mineTop{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 0 22px}#mineTop p{max-width:60ch;color:var(--dim);flex:1 1 300px}
 #status:not(:empty){padding-bottom:14px}
 

@@ -14,7 +14,7 @@ const engine = spawn(here('engine-worker.js'));    // previews and exports
 let fitter = null, cameraWorker = null, gpu;       // started when first needed
 
 /* A look: {id, name, group, src, settings, match}; a film: {key, title, sub, kind, looks: [look]}. */
-let library = [], mine = [], cameras = [], camera = null;
+let library = [], every = [], mine = [], cameras = [], camera = null;
 let photo = null;                                  // {name, big, small, rgb, own, raw}
 let tab = 'library', current = null;
 const picked = new Map(), cards = new Map(), tables = new Map();
@@ -120,7 +120,9 @@ function card(film) {
 }
 function list() {
   const q = $('q').value.trim().toLowerCase(), kind = new FormData($('filter')).get('kind');
-  const films = tab === 'mine' ? mine : library.filter(f => (!kind || f.kind === kind) && (!q || q.split(/\s+/).every(w => f.search.includes(w))));
+  const films = tab === 'mine' ? mine : ($('every').checked ? every : library).filter(f => (!kind || f.kind === kind) && (!q || q.split(/\s+/).every(w => f.search.includes(w))));
+  const looks = $('every').checked ? films.length : films.reduce((n, f) => n + f.looks.length, 0);
+  $('total').textContent = tab === 'mine' ? '' : `${new Set(films.map(f => f.title)).size} film, ${looks} looks`;
   const old = new Set(cards.keys());
   const nodes = films.map(f => { old.delete(f.key); if (!cards.has(f.key)) { const c = card(f); cards.set(f.key, c); seen.observe(c.li); } return cards.get(f.key).li; });
   for (const k of old) cards.get(k).visible = false;
@@ -147,7 +149,10 @@ function fill() {
   $('papers').hidden = current.looks.length < 2;
   $('papers').lastElementChild.replaceChildren(...current.looks.map((x, i) => {
     const b = el('button', { type: 'button', textContent: x.paper ?? 'Selve filmen' }); b.setAttribute('aria-pressed', i === (current.at ?? 0));
-    b.addEventListener('click', () => { current.at = i; const c = cards.get(current.key); if (c) { c.dirty = true; c.label(); paintVisible(); } fill(); drawBig(); });
+    b.addEventListener('click', () => {
+      if (current.single) { current = every.find(f => f.key === `alle:${x.id}`); fill(); drawBig(); return; }   // each paper has its own card
+      current.at = i; const c = cards.get(current.key); if (c) { c.dirty = true; c.label(); paintVisible(); } fill(); drawBig();
+    });
     return b;
   }));
   $('getPreset').disabled = !l.settings; $('pick').disabled = !l.settings;
@@ -305,7 +310,7 @@ try {
   for (const l of looks) {
     if (!presets[l.id]) continue;
     const sub = [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year].filter(Boolean).join(' · ');
-    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => x.paper ? `På ${x.paper}` : sub });
+    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => { const n = films.get(l.film).looks.length - 1, on = x.paper ? `På ${x.paper}` : sub; return n ? `${on} + ${n} ${n > 1 ? 'andre' : 'anden'}` : on; } });
     const f = films.get(l.film); f.looks.push({ id: l.id, name: l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, src: { lib: l.id }, ...presets[l.id] });
     f.search = `${f.title} ${f.meta} ${f.looks.map(x => x.paper).join(' ')}`.toLowerCase();
   }
@@ -313,6 +318,7 @@ try {
   const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'Kodak Vision3 500T 5219'];
   const rank = f => { const i = first.indexOf(f.key); return i < 0 ? 99 : i; };
   library = [...films.values()].sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, 'da', { numeric: true }));
+  every = library.flatMap(f => f.looks.map((l, at) => ({ ...f, key: `alle:${l.id}`, single: true, at, search: `${f.title} ${f.meta} ${l.paper ?? ''}`.toLowerCase(), sub: x => x.paper ? `På ${x.paper}` : 'Selve filmen' })));
   cameras = cams; $('camera').append(...cams.map(c => el('option', { value: c.model, textContent: c.name })));
   mine = own.sort((a, b) => b.at - a.at).map(ownFilm);
   let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }
