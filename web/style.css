@@ -100,7 +100,7 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 #licenceText{max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
 #licenceText:empty{display:none}
 .check small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
-#skinRow{align-items:start;padding-block:10px}
+#skinRow,#recoverRow{align-items:start;padding-block:10px}
 #filter .opts{display:flex;flex-wrap:wrap;gap:0 4px;margin-inline-start:-14px}
 #filter label:not(.vh){flex:none;position:relative}
 .check input{flex:none}
@@ -127,3 +127,4 @@ label.size #size{position:static;opacity:1;pointer-events:auto;width:120px;--a:#
   .card b{font-size:.8125rem;padding-inline-end:0}.card small{display:none}
   .tick{bottom:auto;top:0}.tick:not([aria-pressed=true])::before{background:#0006;border-color:#fff;box-shadow:0 0 0 1px #0004}
 }
+.working span{opacity:.6}

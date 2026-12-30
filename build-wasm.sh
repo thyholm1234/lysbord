@@ -3,7 +3,8 @@
 # The built files are in the repo, so you only need this after changing engine/ or camera/.
 set -euo pipefail
 cd "$(dirname "$0")"
-export RUSTFLAGS="-C target-feature=+simd128"
+# The remapping keeps the names of folders on your computer out of the built files.
+export RUSTFLAGS="-C target-feature=+simd128 --remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/lysbord --remap-path-prefix=$HOME=/home"
 for part in ${1:-engine camera}; do
   (cd "$part" && cargo build --release --target wasm32-unknown-unknown --lib)
   wasm-bindgen --target web --no-typescript --out-dir web/wasm --out-name "$part" "$part/target/wasm32-unknown-unknown/release/lysbord_$part.wasm"

@@ -3,6 +3,7 @@ pub mod cineon;
 pub mod color;
 pub mod cube;
 pub mod fit;
+pub mod highlights;
 pub mod library;
 pub mod model;
 pub mod skin;

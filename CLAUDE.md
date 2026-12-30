@@ -36,6 +36,7 @@ Rust 1.95+ (seneste byg: 1.97), mål `wasm32-unknown-unknown`, `wasm-bindgen-cli
 - Tilpasningen vægter toner nær hvid og sort ekstra (`ends` i `engine/src/fit.rs`), ellers rammer afrulningen forbi, selv om matchtallet er højt. `REFIT=1` foran `fit_library` regner alle looks om og beholder den bedste udgave af hver. Den vurderer presettet, som det gemmes: med fire decimaler faldt enkelte looks fra 97 til 53 %.
 - Presets er bundet til LightCrafts proces 28. En ny LightCraft-udgave kan kræve nye fits.
 - `tools/artifact/build.py <mappe>` laver udgaven til claude.ai (filerne samlet i pakker, hentning via Claude).
+- "Hent højlys frem" lægger `light.highlights` −75 i presettet, hvis man vælger det til (ønsket af ejeren; ingen looks bruger selv `light`). Målt på en RAW fra A7 IV: 1,2 gange så meget tegning over L 80 (1,4 over L 88), mellemtoner under 0,2 L mørkere, match med LUT'en højst 1 point lavere (tre looks). `whites` gør hele fotoet mørkere og er fravalgt. På JPEG falder tegningen ved alle styrker, så dér viser siden LUT'en. LUT'en kan ikke følge omgivelserne og har en kurve foran looket (`engine/src/highlights.rs`), valgt så den ligner presettet på samme RAW (tegning over L 80: 1,24 mod 1,23 gange). LightCraft genskaber selv klippede kanaler på RAW.
 
 ## Ikke afprøvet
 Presets i selve LightCraft-programmet (kun i dets motor, på en ARW fra A7 IV), ægte hudfarve på mange hudtoner.

@@ -40,6 +40,8 @@ impl Lut {
     pub fn library(raw: &[u8]) -> Result<Lut, JsValue> { library::decode(raw).map(|cube| Lut { cube }).ok_or_else(|| err("library")) }
     /// The same LUT with true skin.
     pub fn keep_skin(&mut self) { self.cube = crate::skin::protect(&self.cube); }
+    /// The same LUT with more detail in the brightest tones.
+    pub fn recover(&mut self) { self.cube = crate::highlights::recover(&self.cube); }
     /// A LUT for Cineon log, made to fit finished pictures.
     pub fn cineon(&mut self) -> Result<(), JsValue> { self.cube = crate::cineon::finished(&self.cube).ok_or_else(|| err("cineon"))?; Ok(()) }
     /// A HaldCLUT picture (RGBA, side × side).

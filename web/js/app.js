@@ -25,8 +25,10 @@ const table = (key, make, n) => {
   return tables.get(key);
 };
 const presetTable = (l, n) => table(`${l.id}|p${n}`, () => engine.ask('bakePreset', { settings: l.settings, n }), n);
-const lutTable = (l, n) => table(`${l.id}|l${n}`, () => engine.ask('bakeLut', { src: l.src, n }), n);
-const lookTable = (l, n) => l.settings ? presetTable(l, n) : lutTable(l, n);
+const lutTable = (l, n) => { const { src } = recovered(l); return table(`${l.id}|l${n}${src.light ? '|h' : ''}`, () => engine.ask('bakeLut', { src, n }), n); };
+/** The preset, or the LUT while there is no preset yet and where only the LUT can hold the highlights. */
+const asLut = l => !l.settings || recover && !photo?.raw;
+const lookTable = (l, n) => asLut(l) ? lutTable(l, n) : presetTable(l, n);
 function forget(l) { for (const [k, t] of tables) if (k.startsWith(l.id + '|')) { t.then(x => gpu.free(x), () => {}); tables.delete(k); } }
 
 /* ---------- true skin ---------- */
@@ -42,6 +44,22 @@ async function setSkin(on) {
     paintVisible(); if (current) { fill(); drawBig(); } fitNext();
   } catch (e) { console.warn(e); for (const b of boxes) b.checked = skin; $('status').textContent = 'Udgaverne med ægte hudfarve kunne ikke hentes. Prøv igen.'; }
   for (const b of boxes) b.disabled = false;
+}
+
+/* ---------- highlight recovery ---------- */
+/* LightCraft's Highlights, before the look: detail in the brightest tones of a RAW, midtones left alone. It follows the surroundings in the
+   photo, which a LUT cannot, so the LUT gets a tone curve set to match it (engine/src/highlights.rs). No look uses the Light controls itself.
+   On a finished photo Highlights only turns the sky grey, so there the LUT is shown. */
+const LIGHT = { highlights: -75 }; let recover = false;
+const recovered = l => recover ? { ...l, id: `${l.id}-hoejlys`, name: `${l.name}, højlys`, settings: { ...l.settings, light: LIGHT }, src: { ...l.src, light: true } } : l;
+function recoverNote(text) { $('recoverNote').textContent = text ?? `Mere tegning i skyer og andet lyst, både i preset og LUT.${photo?.raw ? '' : ' Presettets højlys er kun til RAW, så her vises LUT\'en.'}`; }
+async function setRecover(on) {
+  const boxes = document.querySelectorAll('.recover'), mark = (v, wait) => { for (const b of boxes) { b.checked = v; b.parentElement.classList.toggle('working', wait); } };
+  recover = on; if (current) fill(); mark(on, on && !!photo?.raw); recoverNote(on && photo?.raw ? 'Henter lyset frem …' : undefined); redraw();
+  let bad; try { await redevelop(); } catch (e) { console.warn(e); bad = 'Det kunne ikke vises på dette foto. Prøv igen.'; }
+  if (recover !== on) return;                      // (switched again meanwhile)
+  if (bad) { recover = false; redraw(); }
+  mark(recover, false); recoverNote(bad);
 }
 
 /* ---------- corrections, the same for every look ---------- */
@@ -60,18 +78,19 @@ function setAdjust(name, v, done) {
   redraw();
   if (done) {
     try { localStorage.adjust = JSON.stringify(adj); } catch { /* private mode */ }
-    adjustRaw().catch(e => console.warn(e));
+    redevelop().catch(e => console.warn(e));
   }
 }
+const lightKey = () => `${adj.ev}|${recover}`;
 /** The photo to put looks on, and what the GPU still has to do to it. */
-const corrected = (p, size) => { const x = p.exp?.ev === adj.ev; return [(x ? p.exp : p)[size], { scale: exposure(x ? 0 : adj.ev, p.raw, camera), wb: gains(), on: preKey() === '0|0|0|0' ? 0 : 1 + satur() }]; };
-/** A RAW holds more light than the picture shows, so LightCraft develops it again with the exposure. The GPU does the rest. */
-async function adjustRaw() {
-  const p = photo, ev = adj.ev; if (!p?.raw || !ev || p.exp?.ev === ev) return;
-  const src = await developed({ light: { exposure: ev } }); if (photo !== p || adj.ev !== ev) return;
-  const [big, small] = await Promise.all([scaled(src, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(src, 640)]); if (photo !== p || adj.ev !== ev) return;
+const corrected = (p, size, developed = true) => { const x = developed && p.exp?.key === lightKey(); return [(x ? p.exp : p)[size], { scale: exposure(x ? 0 : adj.ev, p.raw, camera), wb: gains(), on: preKey() === '0|0|0|0' ? 0 : 1 + satur() }]; };
+/** A RAW holds more light than the picture shows, so LightCraft develops it again with the exposure and the highlights. The GPU does the rest. */
+async function redevelop() {
+  const p = photo, key = lightKey(); if (!p?.raw || !(recover || adj.ev) || p.exp?.key === key) return;
+  const src = await developed({ light: { exposure: adj.ev, ...recover && LIGHT } }); if (photo !== p || lightKey() !== key) return;
+  const [big, small] = await Promise.all([scaled(src, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(src, 640)]); if (photo !== p || lightKey() !== key) return;
   if (p.exp) { gpu.free(p.exp.tBig); gpu.free(p.exp.tSmall); }
-  p.exp = { ev, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
+  p.exp = { key, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
 }
 /* ---------- photo ---------- */
 async function scaled(src, edge) {
@@ -88,7 +107,7 @@ function pixels(bitmap) {
 async function usePhoto(source, name, own, raw = false) {
   const [big, small, tiny] = await Promise.all([scaled(source, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(source, 640), scaled(source, 360)]);
   if (photo) { gpu.free(photo.tBig); gpu.free(photo.tSmall); if (photo.exp) { gpu.free(photo.exp.tBig); gpu.free(photo.exp.tSmall); } }
-  photo = { name, own, raw, w: big.width, h: big.height, big, small, tBig: gpu.photo(big), tSmall: gpu.photo(small), rgb: pixels(tiny) };
+  photo = { name, own, raw, w: big.width, h: big.height, big, small, tBig: gpu.photo(big), tSmall: gpu.photo(small), rgb: pixels(tiny) }; recoverNote();
   const c = $('photoThumb'), k = Math.max(c.width / small.width, c.height / small.height);
   c.getContext('2d').drawImage(small, (c.width - small.width * k) / 2, (c.height - small.height * k) / 2, small.width * k, small.height * k);
   for (const card of cards.values()) card.dirty = true;
@@ -119,7 +138,7 @@ async function developed(settings) {
   const d = await cameraWorker.ask('develop', { dcp, edge: gpu.slow ? 1200 : 2000, settings });
   return createImageBitmap(new ImageData(d.rgba, d.width, d.height));
 }
-async function develop() { await usePhoto(await developed({}), photoRaw, true, true); await adjustRaw(); }
+async function develop() { await usePhoto(await developed({}), photoRaw, true, true); await redevelop(); }
 async function setCamera(c, redo = true) {
   camera = c ?? null; $('camera').value = c?.model ?? ''; $('getCam').hidden = !c;
   $('camNote').textContent = c ? 'Profilen følger med, når du henter presets. Den giver neutrale farver og bløde overgange mod hvid og sort på RAW-filer, før filmlooket lægges på. LUT-filer kan ikke indeholde den.' : 'Vælg dit kamera, så følger en neutral profil med bløde overgange mod hvid og sort med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.';
@@ -215,7 +234,7 @@ function fill() {
     return b;
   }));
   $('getPreset').disabled = !l.settings; $('pick').disabled = !l.settings;
-  $('del').hidden = !current.own; $('skinRow').hidden = current.kind === 'bw';
+  $('del').hidden = !current.own; $('skinRow').hidden = current.kind === 'bw'; $('vsLut').parentElement.hidden = asLut(l);
   $('pick').setAttribute('aria-pressed', picked.has(l.id)); $('pick').textContent = picked.has(l.id) ? 'Valgt til samlet hentning' : 'Vælg til samlet hentning';
   showMatch();
 }
@@ -240,8 +259,8 @@ let frame = 0;
 function drawBig() { cancelAnimationFrame(frame); frame = requestAnimationFrame(drawNow); }
 async function drawNow() {
   if (!current || !photo) return;
-  const l = look(), p = photo, vs = $('vsLut').checked, c = $('big');
-  $('tagL').textContent = vs ? 'LUT' : 'Før'; document.querySelector('.tag.r').textContent = l.settings ? 'Preset' : 'LUT';
+  const l = look(), p = photo, only = asLut(l), vs = $('vsLut').checked && !only, c = $('big');
+  $('tagL').textContent = vs ? 'LUT' : 'Før'; document.querySelector('.tag.r').textContent = only ? 'LUT' : 'Preset';
   try {
     const [b, a] = await Promise.all([lookTable(l, FULL), vs ? lutTable(l, FULL) : null]);
     if (!current || look() !== l || photo !== p) return;
@@ -250,6 +269,7 @@ async function drawNow() {
     gpu.draw(w, h, pic, a, b, cut, undefined, e);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     x.drawImage(gpu.canvas, 0, 0);
+    if (vs && recover && cut > 0) { const s = Math.max(1, Math.round(w * cut)), [q, f] = corrected(p, 'tBig', false); gpu.draw(w, h, q, null, a, 0, undefined, f); x.drawImage(gpu.canvas, 0, 0, s, h, 0, 0, s, h); }   // the LUT has its own highlights
     if (pic !== p.tBig && !a && cut > 0) { const s = Math.max(1, Math.round(w * cut)); gpu.draw(w, h, p.tBig, null, b, 1); x.drawImage(gpu.canvas, 0, 0, s, h, 0, 0, s, h); }   // before: the photo as it was
   } catch (e) { console.warn(e); $('match').textContent = 'Looket kunne ikke vises. Tjek forbindelsen, og prøv igen.'; }
 }
@@ -306,9 +326,9 @@ const notices = looks => [...Map.groupBy(looks.filter(notice), notice)].map(([n,
 const cube = async l => (notice(l) && notice(l).replace(/^/gm, '# ') + '\n') + await engine.ask('text', { src: l.src, title: l.name });
 const files = async (looks, { presets = true, luts = true }) => {
   const out = [];
-  if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera, notices(looks)) });
+  if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks.map(recovered), camera, notices(looks)) });
   if (presets && camera) out.push({ name: camera.file, data: new Uint8Array(await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer()) });
-  if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
+  if (luts) for (const l of looks.map(recovered)) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
   if (notices(looks)) out.push({ name: 'LICENS.txt', data: notices(looks) });
   return out;
 };
@@ -318,10 +338,10 @@ async function busy(button, text, f) {
   button.disabled = false; button.textContent = old;
 }
 $('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => {
-  const l = look();
-  camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l], null, notices([l])));
+  const l = look(), r = recovered(l);
+  camera ? save(`${fileName(r.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(r.name)}.lcpreset`, lcpreset([r], null, notices([l])));
 }));
-$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await cube(l)); }));
+$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = recovered(look()); save(`${fileName(l.name)}.cube`, await cube(l)); }));
 $('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
 $('getCam').addEventListener('click', async () => save(camera.file, await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).blob()));
 
@@ -332,7 +352,7 @@ function setTab(t) {
   list();
 }
 document.querySelector('nav').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.tab; if (t) setTab(t); });
-$('filter').addEventListener('input', e => { if (!e.target.matches('.skin, #size, #adjust input')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
+$('filter').addEventListener('input', e => { if (!e.target.matches('.skin, .recover, #size, #adjust input')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
 $('clear').addEventListener('click', () => { for (const l of [...picked.values()]) pick(l); });
 $('photoBtn').addEventListener('click', () => { $('photoMsg').textContent = ''; $('photo').showModal(); });
 $('addPhoto').addEventListener('click', () => $('photoFile').click());
@@ -349,6 +369,7 @@ $('size').addEventListener('input', () => sizeGrid(+$('size').max + 1 - $('size'
 $('adjReset').addEventListener('click', () => setAdjust(null, 0, true));
 $('adjOpen').addEventListener('click', () => { const open = $('adjHome').hidden; $('adjHome').hidden = !open; $('adjOpen').setAttribute('aria-expanded', open); });
 for (const b of document.querySelectorAll('.skin')) b.addEventListener('change', e => { e.stopPropagation(); setSkin(b.checked); });
+for (const b of document.querySelectorAll('.recover')) b.addEventListener('change', e => { e.stopPropagation(); setRecover(b.checked); });
 $('refit').addEventListener('click', () => { if (fitting) { $('match').textContent = 'En anden LUT er ved at blive regnet om. Prøv igen om lidt.'; return; } refit(current, look(), photo.rgb, photo).then(fitNext); });
 $('del').addEventListener('click', () => {
   const f = current; $('look').close(); mine = mine.filter(x => x !== f); for (const l of [f.plain[0], f.plain[0].twin]) { if (picked.has(l.id)) pick(l); forget(l); }
@@ -378,7 +399,7 @@ addEventListener('drop', async e => {
 /* ---------- start ---------- */
 async function startGpu() {
   gpu = await createGpu(new URLSearchParams(location.search).get('gpu'), async () => {
-    tables.clear(); await startGpu(); photo.tBig = gpu.photo(photo.big); photo.tSmall = gpu.photo(photo.small); photo.exp = null; adjustRaw().catch(e => console.warn(e));
+    tables.clear(); await startGpu(); photo.tBig = gpu.photo(photo.big); photo.tSmall = gpu.photo(photo.small); photo.exp = null; redevelop().catch(e => console.warn(e));
     for (const c of cards.values()) c.dirty = true; paintVisible(); if (current) drawBig();
   });
   $('gpuName').textContent = gpu.name;

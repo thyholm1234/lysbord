@@ -111,6 +111,12 @@ export class Lut {
         return ret !== 0;
     }
     /**
+     * The same LUT with more detail in the brightest tones.
+     */
+    recover() {
+        wasm.lut_recover(this.__wbg_ptr);
+    }
+    /**
      * The share (%) of an RGB picture's pixels where the preset is within ΔE2000 2 of the LUT.
      * @param {string} settings
      * @param {Uint8Array} rgb
