@@ -14,9 +14,9 @@ const engine = spawn(here('engine-worker.js'));    // previews and exports
 let fitter = null, cameraWorker = null, gpu;       // started when first needed
 
 /* A look: {id, name, group, src, settings, match}; a film: {key, title, sub, kind, looks: [look]}. */
-let library = [], every = [], mine = [], cameras = [], camera = null;
+let library = [], every = [], classics = [], mine = [], cameras = [], camera = null;
 let photo = null;                                  // {name, big, small, rgb, own, raw}
-let tab = 'library', current = null;
+let tab = 'library', current = null, skin = false, skinPresets = null;
 const picked = new Map(), cards = new Map(), tables = new Map();
 
 /* ---------- colour tables ---------- */
@@ -28,6 +28,21 @@ const presetTable = (l, n) => table(`${l.id}|p${n}`, () => engine.ask('bakePrese
 const lutTable = (l, n) => table(`${l.id}|l${n}`, () => engine.ask('bakeLut', { src: l.src, n }), n);
 const lookTable = (l, n) => l.settings ? presetTable(l, n) : lutTable(l, n);
 function forget(l) { for (const [k, t] of tables) if (k.startsWith(l.id + '|')) { t.then(x => gpu.free(x), () => {}); tables.delete(k); } }
+
+/* ---------- true skin ---------- */
+/* Every colour look has a twin that keeps skin: its own id, name and settings, and the same LUT file with `skin` set. */
+const twin = l => l.kind === 'bw' ? l : l.twin ??= Object.assign({ ...l, id: `${l.id}-hud`, name: `${l.name}, ægte hud`, src: { ...l.src, skin: true }, settings: null, match: null, busy: null, failed: false, fitted: null, twin: l }, skinPresets?.[l.id]);
+async function setSkin(on) {
+  const boxes = document.querySelectorAll('.skin'); for (const b of boxes) { b.checked = on; b.disabled = true; }
+  try {
+    if (on && !skinPresets) skinPresets = await json('../library/presets-skin.json');
+    skin = on;
+    for (const f of new Set([...library, ...every, ...classics, ...mine, ...(current ? [current] : [])])) f.looks = (f.plain ??= f.looks).map(l => on ? twin(l) : l);
+    for (const c of cards.values()) { c.dirty = true; c.failed = false; c.label(); }
+    paintVisible(); if (current) { fill(); drawBig(); } fitNext();
+  } catch (e) { console.warn(e); for (const b of boxes) b.checked = skin; $('status').textContent = 'Udgaverne med ægte hudfarve kunne ikke hentes. Prøv igen.'; }
+  for (const b of boxes) b.disabled = false;
+}
 
 /* ---------- photo ---------- */
 async function scaled(src, edge) {
@@ -120,9 +135,9 @@ function card(film) {
 }
 function list() {
   const q = $('q').value.trim().toLowerCase(), kind = new FormData($('filter')).get('kind');
-  const films = tab === 'mine' ? mine : ($('every').checked ? every : library).filter(f => (!kind || f.kind === kind) && (!q || q.split(/\s+/).every(w => f.search.includes(w))));
-  const looks = $('every').checked ? films.length : films.reduce((n, f) => n + f.looks.length, 0);
-  $('total').textContent = tab === 'mine' ? '' : `${new Set(films.map(f => f.title)).size} film, ${looks} looks`;
+  const classic = kind === 'classic', films = tab === 'mine' ? mine : (classic ? classics : $('every').checked ? every : library).filter(f => (!kind || classic || f.kind === kind) && (!q || q.split(/\s+/).every(w => f.search.includes(w))));
+  const looks = classic || $('every').checked ? films.length : films.reduce((n, f) => n + f.looks.length, 0);
+  $('total').textContent = tab === 'mine' ? '' : kind === 'colour' ? `${looks} looks` : `${new Set(films.filter(f => f.kind !== 'colour').map(f => f.title)).size} film, ${looks} looks`;
   const old = new Set(cards.keys());
   const nodes = films.map(f => { old.delete(f.key); if (!cards.has(f.key)) { const c = card(f); cards.set(f.key, c); seen.observe(c.li); } return cards.get(f.key).li; });
   for (const k of old) cards.get(k).visible = false;
@@ -146,17 +161,18 @@ function fill() {
   const l = look();
   $('lookName').textContent = current.title;
   $('lookMeta').textContent = current.meta;
+  $('papersName').textContent = current.kind === 'colour' ? 'Udgave' : 'Kopieret på';
   $('papers').hidden = current.looks.length < 2;
   $('papers').lastElementChild.replaceChildren(...current.looks.map((x, i) => {
     const b = el('button', { type: 'button', textContent: x.paper ?? 'Selve filmen' }); b.setAttribute('aria-pressed', i === (current.at ?? 0));
     b.addEventListener('click', () => {
-      if (current.single) { current = every.find(f => f.key === `alle:${x.id}`); fill(); drawBig(); return; }   // each paper has its own card
+      if (current.single) { current = every.find(f => f.looks[f.at] === x || f.looks[f.at].id === x.id); fill(); drawBig(); return; }   // each paper has its own card
       current.at = i; const c = cards.get(current.key); if (c) { c.dirty = true; c.label(); paintVisible(); } fill(); drawBig();
     });
     return b;
   }));
   $('getPreset').disabled = !l.settings; $('pick').disabled = !l.settings;
-  $('del').hidden = !current.own;
+  $('del').hidden = !current.own; $('skinRow').hidden = current.kind === 'bw';
   $('pick').setAttribute('aria-pressed', picked.has(l.id)); $('pick').textContent = picked.has(l.id) ? 'Valgt til samlet hentning' : 'Vælg til samlet hentning';
   showMatch();
 }
@@ -164,7 +180,7 @@ async function showMatch() {
   const l = look(), p = photo; $('refit').hidden = true;
   if (l.busy != null) { $('match').textContent = `Regner preset, ${Math.round(l.busy * 100)} %`; return; }
   if (!l.settings) { $('match').textContent = l.failed ? 'LUT\'en kunne ikke regnes om til et preset.' : 'Venter på at blive regnet om.'; return; }
-  $('match').textContent = `Presettet matcher LUT'en ${pct(l.match)} på typiske fotos.`;
+  $('match').textContent = `Presettet matcher ${skin && l.src.skin ? 'LUT\'en med ægte hud' : 'LUT\'en'} ${pct(l.match)} på typiske fotos.`;
   if (!p?.own) return;
   try {
     const s = await engine.ask('score', { src: l.src, settings: l.settings, rgb: p.rgb });
@@ -195,8 +211,9 @@ async function drawNow() {
 
 /* ---------- own LUTs ---------- */
 function ownFilm(r) {
-  const l = { id: r.id, name: r.name, group: 'Mine LUT\'er', src: r.src, settings: r.settings, match: r.match, log: r.log };
-  return { key: r.id, own: true, title: r.name, kind: 'own', looks: [l], record: r, meta: r.log ? 'Ligner en LUT til LOG-video og passer næppe til almindelige fotos.' : 'Din egen LUT', sub: x => x.settings ? `Match ${pct(x.match)}` : 'Venter' };
+  const l = { id: r.id, own: true, name: r.name, group: 'Mine LUT\'er', src: r.src, settings: r.settings, match: r.match, log: r.log };
+  const t = twin(l); Object.assign(t, { settings: r.skin?.settings ?? null, match: r.skin?.match });
+  return { plain: [l], key: r.id, own: true, title: r.name, kind: 'own', looks: [skin ? t : l], record: r, meta: r.log ? 'Ligner en LUT til LOG-video og passer næppe til almindelige fotos.' : 'Din egen LUT', sub: x => x.settings ? `Match ${pct(x.match)}` : 'Venter' };
 }
 const ERR = { nosize: 'der mangler en LUT-størrelse', hald: 'billedet er ikke en HaldCLUT', combined: 'filen blander 1D og 3D', size: 'LUT-størrelsen understøttes ikke', domain: 'værdiområdet er ugyldigt', row: 'der er en ugyldig linje' };
 async function addLuts(files) {
@@ -220,7 +237,7 @@ async function refit(film, l, rgb, p) {
   try {
     const r = await fitter.ask('fit', { src: l.src, photo: rgb }, { progress: v => { l.busy = v; c(); detail(); } });
     forget(l); l.settings = r.settings; l.match = r.match; l.fitted = p;
-    if (film.own) { Object.assign(film.record, { settings: r.settings, match: r.match }); store.put(film.record); }
+    if (film.own) { const got = { settings: r.settings, match: r.match }; Object.assign(film.record, l.src.skin ? { skin: got } : got); store.put(film.record); }
   } catch (e) { if (e.message !== 'stop') { console.warn(e); l.failed = !l.settings; } }
   l.busy = null; fitting = null; c();
   const k = cards.get(film.key); if (k) k.dirty = true; paintVisible();
@@ -235,9 +252,10 @@ async function fitNext() {
 const NOTICE = {
   own: 'Lysbord, https://github.com/thyholm1234/lysbord\nCC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/\nMay also be used on photos and video in paid work. The file itself may not be sold.',
   Fotufilm: 'Derived from Fotufilm film data, https://fotufilm.com, https://github.com/DhaliwalX/fotufilm-engine\nCopyright 2026 MUAStudio Inc. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nModified by Lysbord, https://github.com/thyholm1234/lysbord',
+  Negs: 'Derived from film data in Negs by Noah Haasis, https://github.com/noahhaasis/negs\nMade with the method and generic dyes of spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm\nCC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nModified by Lysbord, https://github.com/thyholm1234/lysbord',
   spektrafilm: 'Derived from spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm\nCC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nModified by Lysbord, https://github.com/thyholm1234/lysbord',
 };
-const notice = l => mine.some(f => f.looks.includes(l)) ? '' : NOTICE[l.source ?? 'own'];
+const notice = l => l.own ? '' : NOTICE[l.source ?? 'own'];
 /** One block per licence, with the looks it covers. */
 const notices = looks => [...Map.groupBy(looks.filter(notice), notice)].map(([n, ls]) => `${n}\n${ls.map(l => `- ${l.name}`).join('\n')}\n`).join('\n');
 const cube = async l => (notice(l) && notice(l).replace(/^/gm, '# ') + '\n') + await engine.ask('text', { src: l.src, title: l.name });
@@ -269,7 +287,7 @@ function setTab(t) {
   list();
 }
 document.querySelector('nav').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.tab; if (t) setTab(t); });
-$('filter').addEventListener('input', list); $('filter').addEventListener('submit', e => e.preventDefault());
+$('filter').addEventListener('input', e => { if (!e.target.classList.contains('skin')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
 $('clear').addEventListener('click', () => { for (const l of [...picked.values()]) pick(l); });
 $('photoBtn').addEventListener('click', () => { $('photoMsg').textContent = ''; $('photo').showModal(); });
 $('addPhoto').addEventListener('click', () => $('photoFile').click());
@@ -279,10 +297,11 @@ $('lutFile').addEventListener('change', e => { const f = [...e.target.files]; e.
 $('camera').addEventListener('change', e => setCamera(cameras.find(c => c.model === e.target.value)).catch(x => { console.warn(x); $('photoMsg').textContent = 'Fotoet kunne ikke fremkaldes med profilen.'; }));
 $('split').addEventListener('input', drawBig); $('vsLut').addEventListener('change', drawBig);
 $('pick').addEventListener('click', () => pick(look()));
+for (const b of document.querySelectorAll('.skin')) b.addEventListener('change', e => { e.stopPropagation(); setSkin(b.checked); });
 $('refit').addEventListener('click', () => { if (fitting) { $('match').textContent = 'En anden LUT er ved at blive regnet om. Prøv igen om lidt.'; return; } refit(current, look(), photo.rgb, photo).then(fitNext); });
 $('del').addEventListener('click', () => {
-  const f = current; $('look').close(); mine = mine.filter(x => x !== f); if (picked.has(f.looks[0].id)) pick(f.looks[0]);
-  if (fitting === f) { fitter.stop(); fitter = null; } forget(f.looks[0]); store.remove(f.key); cards.get(f.key)?.li.remove(); cards.delete(f.key); list();
+  const f = current; $('look').close(); mine = mine.filter(x => x !== f); for (const l of [f.plain[0], f.plain[0].twin]) { if (picked.has(l.id)) pick(l); forget(l); }
+  if (fitting === f) { fitter.stop(); fitter = null; } store.remove(f.key); cards.get(f.key)?.li.remove(); cards.delete(f.key); list();
 });
 $('look').addEventListener('close', () => { current = null; });
 for (const d of document.querySelectorAll('dialog')) {
@@ -316,19 +335,23 @@ async function startGpu() {
 const json = async p => { const r = await fetch(here(p)); if (!r.ok) throw new Error(p); return r.json(); };
 try {
   const [looks, presets, cams, own] = await Promise.all([json('../library/looks.json'), json('../library/presets.json'), json('../profiles/index.json'), store.all(), startGpu()]);
-  const KIND = { negative: 'Farvenegativ', slide: 'Diasfilm', cine: 'Biograffilm', bw: 'Sort-hvid' }, films = new Map();
+  const KIND = { negative: 'Farvenegativ', slide: 'Diasfilm', cine: 'Biograffilm', bw: 'Sort-hvid', colour: 'Farvelook' }, films = new Map();
   for (const l of looks) {
     if (!presets[l.id]) continue;
-    const sub = [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year, l.source && `Data fra ${l.source}`].filter(Boolean).join(' · ');
-    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => { const n = films.get(l.film).looks.length - 1, on = x.paper ? `På ${x.paper}` : sub.replace(/ · Data fra .*/, ''); return n ? `${on} + ${n} ${n > 1 ? 'andre' : 'anden'}` : on; } });
-    const f = films.get(l.film); f.looks.push({ id: l.id, name: l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, source: l.source, src: { lib: l.id }, ...presets[l.id] });
+    const tint = l.kind === 'colour', sub = tint ? 'Vision3 500T på 2383' : [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year, l.note, l.source && `Data fra ${l.source}`].filter(Boolean).join(' · ');
+    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => { const n = films.get(l.film).looks.length - 1, on = tint ? x.paper : x.paper ? `På ${x.paper}` : sub.replace(/ · Data fra .*/, ''); return n ? `${on} + ${n} ${n > 1 ? 'andre' : 'anden'}` : on; } });
+    const f = films.get(l.film); f.looks.push({ id: l.id, name: tint ? `${l.film}, ${l.print.toLowerCase()}` : l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, source: l.source, era: l.era, kind: l.kind, src: { lib: l.id }, ...presets[l.id] });
     f.search = `${f.title} ${f.meta} ${f.looks.map(x => x.paper).join(' ')}`.toLowerCase();
   }
   for (const f of films.values()) f.at = Math.max(0, f.looks.findIndex(l => l.paper === 'Polymax Grade 2'));   // the normal grade
-  const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'CineStill 800T', 'Ilford HP5 Plus 400', 'Fuji Velvia 100', 'Kodachrome 25', 'Kodak Vision3 500T 5219'];
+  for (const f of films.values()) if (f.kind === 'colour') f.at = 1;
+  const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Technicolor Process 4', 'Teal og orange', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'CineStill 800T', 'Ilford HP5 Plus 400', 'Fuji Velvia 100', 'Kodachrome 25', 'Kodak Vision3 500T 5219'];
   const rank = f => { const i = first.indexOf(f.key); return i < 0 ? 99 : i; };
   library = [...films.values()].sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, 'da', { numeric: true }));
-  every = library.flatMap(f => f.looks.map((l, at) => ({ ...f, key: `alle:${l.id}`, single: true, at, search: `${f.title} ${f.meta} ${l.paper ?? ''}`.toLowerCase(), sub: x => x.paper ? `På ${x.paper}` : 'Selve filmen' })));
+  every = library.flatMap(f => f.looks.map((l, at) => ({ ...f, key: `alle:${l.id}`, single: true, at, search: `${f.title} ${f.meta} ${l.paper ?? ''}`.toLowerCase(), sub: x => f.kind === 'colour' ? x.paper : x.paper ? `På ${x.paper}` : 'Selve filmen' })));
+  // one card for each decade's film on the print it was shown on, oldest first
+  classics = every.filter(f => f.looks[f.at].era).map(f => ({ ...f, search: `${f.search} ${f.looks[f.at].era}`, sub: x => [x.era, x.paper && `På ${x.paper}`].filter(Boolean).join(' · ') }))
+    .sort((a, b) => a.looks[a.at].era.localeCompare(b.looks[b.at].era) || a.title.localeCompare(b.title, 'da', { numeric: true }));
   cameras = cams; $('camera').append(...cams.map(c => el('option', { value: c.model, textContent: c.name })));
   mine = own.sort((a, b) => b.at - a.at).map(ownFilm);
   let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }

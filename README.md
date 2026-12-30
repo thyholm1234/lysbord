@@ -2,7 +2,10 @@
 
 Bladr i filmlooks på dit eget foto, og hent dem som LUT (`.cube`) og som preset til [LightCraft](https://github.com/storytold/lightcraft).
 
-- **Bibliotek:** 270 looks fra 61 film, simuleret med [Spectral Film LUT](https://github.com/JanLohse/spectral_film_lut). Data til 20 af filmene kommer fra [Fotufilm](https://github.com/DhaliwalX/fotufilm-engine) og [spektrafilm](https://github.com/andreavolpato/spektrafilm).
+- **Farvelooks:** Grøn, blå, rød, brun og teal/orange i tre udgaver. De fire første er farvet med kopimaskinens lys, teal/orange er en digital farvekorrektion oven på filmen.
+- **Ægte hudfarve:** Et valg, der gælder både LUT og preset. Hudtoner beholder fotoets egen farve, mens looket styrer lys og resten af billedet. Valget går efter farven, så træ, sand og andre hudlignende farver kan følge med.
+- **Klassikere:** Biograflooks fra 1930'erne til 2000'erne: filmen på den kopi, den blev vist på, bleach bypass og Technicolor. Technicolor er en rekonstruktion, se `library/classics.py`.
+- **Bibliotek:** 380 looks: 82 film og 5 farvelooks, simuleret med [Spectral Film LUT](https://github.com/JanLohse/spectral_film_lut). Data til 40 af filmene kommer fra [Fotufilm](https://github.com/DhaliwalX/fotufilm-engine), [Negs](https://github.com/noahhaasis/negs) og [spektrafilm](https://github.com/andreavolpato/spektrafilm).
 - **Mine LUT'er:** læg egne `.cube`-filer eller HaldCLUT-billeder ind. De regnes om til presets med almindelige indstillinger.
 - **Kameralag:** vælg dit kamera, så følger en neutral DCP-profil med presettene. Kæden bliver kamera → neutral → film.
 - **RAW:** åbn en RAW-fil direkte. Den fremkaldes med LightCrafts egen RAW-motor.
@@ -79,7 +82,7 @@ Copyright (C) 2026 thyholm1234.
 |---|---|---|
 | Koden | [AGPL-3.0-or-later](LICENSE) | Alle må bruge, ændre og sælge den. Den, der deler en ændret udgave eller kører den som hjemmeside for andre, skal give brugerne koden på samme vilkår. |
 | LUT'er og presets til 41 film | [CC BY-NC-SA 4.0](LICENSE-LIBRARY) med [en ekstra tilladelse](LICENSE-LIBRARY-EXCEPTION) | Brug dem frit på dine fotos og videoer, også betalte. Filerne må deles, når Lysbord nævnes, men ikke sælges. |
-| LUT'er og presets til 20 film med `source` i `web/library/looks.json` | [CC BY-SA 4.0](LICENSE-LIBRARY-BY-SA) | Brug dem frit på dine fotos og videoer, også betalte. Deler du filerne, skal du nævne Lysbord og kilden (Fotufilm eller spektrafilm) og beholde licensen. |
+| LUT'er og presets til 40 film med `source` i `web/library/looks.json` | [CC BY-SA 4.0](LICENSE-LIBRARY-BY-SA) | Brug dem frit på dine fotos og videoer, også betalte. Deler du filerne, skal du nævne Lysbord og kilden (Fotufilm, Negs eller spektrafilm) og beholde licensen. |
 | Dele fra andre | [THIRD_PARTY.md](THIRD_PARTY.md) | Beholder deres egne licenser. |
 
 Presets, du laver af dine egne LUT'er, hører ikke til biblioteket, og Lysbord stiller ingen krav til dem. Kører du en ændret Lysbord for andre, så ret linket til kildekoden nederst på siden. Alle licenstekster står i [web/licenser.txt](web/licenser.txt). Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.

@@ -338,6 +338,9 @@ pub fn photo_samples(cube: &Cube, rgb: &[u8], share: f32) -> Vec<Sample> {
     v.into_iter().map(|(c, n)| sample(c.map(|x| x / n), share * n.powf(0.75) / total, cube)).collect()
 }
 
+/// Weight of the skin colours next to the training grid.
+const SKIN: f32 = 0.6;
+
 pub fn fit(cube: &Cube, grid: usize, photo: &[u8], progress: &mut dyn FnMut(f32)) -> Outcome {
     let (bw, jpeg) = (is_mono(cube), false);
     let mut s = training(cube, grid);
@@ -348,6 +351,12 @@ pub fn fit(cube: &Cube, grid: usize, photo: &[u8], progress: &mut dyn FnMut(f32)
     s.extend(typical.chunks_exact(4).map(|p| sample([p[0], p[1], p[2]].map(|v| f32::from(v) / 255.0), share * w0 * f32::from(p[3]) / wt, cube)));
     if photo.len() >= 300 {
         s.extend(photo_samples(cube, photo, 2.0 * w0));
+    }
+    if cube.skin {
+        // skin is what this variant is for, and few of the typical colours are skin
+        let t = crate::skin::tones();
+        let sum: f32 = t.iter().map(|x| x.1).sum();
+        s.extend(t.into_iter().map(|(c, w)| sample(c, SKIN * w0 * w / sum, cube)));
     }
     let n = s.len();
     let mut f = Fitter { s, p: Params::neutral(bw), iter: 0, cost: 0.0, lambda: 1e-2, prior: 2e-3, robust: vec![1.0; n], progress, total: 130, patience: 3, jpeg };
@@ -399,4 +408,10 @@ pub fn typical_score(cube: &Cube, s: &lightcraft_develop::DevelopSettings) -> Sc
         d.extend(std::iter::repeat_n(e, usize::from(p[3])));
     }
     of(&mut d)
+}
+
+/// How close the settings come to the LUT on skin.
+pub fn skin_score(cube: &Cube, s: &lightcraft_develop::DevelopSettings) -> Score {
+    let st = Stages::new(s);
+    of(&mut crate::skin::tones().iter().map(|(c, _)| de2000(lab_lin(st.all(to_working(*c))), lab(cube.apply(*c)))).collect::<Vec<f32>>())
 }

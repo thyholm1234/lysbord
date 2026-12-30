@@ -24,6 +24,14 @@ Pro 160NS, Fuji Reala 500D, Fuji Superia 200, Ilford Delta 3200, Ilford FP4 Plus
 Ilford HP5 Plus 400, Kodachrome 200, Kodachrome 25, Kodak T-Max 100.
 LUT og preset, der er regnet om fra spektrafilm af Andrea Volpato: Fuji Velvia 100.
 https://github.com/andreavolpato/spektrafilm, CC BY-SA 4.0. Ændret af Lysbord.
+LUT'er og presets, der er regnet om fra filmdata i Negs af Noah Haasis:
+https://github.com/noahhaasis/negs, CC BY-SA 4.0, med metode og farvestofkurver fra spektrafilm
+af Andrea Volpato. Måledata fra producenternes datablade. Ændret af Lysbord.
+Agfa Portrait XPS 160, Fuji 64T Type II, Fuji Eterna 250D, Fuji Eterna 250T, Fuji Eterna
+400T, Fuji Eterna Vivid 160T, Fuji Eterna Vivid 250D, Fuji Pro 800Z, Fuji Provia 400F,
+Fuji Provia 400X, Fuji Sensia 100, Fuji Sensia 200, Fuji Sensia 400, Fuji Superia 1600,
+Fuji True Definition 400, Fuji Velvia 100F, Fujifilm Reala Ace 100, Kodak Portra 400NC,
+Kodak Portra 400VC, Konica Professional 160.
 Farvemotor: LightCraft og craft-libs, MIT eller Apache-2.0. Her bruges MIT.
 Kameraprofiler: RawTherapee. Hver fil er selv mærket "public domain" eller "RawTherapee CC0".
 Kameramatricer: afledt af rawtoaces-data (Academy Software Foundation), Apache-2.0, og af
@@ -648,7 +656,7 @@ Creative Commons may be contacted at creativecommons.org.
 
 
 ==============================================================================
-Lysbord: look fra spektrafilms data
+Lysbord: looks fra Negs' og spektrafilms data
 ==============================================================================
 
 ================================================================================

@@ -74,6 +74,12 @@ export class Lut {
         return Lut.__wrap(ret[0]);
     }
     /**
+     * The same LUT with true skin.
+     */
+    keep_skin() {
+        wasm.lut_keep_skin(this.__wbg_ptr);
+    }
+    /**
      * A library file, gunzipped.
      * @param {Uint8Array} raw
      * @returns {Lut}

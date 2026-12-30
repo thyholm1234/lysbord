@@ -38,11 +38,13 @@ impl Lut {
     pub fn cube(text: &str) -> Result<Lut, JsValue> { Cube::parse(text).map(|cube| Lut { cube }).map_err(|e| err(&e)) }
     /// A library file, gunzipped.
     pub fn library(raw: &[u8]) -> Result<Lut, JsValue> { library::decode(raw).map(|cube| Lut { cube }).ok_or_else(|| err("library")) }
+    /// The same LUT with true skin.
+    pub fn keep_skin(&mut self) { self.cube = crate::skin::protect(&self.cube); }
     /// A HaldCLUT picture (RGBA, side × side).
     pub fn hald(rgba: &[u8], side: usize) -> Result<Lut, JsValue> {
         let level = (2..=16usize).find(|l| l * l * l == side).filter(|_| rgba.len() == side * side * 4).ok_or_else(|| err("hald"))?;
         let n = level * level;
-        let full = Cube { title: String::new(), size: n, min: [0.0; 3], max: [1.0; 3], one_d: false,
+        let full = Cube { title: String::new(), size: n, min: [0.0; 3], max: [1.0; 3], one_d: false, skin: false,
             data: rgba.chunks_exact(4).map(|p| [p[0], p[1], p[2]].map(|v| f32::from(v) / 255.0)).collect() };
         if n <= 64 { return Ok(Lut { cube: full }); }
         let at = |i: usize| i as f32 / 47.0;

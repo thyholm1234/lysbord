@@ -21,6 +21,10 @@ https://creativecommons.org/licenses/by-sa/4.0/
 @FOTUFILM@
 LUT og preset, der er regnet om fra spektrafilm af Andrea Volpato: @SPEKTRAFILM@
 https://github.com/andreavolpato/spektrafilm, CC BY-SA 4.0. Ændret af Lysbord.
+LUT'er og presets, der er regnet om fra filmdata i Negs af Noah Haasis:
+https://github.com/noahhaasis/negs, CC BY-SA 4.0, med metode og farvestofkurver fra spektrafilm
+af Andrea Volpato. Måledata fra producenternes datablade. Ændret af Lysbord.
+@NEGS@
 Farvemotor: LightCraft og craft-libs, MIT eller Apache-2.0. Her bruges MIT.
 Kameraprofiler: RawTherapee. Hver fil er selv mærket "public domain" eller "RawTherapee CC0".
 Kameramatricer: afledt af rawtoaces-data (Academy Software Foundation), Apache-2.0, og af

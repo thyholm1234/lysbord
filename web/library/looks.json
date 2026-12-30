@@ -127,7 +127,8 @@
 "kind": "cine",
 "year": 2007,
 "iso": 500,
-"ev": 0.67
+"ev": 0.67,
+"era": "2000'erne"
 },
 {
 "id": "fuji-eterna-500-fuji-3523xd",
@@ -647,7 +648,8 @@
 "kind": "bw",
 "year": 1959,
 "iso": 250,
-"ev": 1.61
+"ev": 1.61,
+"era": "1960'erne"
 },
 {
 "id": "kodak-5247-kodak-5381",
@@ -657,7 +659,8 @@
 "kind": "cine",
 "year": 1950,
 "iso": 16,
-"ev": 0.85
+"ev": 0.85,
+"era": "1950'erne"
 },
 {
 "id": "kodak-5247-vision-2383",
@@ -717,7 +720,8 @@
 "kind": "cine",
 "year": 1974,
 "iso": 100,
-"ev": 0.69
+"ev": 0.69,
+"era": "1970'erne"
 },
 {
 "id": "kodak-5247-ii-vision-2383",
@@ -777,7 +781,8 @@
 "kind": "cine",
 "year": 1952,
 "iso": 25,
-"ev": 0.82
+"ev": 0.82,
+"era": "1950'erne"
 },
 {
 "id": "kodak-5248-vision-2383",
@@ -837,7 +842,8 @@
 "kind": "cine",
 "year": 1959,
 "iso": 50,
-"ev": 0.84
+"ev": 0.84,
+"era": "1960'erne"
 },
 {
 "id": "kodak-5250-vision-2383",
@@ -957,7 +963,8 @@
 "kind": "cine",
 "year": 1990,
 "iso": 100,
-"ev": 0.8
+"ev": 0.8,
+"era": "1990'erne"
 },
 {
 "id": "kodak-exr-100t-5248-vision-2383",
@@ -1010,6 +1017,26 @@
 "ev": 0.68
 },
 {
+"id": "kodak-exr-100t-5248-vision-2383-enr",
+"film": "Kodak EXR 100T 5248",
+"print": "Vision 2383 ENR",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 1.01
+},
+{
+"id": "kodak-exr-100t-5248-vision-2383-bleach-bypass",
+"film": "Kodak EXR 100T 5248",
+"print": "Vision 2383 bleach bypass",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1990,
+"iso": 100,
+"ev": 1.53
+},
+{
 "id": "kodak-exr-200t-5293-kodak-5384",
 "film": "Kodak EXR 200T 5293",
 "print": "Kodak 5384",
@@ -1017,7 +1044,8 @@
 "kind": "cine",
 "year": 1982,
 "iso": 250,
-"ev": 0.69
+"ev": 0.69,
+"era": "1980'erne"
 },
 {
 "id": "kodak-exr-200t-5293-vision-2383",
@@ -1647,7 +1675,8 @@
 "kind": "cine",
 "year": 1996,
 "iso": 320,
-"ev": 0.8
+"ev": 0.8,
+"era": "1990'erne"
 },
 {
 "id": "kodak-vision-320t-5277-vision-premier-2393",
@@ -1688,6 +1717,28 @@
 "year": 1996,
 "iso": 320,
 "ev": 0.68
+},
+{
+"id": "kodak-vision-320t-5277-vision-2383-enr",
+"film": "Kodak Vision 320T 5277",
+"print": "Vision 2383 ENR",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 1.04,
+"era": "1990'erne"
+},
+{
+"id": "kodak-vision-320t-5277-vision-2383-bleach-bypass",
+"film": "Kodak Vision 320T 5277",
+"print": "Vision 2383 bleach bypass",
+"maker": "Kodak",
+"kind": "cine",
+"year": 1996,
+"iso": 320,
+"ev": 1.62,
+"era": "1990'erne"
 },
 {
 "id": "kodak-vision3-200t-5213-vision-2383",
@@ -1790,6 +1841,26 @@
 "ev": 0.68
 },
 {
+"id": "kodak-vision3-250d-5207-vision-2383-enr",
+"film": "Kodak Vision3 250D 5207",
+"print": "Vision 2383 ENR",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 1.04
+},
+{
+"id": "kodak-vision3-250d-5207-vision-2383-bleach-bypass",
+"film": "Kodak Vision3 250D 5207",
+"print": "Vision 2383 bleach bypass",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2009,
+"iso": 250,
+"ev": 1.62
+},
+{
 "id": "kodak-vision3-500t-5219-vision-2383",
 "film": "Kodak Vision3 500T 5219",
 "print": "Vision 2383",
@@ -1797,7 +1868,8 @@
 "kind": "cine",
 "year": 2007,
 "iso": 500,
-"ev": 0.79
+"ev": 0.79,
+"era": "2000'erne"
 },
 {
 "id": "kodak-vision3-500t-5219-vision-premier-2393",
@@ -1838,6 +1910,27 @@
 "year": 2007,
 "iso": 500,
 "ev": 0.68
+},
+{
+"id": "kodak-vision3-500t-5219-vision-2383-enr",
+"film": "Kodak Vision3 500T 5219",
+"print": "Vision 2383 ENR",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 1.04
+},
+{
+"id": "kodak-vision3-500t-5219-vision-2383-bleach-bypass",
+"film": "Kodak Vision3 500T 5219",
+"print": "Vision 2383 bleach bypass",
+"maker": "Kodak",
+"kind": "cine",
+"year": 2007,
+"iso": 500,
+"ev": 1.6,
+"era": "2000'erne"
 },
 {
 "id": "kodak-vision3-50d-5203-vision-2383",
@@ -2779,5 +2872,1113 @@
 "iso": 100,
 "ev": 0.68,
 "source": "spektrafilm"
+},
+{
+"id": "fuji-velvia-100f",
+"film": "Fuji Velvia 100F",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.57,
+"source": "Negs"
+},
+{
+"id": "fuji-velvia-100f-ilfochrome",
+"film": "Fuji Velvia 100F",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-velvia-100f-ektachrome-radiance-iii",
+"film": "Fuji Velvia 100F",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400f",
+"film": "Fuji Provia 400F",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400f-ilfochrome",
+"film": "Fuji Provia 400F",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400f-ektachrome-radiance-iii",
+"film": "Fuji Provia 400F",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400x",
+"film": "Fuji Provia 400X",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": 2006,
+"iso": 400,
+"ev": 0.51,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400x-ilfochrome",
+"film": "Fuji Provia 400X",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2006,
+"iso": 400,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-provia-400x-ektachrome-radiance-iii",
+"film": "Fuji Provia 400X",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": 2006,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-64t-type-ii",
+"film": "Fuji 64T Type II",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 64,
+"ev": 0.64,
+"source": "Negs"
+},
+{
+"id": "fuji-64t-type-ii-ilfochrome",
+"film": "Fuji 64T Type II",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 64,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-64t-type-ii-ektachrome-radiance-iii",
+"film": "Fuji 64T Type II",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 64,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-100",
+"film": "Fuji Sensia 100",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.56,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-100-ilfochrome",
+"film": "Fuji Sensia 100",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-100-ektachrome-radiance-iii",
+"film": "Fuji Sensia 100",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 100,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-200",
+"film": "Fuji Sensia 200",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 200,
+"ev": 0.6,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-200-ilfochrome",
+"film": "Fuji Sensia 200",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 200,
+"ev": 0.78,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-200-ektachrome-radiance-iii",
+"film": "Fuji Sensia 200",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 200,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-400",
+"film": "Fuji Sensia 400",
+"print": null,
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.61,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-400-ilfochrome",
+"film": "Fuji Sensia 400",
+"print": "Ilfochrome",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-sensia-400-ektachrome-radiance-iii",
+"film": "Fuji Sensia 400",
+"print": "Ektachrome Radiance III",
+"maker": "Fuji",
+"kind": "slide",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-pro-800z-portra-endura",
+"film": "Fuji Pro 800Z",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 800,
+"ev": 0.69,
+"source": "Negs"
+},
+{
+"id": "fuji-pro-800z-endura-premier",
+"film": "Fuji Pro 800Z",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 800,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-pro-800z-supra-endura",
+"film": "Fuji Pro 800Z",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 800,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "fuji-pro-800z-fuji-crystal-archive",
+"film": "Fuji Pro 800Z",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 800,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-pro-800z-vision-2383",
+"film": "Fuji Pro 800Z",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 800,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-superia-1600-portra-endura",
+"film": "Fuji Superia 1600",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 1600,
+"ev": 0.69,
+"source": "Negs"
+},
+{
+"id": "fuji-superia-1600-endura-premier",
+"film": "Fuji Superia 1600",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 1600,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-superia-1600-supra-endura",
+"film": "Fuji Superia 1600",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 1600,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "fuji-superia-1600-fuji-crystal-archive",
+"film": "Fuji Superia 1600",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 1600,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-superia-1600-vision-2383",
+"film": "Fuji Superia 1600",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 1600,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-true-definition-400-portra-endura",
+"film": "Fuji True Definition 400",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-true-definition-400-endura-premier",
+"film": "Fuji True Definition 400",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-true-definition-400-supra-endura",
+"film": "Fuji True Definition 400",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "fuji-true-definition-400-fuji-crystal-archive",
+"film": "Fuji True Definition 400",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "fuji-true-definition-400-vision-2383",
+"film": "Fuji True Definition 400",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.8,
+"source": "Negs"
+},
+{
+"id": "fujifilm-reala-ace-100-portra-endura",
+"film": "Fujifilm Reala Ace 100",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2024,
+"iso": 100,
+"ev": 0.69,
+"source": "Negs"
+},
+{
+"id": "fujifilm-reala-ace-100-endura-premier",
+"film": "Fujifilm Reala Ace 100",
+"print": "Endura Premier",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2024,
+"iso": 100,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fujifilm-reala-ace-100-supra-endura",
+"film": "Fujifilm Reala Ace 100",
+"print": "Supra Endura",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2024,
+"iso": 100,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "fujifilm-reala-ace-100-fuji-crystal-archive",
+"film": "Fujifilm Reala Ace 100",
+"print": "Fuji Crystal Archive",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2024,
+"iso": 100,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fujifilm-reala-ace-100-vision-2383",
+"film": "Fujifilm Reala Ace 100",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "negative",
+"year": 2024,
+"iso": 100,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400nc-portra-endura",
+"film": "Kodak Portra 400NC",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400nc-endura-premier",
+"film": "Kodak Portra 400NC",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400nc-supra-endura",
+"film": "Kodak Portra 400NC",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400nc-fuji-crystal-archive",
+"film": "Kodak Portra 400NC",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400nc-vision-2383",
+"film": "Kodak Portra 400NC",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.78,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400vc-portra-endura",
+"film": "Kodak Portra 400VC",
+"print": "Portra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.69,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400vc-endura-premier",
+"film": "Kodak Portra 400VC",
+"print": "Endura Premier",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400vc-supra-endura",
+"film": "Kodak Portra 400VC",
+"print": "Supra Endura",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400vc-fuji-crystal-archive",
+"film": "Kodak Portra 400VC",
+"print": "Fuji Crystal Archive",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "kodak-portra-400vc-vision-2383",
+"film": "Kodak Portra 400VC",
+"print": "Vision 2383",
+"maker": "Kodak",
+"kind": "negative",
+"year": null,
+"iso": 400,
+"ev": 0.78,
+"source": "Negs"
+},
+{
+"id": "agfa-portrait-xps-160-portra-endura",
+"film": "Agfa Portrait XPS 160",
+"print": "Portra Endura",
+"maker": "Agfa",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.69,
+"source": "Negs"
+},
+{
+"id": "agfa-portrait-xps-160-endura-premier",
+"film": "Agfa Portrait XPS 160",
+"print": "Endura Premier",
+"maker": "Agfa",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "agfa-portrait-xps-160-supra-endura",
+"film": "Agfa Portrait XPS 160",
+"print": "Supra Endura",
+"maker": "Agfa",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "agfa-portrait-xps-160-fuji-crystal-archive",
+"film": "Agfa Portrait XPS 160",
+"print": "Fuji Crystal Archive",
+"maker": "Agfa",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "agfa-portrait-xps-160-vision-2383",
+"film": "Agfa Portrait XPS 160",
+"print": "Vision 2383",
+"maker": "Agfa",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "konica-professional-160-portra-endura",
+"film": "Konica Professional 160",
+"print": "Portra Endura",
+"maker": "Konica",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "konica-professional-160-endura-premier",
+"film": "Konica Professional 160",
+"print": "Endura Premier",
+"maker": "Konica",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "konica-professional-160-supra-endura",
+"film": "Konica Professional 160",
+"print": "Supra Endura",
+"maker": "Konica",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.7,
+"source": "Negs"
+},
+{
+"id": "konica-professional-160-fuji-crystal-archive",
+"film": "Konica Professional 160",
+"print": "Fuji Crystal Archive",
+"maker": "Konica",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "konica-professional-160-vision-2383",
+"film": "Konica Professional 160",
+"print": "Vision 2383",
+"maker": "Konica",
+"kind": "negative",
+"year": null,
+"iso": 160,
+"ev": 0.78,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250t-vision-2383",
+"film": "Fuji Eterna 250T",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.79,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250t-vision-premier-2393",
+"film": "Fuji Eterna 250T",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250t-fuji-3513di",
+"film": "Fuji Eterna 250T",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250t-fuji-3523xd",
+"film": "Fuji Eterna 250T",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.74,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250t-portra-endura",
+"film": "Fuji Eterna 250T",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250d-vision-2383",
+"film": "Fuji Eterna 250D",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.79,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250d-vision-premier-2393",
+"film": "Fuji Eterna 250D",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250d-fuji-3513di",
+"film": "Fuji Eterna 250D",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250d-fuji-3523xd",
+"film": "Fuji Eterna 250D",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.74,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-250d-portra-endura",
+"film": "Fuji Eterna 250D",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-400t-vision-2383",
+"film": "Fuji Eterna 400T",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 400,
+"ev": 0.8,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-400t-vision-premier-2393",
+"film": "Fuji Eterna 400T",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 400,
+"ev": 0.77,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-400t-fuji-3513di",
+"film": "Fuji Eterna 400T",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 400,
+"ev": 0.66,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-400t-fuji-3523xd",
+"film": "Fuji Eterna 400T",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 400,
+"ev": 0.75,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-400t-portra-endura",
+"film": "Fuji Eterna 400T",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 400,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-160t-vision-2383",
+"film": "Fuji Eterna Vivid 160T",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 160,
+"ev": 0.79,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-160t-vision-premier-2393",
+"film": "Fuji Eterna Vivid 160T",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 160,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-160t-fuji-3513di",
+"film": "Fuji Eterna Vivid 160T",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 160,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-160t-fuji-3523xd",
+"film": "Fuji Eterna Vivid 160T",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 160,
+"ev": 0.74,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-160t-portra-endura",
+"film": "Fuji Eterna Vivid 160T",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 160,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-250d-vision-2383",
+"film": "Fuji Eterna Vivid 250D",
+"print": "Vision 2383",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.79,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-250d-vision-premier-2393",
+"film": "Fuji Eterna Vivid 250D",
+"print": "Vision Premier 2393",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.76,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-250d-fuji-3513di",
+"film": "Fuji Eterna Vivid 250D",
+"print": "Fuji 3513DI",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.67,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-250d-fuji-3523xd",
+"film": "Fuji Eterna Vivid 250D",
+"print": "Fuji 3523XD",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.74,
+"source": "Negs"
+},
+{
+"id": "fuji-eterna-vivid-250d-portra-endura",
+"film": "Fuji Eterna Vivid 250D",
+"print": "Portra Endura",
+"maker": "Fuji",
+"kind": "cine",
+"year": null,
+"iso": 250,
+"ev": 0.68,
+"source": "Negs"
+},
+{
+"id": "technicolor-process-4",
+"film": "Technicolor Process 4",
+"print": null,
+"maker": "Technicolor",
+"kind": "cine",
+"year": 1932,
+"iso": null,
+"ev": 0.77,
+"era": "1930-50'erne",
+"note": "Rekonstruktion"
+},
+{
+"id": "groen-let",
+"film": "Grøn",
+"print": "Let",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.56
+},
+{
+"id": "groen-kraftig",
+"film": "Grøn",
+"print": "Kraftig",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.38
+},
+{
+"id": "groen-bleach-bypass",
+"film": "Grøn",
+"print": "Bleach bypass",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.32
+},
+{
+"id": "blaa-let",
+"film": "Blå",
+"print": "Let",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.93
+},
+{
+"id": "blaa-kraftig",
+"film": "Blå",
+"print": "Kraftig",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.21
+},
+{
+"id": "blaa-bleach-bypass",
+"film": "Blå",
+"print": "Bleach bypass",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.87
+},
+{
+"id": "roed-let",
+"film": "Rød",
+"print": "Let",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.78
+},
+{
+"id": "roed-kraftig",
+"film": "Rød",
+"print": "Kraftig",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.8
+},
+{
+"id": "roed-bleach-bypass",
+"film": "Rød",
+"print": "Bleach bypass",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.64
+},
+{
+"id": "brun-let",
+"film": "Brun",
+"print": "Let",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.74
+},
+{
+"id": "brun-kraftig",
+"film": "Brun",
+"print": "Kraftig",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.71
+},
+{
+"id": "brun-bleach-bypass",
+"film": "Brun",
+"print": "Bleach bypass",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.62
+},
+{
+"id": "teal-og-orange-let",
+"film": "Teal og orange",
+"print": "Let",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.79
+},
+{
+"id": "teal-og-orange-kraftig",
+"film": "Teal og orange",
+"print": "Kraftig",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 0.79
+},
+{
+"id": "teal-og-orange-bleach-bypass",
+"film": "Teal og orange",
+"print": "Bleach bypass",
+"maker": "Lysbord",
+"kind": "colour",
+"year": null,
+"iso": null,
+"ev": 1.6
 }
 ]

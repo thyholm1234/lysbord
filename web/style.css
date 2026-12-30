@@ -99,3 +99,8 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 }
 #licenceText{max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
 #licenceText:empty{display:none}
+.check small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
+#skinRow{align-items:start;padding-block:10px}
+#filter .opts{display:flex;gap:4px;margin-inline-start:-14px}
+#filter label{flex:none}
+.check input{flex:none}

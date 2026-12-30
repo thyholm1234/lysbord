@@ -1,5 +1,5 @@
 //! Fits a LightCraft preset to every LUT of the film library: `cargo run --release --example fit_library -- ../web/library`
-use lysbord_engine::{fit, library, model};
+use lysbord_engine::{fit, library};
 use rayon::prelude::*;
 fn gunzip(b: &[u8]) -> Vec<u8> { miniz_oxide::inflate::decompress_to_vec(&b[10..b.len() - 8]).expect("gzip without optional fields") }
 fn main() {
@@ -7,29 +7,34 @@ fn main() {
     let cache = dir.join("../../engine/target/fits");
     std::fs::create_dir_all(&cache).unwrap();
     let looks: Vec<serde_json::Value> = serde_json::from_slice(&std::fs::read(dir.join("looks.json")).unwrap()).unwrap();
+    for skin in [false, true] { pass(&dir, &cache, &looks, skin); }
+}
+/// Every look, or every colour look with true skin (ids stay the same, in a file of their own).
+fn pass(dir: &std::path::Path, cache: &std::path::Path, looks: &[serde_json::Value], skin: bool) {
     let done = std::sync::atomic::AtomicUsize::new(0);
     let r2 = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
-    let fits: Vec<(String, serde_json::Value)> = looks.par_iter().with_max_len(1).map(|l| {
+    let fits: Vec<(String, serde_json::Value)> = looks.par_iter().with_max_len(1).filter(|l| !skin || l["kind"] != "bw").map(|l| {
         let id = l["id"].as_str().unwrap().to_string();
-        let file = cache.join(format!("{id}.json"));
+        let file = cache.join(format!("{id}{}.json", if skin { ".skin" } else { "" }));
         if let Ok(b) = std::fs::read(&file) { return (id, serde_json::from_slice(&b).unwrap()); }
-        let cube = library::decode(&gunzip(&std::fs::read(dir.join(format!("luts/{id}.bin.gz"))).unwrap())).unwrap();
-        let run = |grid| { let o = fit::fit(&cube, grid, &[], &mut |_| {}); let s = o.p.settings(); let t = fit::typical_score(&cube, &s); (o, s, t) };
-        let (mut o, mut s, mut t) = run(6);
+        let mut cube = library::decode(&gunzip(&std::fs::read(dir.join(format!("luts/{id}.bin.gz"))).unwrap())).unwrap();
+        if skin { cube = lysbord_engine::skin::protect(&cube); }
+        let run = |grid| { let o = fit::fit(&cube, grid, &[], &mut |_| {}); let s = o.p.settings(); let t = fit::typical_score(&cube, &s); (s, t) };
+        let (mut s, mut t) = run(6);
         // a poor result can be a dead end: start over on other colours and keep the better one
-        if t.within2 < 90.0 { let b = run(7); if b.2.within2 > t.within2 { (o, s, t) = b; } }
+        if t.within2 < 90.0 { let b = run(7); if b.1.within2 > t.within2 { (s, t) = b; } }
         let mut v = serde_json::to_value(&s).unwrap();
         round(&mut v);
         let pick = |k: &str| v[k].clone();
-        let out = serde_json::json!({"match": r2(t.within2), "mean": r2(t.mean), "all": r2(o.cube.within2), "settings": {"process": pick("process"), "treatment": "color", "curve": pick("curve"),
+        let mut out = serde_json::json!({"match": r2(t.within2), "mean": r2(t.mean), "settings": {"process": pick("process"), "treatment": "color", "curve": pick("curve"),
             "color": pick("color"), "mixer": pick("mixer"), "point_colors": pick("point_colors"), "grading": pick("grading")}});
+        if skin { out["skin"] = serde_json::json!(r2(fit::skin_score(&cube, &s).mean)); }
         std::fs::write(&file, out.to_string()).unwrap();
-        eprintln!("{:3}/{} {id}: {:.1} %  (all colours {:.1} %)", done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1, looks.len(), t.within2, o.cube.within2);
+        eprintln!("{:3}/{} {id}{}: {:.1} %", done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1, looks.len(), if skin { " skin" } else { "" }, t.within2);
         (id, out)
     }).collect();
     let map: serde_json::Map<String, serde_json::Value> = fits.into_iter().collect();
-    std::fs::write(dir.join("presets.json"), serde_json::Value::Object(map).to_string()).unwrap();
-    let _ = model::PTS;
+    std::fs::write(dir.join(if skin { "presets-skin.json" } else { "presets.json" }), serde_json::Value::Object(map).to_string()).unwrap();
 }
 fn round(v: &mut serde_json::Value) {
     match v {

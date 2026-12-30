@@ -7,11 +7,13 @@ pub struct Cube {
     pub max: [f32; 3],
     pub data: Vec<[f32; 3]>,
     pub one_d: bool,
+    /// true skin: see `skin`
+    pub skin: bool,
 }
 
 impl Cube {
     pub fn parse(text: &str) -> Result<Cube, String> {
-        let mut c = Cube { title: String::new(), size: 0, min: [0.0; 3], max: [1.0; 3], data: Vec::new(), one_d: false };
+        let mut c = Cube { title: String::new(), size: 0, min: [0.0; 3], max: [1.0; 3], data: Vec::new(), one_d: false, skin: false };
         let three = |s: &str| -> Option<[f32; 3]> {
             let v: Vec<f32> = s.split_whitespace().take(3).filter_map(|x| x.parse().ok()).collect();
             (v.len() == 3 && v.iter().all(|x| x.is_finite())).then(|| [v[0], v[1], v[2]])

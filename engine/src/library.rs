@@ -18,5 +18,5 @@ pub fn decode(raw: &[u8]) -> Option<Cube> {
             }
         }
     }
-    Some(Cube { title: String::new(), size: N, min: [0.0; 3], max: [1.0; 3], data, one_d: false })
+    Some(Cube { title: String::new(), size: N, min: [0.0; 3], max: [1.0; 3], data, one_d: false, skin: false })
 }
