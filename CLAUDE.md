@@ -31,11 +31,12 @@ Rust 1.95+ (seneste byg: 1.97), mål `wasm32-unknown-unknown`, `wasm-bindgen-cli
 - LightCrafts egne RAW-kurver er hårde: standardkurven under en kameraprofil er hvid ved sensorens hvidpunkt (2,5 trin over mellemgrå) og sort 6,5 trin under, og en profil med en ret linje som kurve klipper helt. Derfor har alle profiler kurven fra `library/soft_curve.py`: som standardkurven i mellemtonerne, blød i enderne. Uden profil bruges LightCrafts generelle kurve. De to står som `SOFT_CURVE` og `RAW_CURVE` i gpu.js og skrives ud af `tools/check/tone.rs`.
 - Ændres kurven i en profil, skal filnavnet (og dermed `profile` i index.json) også ændres. Ellers kobler LightCraft presettene til den gamle profil.
 - LUT'erne regner LightCrafts standardkurve baglæns først (`engine/examples/untone.rs`), fordi filmene forventer scenelys.
+- Indstillinger uden `process` regner LightCraft med sin første proces (V1), og så passer farverne ikke med presettet. `web/js/camera-worker.js` sætter derfor altid 28.
 - Presets er bundet til LightCrafts proces 28. En ny LightCraft-udgave kan kræve nye fits.
 - `tools/artifact/build.py <mappe>` laver udgaven til claude.ai (filerne samlet i pakker, hentning via Claude).
 
 ## Ikke afprøvet
-Ægte ARW fra A7 IV i testene, presets i selve LightCraft-programmet, ægte hudfarve på mange hudtoner.
+Presets i selve LightCraft-programmet (kun i dets motor, på en ARW fra A7 IV), ægte hudfarve på mange hudtoner.
 
 ## Idéer, der er foreslået, men ikke besluttet
 - Højlys-skyder til visningen. En målt profil til A7 IV af samme slags som de 38.
