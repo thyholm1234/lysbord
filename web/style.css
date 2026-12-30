@@ -117,6 +117,7 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 #adjust input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
 #adjust p{grid-column:1/-1;margin:4px 0 0;color:var(--dim);font-size:14px}
 #adjReset{min-height:44px;padding:0 10px;margin-inline-start:6px}
-#adjBox summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .info>*{flex-shrink:0}
 #look .info{overflow-y:auto}
+#adjSlot #adjust{gap:0}#adjSlot #adjust p{margin:0}
+@media (min-width:901px){#look .acts{position:sticky;bottom:-24px;margin:auto -24px -24px;padding:12px 24px 24px;background:var(--bg)}}
