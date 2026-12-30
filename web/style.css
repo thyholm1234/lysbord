@@ -102,6 +102,21 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 .check small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
 #skinRow{align-items:start;padding-block:10px}
 #filter .opts{display:flex;gap:4px;margin-inline-start:-14px}
-#filter label{flex:none;position:relative}
+#filter label:not(.vh){flex:none;position:relative}
 .check input{flex:none}
 #filter fieldset{min-inline-size:0;max-inline-size:calc(100% + 2*var(--pad))}
+#adjOpen{min-height:44px;padding:0 14px;border:0;background:none;color:var(--dim)}
+#adjOpen:hover{color:var(--ink)}#adjOpen[aria-expanded=true],#adjOpen.on{background:var(--up);color:var(--ink)}
+#adjHome{padding:14px 16px;margin-bottom:18px;background:var(--well);border-radius:var(--r)}
+#adjust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 32px}
+#adjust label{display:grid;grid-template-columns:96px 1fr 68px;align-items:center;gap:10px;min-height:44px}
+#adjust label span{color:var(--dim)}
+#adjust output{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+#adjust input{appearance:none;width:100%;min-width:0;height:44px;min-height:44px;margin:0;padding:0;border:0;background:linear-gradient(90deg,var(--a),var(--b)) center/100% 4px no-repeat;cursor:pointer}
+#adjust input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+#adjust input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+#adjust p{grid-column:1/-1;margin:4px 0 0;color:var(--dim);font-size:14px}
+#adjReset{min-height:44px;padding:0 10px;margin-inline-start:6px}
+#adjBox summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.info>*{flex-shrink:0}
+#look .info{overflow-y:auto}

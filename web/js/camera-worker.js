@@ -6,7 +6,7 @@ addEventListener('message', async ({ data: m }) => {
   try {
     await ready;
     if (m.job === 'open') { raw = new Uint8Array(m.bytes); postMessage({ id: m.id, result: camera(raw) }); return; }
-    const d = develop(raw, m.dcp ? new Uint8Array(m.dcp) : undefined, m.edge);
+    const d = develop(raw, m.dcp ? new Uint8Array(m.dcp) : undefined, m.edge, JSON.stringify(m.settings ?? {}));
     const rgba = new Uint8ClampedArray(d.take().buffer), result = { width: d.width, height: d.height, rgba };
     d.free();
     postMessage({ id: m.id, result }, [rgba.buffer]);

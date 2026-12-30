@@ -3,6 +3,8 @@
 Bladr i filmlooks på dit eget foto, og hent dem som LUT (`.cube`) og som preset til [LightCraft](https://github.com/storytold/lightcraft).
 
 - **Farvelooks:** Grøn, blå, rød, brun og teal/orange i tre udgaver. De fire første er farvet med kopimaskinens lys, teal/orange er en digital farvekorrektion oven på filmen.
+- **Justering:** Eksponering og hvidbalance, som gælder alle looks og følger med i presets og LUT-filer. RAW-filer fremkaldes igen med justeringen. Hvidbalancen gemmes i LightCrafts Channel Mixer, så den lægges oven på hvert fotos egen hvidbalance.
+- **Cineon-LUT'er:** LUT'er til Cineon-log, som film-looks i DaVinci Resolve, bliver oversat til færdige fotos, når du tilføjer dem.
 - **Ægte hudfarve:** Et valg, der gælder både LUT og preset. Hudtoner beholder fotoets egen farve, mens looket styrer lys og resten af billedet. Valget går efter farven, så træ, sand og andre hudlignende farver kan følge med.
 - **Klassikere:** Biograflooks fra 1930'erne til 2000'erne: filmen på den kopi, den blev vist på, bleach bypass og Technicolor. Technicolor er en rekonstruktion, se `library/classics.py`.
 - **Bibliotek:** 380 looks: 82 film og 5 farvelooks, simuleret med [Spectral Film LUT](https://github.com/JanLohse/spectral_film_lut). Data til 40 af filmene kommer fra [Fotufilm](https://github.com/DhaliwalX/fotufilm-engine), [Negs](https://github.com/noahhaasis/negs) og [spektrafilm](https://github.com/andreavolpato/spektrafilm).

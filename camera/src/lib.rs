@@ -13,11 +13,12 @@ pub fn camera(bytes: &[u8]) -> String {
     if model.to_lowercase().starts_with(&make.to_lowercase()) { model } else { format!("{make} {model}") }.trim().to_string()
 }
 
-/// Develops `bytes` no larger than `edge`, with the camera profile `dcp` in place of the file's own colour.
-pub fn develop(bytes: &[u8], dcp: Option<&[u8]>, edge: usize) -> Result<Picture, String> {
+/// Develops `bytes` no larger than `edge`, with `settings` (JSON, the rest are defaults) with the camera profile `dcp` in place of the file's own colour.
+pub fn develop(bytes: &[u8], dcp: Option<&[u8]>, edge: usize, settings: &str) -> Result<Picture, String> {
     let profile = dcp.map(lightcraft_raw::dcp::parse_dcp).transpose().map_err(|e| e.to_string())?;
     let (img, info) = load_bytes_with(bytes, edge, profile.as_ref())?;
-    let r = render(&img, &info, &DevelopSettings::default(), &RenderRequest::fit(edge, edge)).image;
+    let s: DevelopSettings = serde_json::from_str(settings).map_err(|e| e.to_string())?;
+    let r = render(&img, &info, &s, &RenderRequest::fit(edge, edge)).image;
     let mut rgba = Vec::with_capacity(r.width * r.height * 4);
     for y in 0..r.height { for x in 0..r.width { let p = r.get(x, y); rgba.extend_from_slice(&[p[0], p[1], p[2], 255]); } }
     Ok(Picture { width: r.width, height: r.height, rgba })
@@ -39,7 +40,7 @@ mod web {
     #[wasm_bindgen]
     pub fn camera(bytes: &[u8]) -> String { super::camera(bytes) }
     #[wasm_bindgen]
-    pub fn develop(bytes: &[u8], dcp: Option<Vec<u8>>, edge: usize) -> Result<Developed, JsValue> {
-        super::develop(bytes, dcp.as_deref(), edge).map(|p| Developed { w: p.width, h: p.height, rgba: p.rgba }).map_err(|e| JsValue::from_str(&e))
+    pub fn develop(bytes: &[u8], dcp: Option<Vec<u8>>, edge: usize, settings: &str) -> Result<Developed, JsValue> {
+        super::develop(bytes, dcp.as_deref(), edge, settings).map(|p| Developed { w: p.width, h: p.height, rgba: p.rgba }).map_err(|e| JsValue::from_str(&e))
     }
 }

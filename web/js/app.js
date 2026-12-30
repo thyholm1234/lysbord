@@ -44,6 +44,43 @@ async function setSkin(on) {
   for (const b of boxes) b.disabled = false;
 }
 
+/* ---------- corrections, the same for every look ---------- */
+/* Exposure and white balance work on the photo before the look. They show in the preview and go into presets
+   (Exposure, Channel Mixer) and LUT files. Formulas: engine/src/adjust.rs. */
+const adj = { ev: 0, temp: 0, tint: 0 };
+const signed = (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('da-DK', { minimumFractionDigits: v ? d : 0 })}`;
+const gains = () => { const g = [2 ** (adj.temp * .004), 2 ** (-adj.tint * .003), 2 ** (-adj.temp * .007)], y = .2627 * g[0] + .678 * g[1] + .0593 * g[2]; return g.map(v => v / y); };
+const preKey = () => `${adj.ev}|${adj.temp}|${adj.tint}`;
+const mixer = () => { const [r, g, b] = gains().map(v => Math.round(v * 1000) / 10); return { red: { red: r }, green: { green: g }, blue: { blue: b } }; };
+function redraw() { for (const c of cards.values()) c.dirty = true; paintVisible(); if (current) drawBig(); }
+function setAdjust(name, v, done) {
+  if (name) adj[name] = v; else for (const k in adj) adj[k] = 0;
+  for (const i of document.querySelectorAll('#adjust input')) { const n = i.name, t = n === 'ev' ? `${signed(adj.ev, 1)} EV` : signed(adj[n], 0); i.value = adj[n]; i.setAttribute('aria-valuetext', t); i.nextElementSibling.textContent = t; }
+  const on = Object.values(adj).some(Boolean); $('adjReset').hidden = !on; $('adjOpen').firstElementChild.textContent = on ? 'Justeret' : 'Justér'; $('adjOpen').classList.toggle('on', on);
+  redraw();
+  if (done) {
+    try { localStorage.adjust = JSON.stringify(adj); } catch { /* private mode */ }
+    adjustRaw().catch(e => console.warn(e));
+  }
+}
+/** The photo to put looks on, and what the GPU still has to do to it. */
+const corrected = (p, size) => p.exp?.key === preKey() ? [p.exp[size]] : [p[size], { gain: 2 ** adj.ev, wb: gains(), on: preKey() === '0|0|0' ? 0 : 1 }];
+/** A RAW holds more light than the picture shows, so LightCraft develops it again with the corrections. */
+async function adjustRaw() {
+  const p = photo, key = preKey(); if (!p?.raw || key === '0|0|0' || p.exp?.key === key) return;
+  const src = await developed({ light: { exposure: adj.ev }, channel_mixer: mixer() }); if (photo !== p || preKey() !== key) return;
+  const [big, small] = await Promise.all([scaled(src, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(src, 640)]); if (photo !== p || preKey() !== key) return;
+  if (p.exp) { gpu.free(p.exp.tBig); gpu.free(p.exp.tSmall); }
+  p.exp = { key, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
+}
+/** A look as it is saved: with the corrections in its name, its preset and its LUT. */
+function finished(l) {
+  if (!Object.values(adj).some(Boolean)) return l;
+  const id = Object.values(adj).map(v => String(v).replace('-', 'm')).join('-'), only = adj.ev && Object.values(adj).filter(Boolean).length === 1;
+  const settings = l.settings && { ...l.settings, ...(adj.ev && { light: { exposure: adj.ev } }), ...((adj.temp || adj.tint) && { channel_mixer: mixer() }) };
+  return { ...l, id: `${l.id}-j${id}`, name: `${l.name}, ${only ? `${signed(adj.ev, 1)} EV` : 'justeret'}`, settings, src: { ...l.src, adjust: { ...adj } } };
+}
+
 /* ---------- photo ---------- */
 async function scaled(src, edge) {
   const w = src.width, h = src.height, k = Math.min(1, edge / Math.max(w, h));
@@ -58,7 +95,7 @@ function pixels(bitmap) {
 }
 async function usePhoto(source, name, own, raw = false) {
   const [big, small, tiny] = await Promise.all([scaled(source, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(source, 640), scaled(source, 360)]);
-  if (photo) { gpu.free(photo.tBig); gpu.free(photo.tSmall); }
+  if (photo) { gpu.free(photo.tBig); gpu.free(photo.tSmall); if (photo.exp) { gpu.free(photo.exp.tBig); gpu.free(photo.exp.tSmall); } }
   photo = { name, own, raw, w: big.width, h: big.height, big, small, tBig: gpu.photo(big), tSmall: gpu.photo(small), rgb: pixels(tiny) };
   const c = $('photoThumb'), k = Math.max(c.width / small.width, c.height / small.height);
   c.getContext('2d').drawImage(small, (c.width - small.width * k) / 2, (c.height - small.height * k) / 2, small.width * k, small.height * k);
@@ -85,11 +122,12 @@ async function openPhoto(file) {
   } catch (e) { console.warn(e); say(RAW.test(file.name) ? 'RAW-filen kunne ikke læses. Prøv en JPEG fra LightCraft.' : 'Filen kunne ikke læses som et billede.'); }
 }
 let photoRaw = null;
-async function develop() {
+async function developed(settings) {
   const dcp = camera ? await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer() : null;
-  const d = await cameraWorker.ask('develop', { dcp, edge: gpu.slow ? 1200 : 2000 });
-  await usePhoto(await createImageBitmap(new ImageData(d.rgba, d.width, d.height)), photoRaw, true, true);
+  const d = await cameraWorker.ask('develop', { dcp, edge: gpu.slow ? 1200 : 2000, settings });
+  return createImageBitmap(new ImageData(d.rgba, d.width, d.height));
 }
+async function develop() { await usePhoto(await developed({}), photoRaw, true, true); await adjustRaw(); }
 async function setCamera(c, redo = true) {
   camera = c ?? null; $('camera').value = c?.model ?? ''; $('getCam').hidden = !c;
   $('camNote').textContent = c ? 'Profilen følger med, når du henter presets. Den bruges på RAW-filer, før filmlooket lægges på. LUT-filer kan ikke indeholde den.' : 'Vælg dit kamera, så følger en neutral farveprofil med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.';
@@ -109,7 +147,7 @@ async function paintVisible() {
       try {
         const t = await lookTable(l, THUMB), cv = c.canvas, r = Math.min(2, devicePixelRatio), w = Math.round((cv.clientWidth || 290) * r), h = Math.round(w * 2 / 3);
         const a = photo.w / photo.h, k = 1.5 / a, uv = k < 1 ? [(1 - k) / 2, 0, k, 1] : [0, (1 - 1 / k) * .35, 1, 1 / k];
-        gpu.draw(w, h, photo.tSmall, null, t, 0, uv);
+        const [pic, e] = corrected(photo, 'tSmall'); gpu.draw(w, h, pic, null, t, 0, uv, e);
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         cv.getContext('2d').drawImage(gpu.canvas, 0, 0);
       } catch (e) { console.warn(e); c.failed = true; }
@@ -155,7 +193,7 @@ function pick(l) {
 /* ---------- one look ---------- */
 const look = () => current.looks[current.at ?? 0];
 function show(film) {
-  current = film; fill(); $('look').showModal(); fit(); drawBig();
+  current = film; $('adjSlot').append($('adjust')); fill(); $('look').showModal(); fit(); drawBig();
 }
 function fill() {
   const l = look();
@@ -203,9 +241,11 @@ async function drawNow() {
     const [b, a] = await Promise.all([lookTable(l, FULL), vs ? lutTable(l, FULL) : null]);
     if (!current || look() !== l || photo !== p) return;
     const r = Math.min(devicePixelRatio, 2) * (gpu.slow ? .5 : 1), w = Math.max(1, Math.min(p.w, Math.round((c.clientWidth || p.w) * r))), h = Math.max(1, Math.round(w * p.h / p.w));
-    gpu.draw(w, h, p.tBig, a, b, $('split').value / 100);
+    const [pic, e] = corrected(p, 'tBig'), cut = $('split').value / 100, x = c.getContext('2d');
+    gpu.draw(w, h, pic, a, b, cut, undefined, e);
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    c.getContext('2d').drawImage(gpu.canvas, 0, 0);
+    x.drawImage(gpu.canvas, 0, 0);
+    if (pic !== p.tBig && !a && cut > 0) { const s = Math.max(1, Math.round(w * cut)); gpu.draw(w, h, p.tBig, null, b, 1); x.drawImage(gpu.canvas, 0, 0, s, h, 0, 0, s, h); }   // before: the photo as it was
   } catch (e) { console.warn(e); $('match').textContent = 'Looket kunne ikke vises. Tjek forbindelsen, og prøv igen.'; }
 }
 
@@ -213,7 +253,7 @@ async function drawNow() {
 function ownFilm(r) {
   const l = { id: r.id, own: true, name: r.name, group: 'Mine LUT\'er', src: r.src, settings: r.settings, match: r.match, log: r.log };
   const t = twin(l); Object.assign(t, { settings: r.skin?.settings ?? null, match: r.skin?.match });
-  return { plain: [l], key: r.id, own: true, title: r.name, kind: 'own', looks: [skin ? t : l], record: r, meta: r.log ? 'Ligner en LUT til LOG-video og passer næppe til almindelige fotos.' : 'Din egen LUT', sub: x => x.settings ? `Match ${pct(x.match)}` : 'Venter' };
+  return { plain: [l], key: r.id, own: true, title: r.name, kind: 'own', looks: [skin ? t : l], record: r, meta: r.src.cineon ? 'Din egen LUT. Lavet til Cineon-log og oversat, så den passer til færdige fotos.' : r.log ? 'Ligner en LUT til LOG-video og passer næppe til almindelige fotos.' : 'Din egen LUT', sub: x => x.settings ? `Match ${pct(x.match)}` : 'Venter' };
 }
 const ERR = { nosize: 'der mangler en LUT-størrelse', hald: 'billedet er ikke en HaldCLUT', combined: 'filen blander 1D og 3D', size: 'LUT-størrelsen understøttes ikke', domain: 'værdiområdet er ugyldigt', row: 'der er en ugyldig linje' };
 async function addLuts(files) {
@@ -223,7 +263,7 @@ async function addLuts(files) {
     if (/\.png$/i.test(f.name)) {
       const b = await createImageBitmap(f, { colorSpaceConversion: 'none' }); if (b.width !== b.height) throw new Error('hald');
       const x = new OffscreenCanvas(b.width, b.height).getContext('2d'); x.drawImage(b, 0, 0); src = { rgba: new Uint8Array(x.getImageData(0, 0, b.width, b.height).data.buffer), side: b.width };
-    } else src = { text: await f.text() };
+    } else { const text = await f.text(); src = { text, cineon: /^\s*#.*Input:\s*Cineon/im.test(text) }; }
     const { log } = await engine.ask('check', { src });
     const r = { id: `own-${crypto.randomUUID?.() ?? Date.now() + '-' + Math.random().toString(36).slice(2)}`, name: f.name.replace(/\.[^.]+$/, '').replaceAll('_', ' '), src, log, at: Date.now() };
     mine.unshift(ownFilm(r)); store.put(r);
@@ -273,11 +313,11 @@ async function busy(button, text, f) {
   button.disabled = false; button.textContent = old;
 }
 $('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => {
-  const l = look();
+  const l = finished(look());
   camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l], null, notices([l])));
 }));
-$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await cube(l)); }));
-$('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
+$('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = finished(look()); save(`${fileName(l.name)}.cube`, await cube(l)); }));
+$('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()].map(finished), {})))));
 $('getCam').addEventListener('click', async () => save(camera.file, await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).blob()));
 
 /* ---------- wiring ---------- */
@@ -287,7 +327,7 @@ function setTab(t) {
   list();
 }
 document.querySelector('nav').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.tab; if (t) setTab(t); });
-$('filter').addEventListener('input', e => { if (!e.target.classList.contains('skin')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
+$('filter').addEventListener('input', e => { if (!e.target.matches('.skin, #adjust input')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
 $('clear').addEventListener('click', () => { for (const l of [...picked.values()]) pick(l); });
 $('photoBtn').addEventListener('click', () => { $('photoMsg').textContent = ''; $('photo').showModal(); });
 $('addPhoto').addEventListener('click', () => $('photoFile').click());
@@ -297,13 +337,18 @@ $('lutFile').addEventListener('change', e => { const f = [...e.target.files]; e.
 $('camera').addEventListener('change', e => setCamera(cameras.find(c => c.model === e.target.value)).catch(x => { console.warn(x); $('photoMsg').textContent = 'Fotoet kunne ikke fremkaldes med profilen.'; }));
 $('split').addEventListener('input', drawBig); $('vsLut').addEventListener('change', drawBig);
 $('pick').addEventListener('click', () => pick(look()));
+for (const i of document.querySelectorAll('#adjust input')) {
+  i.addEventListener('input', () => setAdjust(i.name, +i.value)); i.addEventListener('change', () => setAdjust(i.name, +i.value, true)); i.addEventListener('dblclick', () => setAdjust(i.name, 0, true));
+}
+$('adjReset').addEventListener('click', () => setAdjust(null, 0, true));
+$('adjOpen').addEventListener('click', () => { const open = $('adjHome').hidden; $('adjHome').hidden = !open; $('adjOpen').setAttribute('aria-expanded', open); });
 for (const b of document.querySelectorAll('.skin')) b.addEventListener('change', e => { e.stopPropagation(); setSkin(b.checked); });
 $('refit').addEventListener('click', () => { if (fitting) { $('match').textContent = 'En anden LUT er ved at blive regnet om. Prøv igen om lidt.'; return; } refit(current, look(), photo.rgb, photo).then(fitNext); });
 $('del').addEventListener('click', () => {
   const f = current; $('look').close(); mine = mine.filter(x => x !== f); for (const l of [f.plain[0], f.plain[0].twin]) { if (picked.has(l.id)) pick(l); forget(l); }
   if (fitting === f) { fitter.stop(); fitter = null; } store.remove(f.key); cards.get(f.key)?.li.remove(); cards.delete(f.key); list();
 });
-$('look').addEventListener('close', () => { current = null; });
+$('look').addEventListener('close', () => { current = null; $('adjHome').append($('adjust')); });
 for (const d of document.querySelectorAll('dialog')) {
   d.querySelector('[data-close]').addEventListener('click', () => d.close());
   if (!('closedBy' in HTMLDialogElement.prototype)) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
@@ -327,7 +372,7 @@ addEventListener('drop', async e => {
 /* ---------- start ---------- */
 async function startGpu() {
   gpu = await createGpu(new URLSearchParams(location.search).get('gpu'), async () => {
-    tables.clear(); await startGpu(); photo.tBig = gpu.photo(photo.big); photo.tSmall = gpu.photo(photo.small);
+    tables.clear(); await startGpu(); photo.tBig = gpu.photo(photo.big); photo.tSmall = gpu.photo(photo.small); photo.exp = null; adjustRaw().catch(e => console.warn(e));
     for (const c of cards.values()) c.dirty = true; paintVisible(); if (current) drawBig();
   });
   $('gpuName').textContent = gpu.name;
@@ -355,6 +400,8 @@ try {
   cameras = cams; $('camera').append(...cams.map(c => el('option', { value: c.model, textContent: c.name })));
   mine = own.sort((a, b) => b.at - a.at).map(ownFilm);
   let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }
+  try { const a = JSON.parse(localStorage.adjust ?? '{}'); for (const k in adj) adj[k] = Math.max(k === 'ev' ? -2 : -100, Math.min(k === 'ev' ? 2 : 100, +a[k] || 0)); } catch { /* private mode */ }
+  setAdjust('ev', adj.ev);
   if (saved) setCamera(cameras.find(c => c.model === saved), false);
   list();
   const img = await createImageBitmap(await (await fetch(here('../img/eksempel.webp'))).blob());
