@@ -102,6 +102,6 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 .check small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
 #skinRow{align-items:start;padding-block:10px}
 #filter .opts{display:flex;gap:4px;margin-inline-start:-14px}
-#filter label{flex:none}
+#filter label{flex:none;position:relative}
 .check input{flex:none}
 #filter fieldset{min-inline-size:0;max-inline-size:calc(100% + 2*var(--pad))}
