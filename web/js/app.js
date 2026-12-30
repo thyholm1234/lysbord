@@ -324,6 +324,13 @@ try {
   let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }
   if (saved) setCamera(cameras.find(c => c.model === saved), false);
   list();
-  const img = await createImageBitmap(await (await fetch(here('../img/fyr.webp'))).blob());
-  await usePhoto(img, 'Fyrtårn', false); fitNext();
+  const img = await createImageBitmap(await (await fetch(here('../img/eksempel.webp'))).blob());
+  await usePhoto(img, 'Eksempelfoto', false); fitNext();
 } catch (e) { console.error(e); $('none').hidden = false; $('none').textContent = 'Lysbord kunne ikke starte. Genindlæs siden, eller prøv en nyere browser.'; }
+
+$('licences').addEventListener('toggle', async e => {
+  const box = $('licenceText');
+  if (!e.target.open || box.textContent) return;
+  try { const r = await fetch(here('../licenser.txt')); if (!r.ok) throw new Error('fetch'); box.textContent = await r.text(); }
+  catch { e.target.open = false; }
+});

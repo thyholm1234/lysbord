@@ -2,7 +2,7 @@
 name = "lysbord-engine"
 version = "1.0.0"
 edition = "2024"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 description = "Fits LightCraft develop settings to a LUT and previews them with LightCraft's own colour stages"
 
 [lib]

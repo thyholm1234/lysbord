@@ -73,4 +73,4 @@ python library/generate.py
 
 ## Licens
 
-Koden i dette repo er MIT. Dele fra andre står i [THIRD_PARTY.md](THIRD_PARTY.md). Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.
+Koden i dette repo er MIT. Dele fra andre står i [THIRD_PARTY.md](THIRD_PARTY.md), og alle licenstekster i [web/licenser.txt](web/licenser.txt). Bibliotekets LUT'er og presets er også MIT. Film- og kameranavne tilhører deres ejere og bruges kun til at beskrive, hvad der er simuleret. Lysbord er ikke forbundet med dem.

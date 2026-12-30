@@ -2,7 +2,7 @@
 name = "lysbord-camera"
 version = "1.0.0"
 edition = "2024"
-license = "MIT OR Apache-2.0"
+license = "MIT"
 description = "RAW files through LightCraft's decoder, camera profiles and base tone, in the browser"
 
 [lib]

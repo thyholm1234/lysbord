@@ -97,3 +97,5 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
   dialog[open]{opacity:1;@starting-style{opacity:0}}
   .card canvas{transition:filter .2s}.card:hover canvas{filter:brightness(1.06)}
 }
+#licenceText{max-height:50vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+#licenceText:empty{display:none}

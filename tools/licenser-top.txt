@@ -1,0 +1,19 @@
+LICENSER
+
+Appen bruger materiale fra andre. Her står, hvem der har lavet det, og hvilke vilkår der gælder.
+
+Eksempelfoto: "china.jpg" af Daniel Büchele (danielbuechele på Flickr),
+https://www.flickr.com/photos/danielbuechele/6061409035/
+Creative Commons Navngivelse 2.0, https://creativecommons.org/licenses/by/2.0/
+Hentet fra scikit-learns eksempelbilleder og gemt som WebP. Film-looks lægges oven på i appen.
+
+Filmsimulering: Spectral Film LUT af Jan Lohse, MIT.
+Farvemotor: LightCraft og craft-libs, MIT eller Apache-2.0. Her bruges MIT.
+Kameraprofiler: RawTherapee. Hver fil er selv mærket "public domain" eller "RawTherapee CC0".
+Kameramatricer: afledt af rawtoaces-data (Academy Software Foundation), Apache-2.0, og af
+CIE 1931-farvefunktionerne (CIE), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+JPEG: This software is based in part on the work of the Independent JPEG Group.
+Rusts standardbibliotek: The Rust Project Contributors, MIT eller Apache-2.0.
+
+Film- og kameranavne er varemærker, der tilhører deres ejere. De bruges kun til at beskrive,
+hvad der er simuleret. Der er ingen forbindelse til ejerne.

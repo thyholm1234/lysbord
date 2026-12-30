@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" href="img/fyr.webp" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="img/eksempel.webp" as="fetch" crossorigin="anonymous">
 <link rel="modulepreload" href="js/gpu.js">
 <script type="module" src="js/app.js"></script>
 </head>
@@ -91,6 +91,10 @@
   <p><b>LUT:</b> Lavet til færdige fotos i sRGB, ikke til LOG-video.</p>
   <p><b>Match:</b> Den del af farverne, hvor presettet er så tæt på LUT'en, at forskellen er svær at se (højst ΔE 2).</p>
   <p class="dim">Filmene er simuleret med <a href="https://github.com/JanLohse/spectral_film_lut">Spectral Film LUT</a> ud fra producenternes datablade. Preview og presets regnes med <a href="https://github.com/storytold/lightcraft">LightCrafts</a> farvemotor. Lysbord er ikke forbundet med filmproducenterne. Tegner med <span id="gpuName">…</span>.</p>
+</details>
+<details id="licences"><summary>Licenser</summary>
+  <p>Eksempelfoto: <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">Daniel Büchele</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Kameraprofiler: RawTherapee, public domain og CC0. Filmsimulering og farvemotor: MIT.</p>
+  <pre id="licenceText" tabindex="0" aria-label="Alle licenstekster"></pre>
 </details></footer>
 <input type="file" id="lutFile" accept=".cube,.png,image/png" multiple hidden>
 <input type="file" id="photoFile" hidden>
