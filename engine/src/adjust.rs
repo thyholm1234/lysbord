@@ -1,5 +1,5 @@
 //! Corrections that go with every look: exposure and white balance, on the photo before it.
-//! In a preset they are LightCraft's Exposure, Channel Mixer (input gains); here they go into a LUT.
+//! Presets don't carry them; here they go into a LUT.
 use crate::{color, cube::Cube, model};
 use lightcraft_pipeline::finish::{EXPOSURE_KNEE, exposure_scale};
 

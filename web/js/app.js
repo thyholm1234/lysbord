@@ -45,8 +45,8 @@ async function setSkin(on) {
 }
 
 /* ---------- corrections, the same for every look ---------- */
-/* Exposure and white balance work on the photo before the look. They show in the preview and go into presets
-   (Exposure, Channel Mixer) and LUT files. Formulas: engine/src/adjust.rs. */
+/* Exposure and white balance work on the photo before the look. They show in the preview and go into LUT files,
+   not into presets. Formulas: engine/src/adjust.rs. */
 const adj = { ev: 0, temp: 0, tint: 0 };
 const signed = (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('da-DK', { minimumFractionDigits: v ? d : 0 })}`;
 const gains = () => { const g = [2 ** (adj.temp * .004), 2 ** (-adj.tint * .003), 2 ** (-adj.temp * .007)], y = .2627 * g[0] + .678 * g[1] + .0593 * g[2]; return g.map(v => v / y); };
@@ -73,12 +73,11 @@ async function adjustRaw() {
   if (p.exp) { gpu.free(p.exp.tBig); gpu.free(p.exp.tSmall); }
   p.exp = { key, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
 }
-/** A look as it is saved: with the corrections in its name, its preset and its LUT. */
+/** A look as its LUT file is saved: with the corrections. Presets never carry them: they belong to each photo. */
 function finished(l) {
   if (!Object.values(adj).some(Boolean)) return l;
-  const id = Object.values(adj).map(v => String(v).replace('-', 'm')).join('-'), only = adj.ev && Object.values(adj).filter(Boolean).length === 1;
-  const settings = l.settings && { ...l.settings, ...(adj.ev && { light: { exposure: adj.ev } }), ...((adj.temp || adj.tint) && { channel_mixer: mixer() }) };
-  return { ...l, id: `${l.id}-j${id}`, name: `${l.name}, ${only ? `${signed(adj.ev, 1)} EV` : 'justeret'}`, settings, src: { ...l.src, adjust: { ...adj } } };
+  const only = adj.ev && !adj.temp && !adj.tint;
+  return { ...l, name: `${l.name}, ${only ? `${signed(adj.ev, 1)} EV` : 'justeret'}`, src: { ...l.src, adjust: { ...adj } } };
 }
 
 /* ---------- photo ---------- */
@@ -303,7 +302,7 @@ const files = async (looks, { presets = true, luts = true }) => {
   const out = [];
   if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera, notices(looks)) });
   if (presets && camera) out.push({ name: camera.file, data: new Uint8Array(await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer()) });
-  if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
+  if (luts) for (const l of looks.map(finished)) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
   if (notices(looks)) out.push({ name: 'LICENS.txt', data: notices(looks) });
   return out;
 };
@@ -313,11 +312,11 @@ async function busy(button, text, f) {
   button.disabled = false; button.textContent = old;
 }
 $('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => {
-  const l = finished(look());
+  const l = look();
   camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l], null, notices([l])));
 }));
 $('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = finished(look()); save(`${fileName(l.name)}.cube`, await cube(l)); }));
-$('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()].map(finished), {})))));
+$('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
 $('getCam').addEventListener('click', async () => save(camera.file, await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).blob()));
 
 /* ---------- wiring ---------- */
