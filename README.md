@@ -3,7 +3,7 @@
 Bladr i filmlooks på dit eget foto, og hent dem som LUT (`.cube`) og som preset til [LightCraft](https://github.com/storytold/lightcraft).
 
 - **Farvelooks:** Grøn, blå, rød, brun og teal/orange i tre udgaver. De fire første er farvet med kopimaskinens lys, teal/orange er en digital farvekorrektion oven på filmen.
-- **Justering:** Eksponering og hvidbalance til forhåndsvisningen af alle looks. Presets og LUT-filer er uden, for det hører til det enkelte foto. RAW-filer fremkaldes igen med justeringen.
+- **Justering:** Eksponering, hvidbalance og mætning til forhåndsvisningen af alle looks. Presets og LUT-filer er uden, for det hører til det enkelte foto. RAW-filer fremkaldes igen med justeringen.
 - **Cineon-LUT'er:** LUT'er til Cineon-log, som film-looks i DaVinci Resolve, bliver oversat til færdige fotos, når du tilføjer dem.
 - **Ægte hudfarve:** Et valg, der gælder både LUT og preset. Hudtoner beholder fotoets egen farve, mens looket styrer lys og resten af billedet. Valget går efter farven, så træ, sand og andre hudlignende farver kan følge med.
 - **Klassikere:** Biograflooks fra 1930'erne til 2000'erne: filmen på den kopi, den blev vist på, bleach bypass og Technicolor. Technicolor er en rekonstruktion, se `library/classics.py`.
@@ -40,7 +40,8 @@ Browsere slår kun WebGPU til på `localhost` og på HTTPS. Over almindelig HTTP
 | `camera/` | Rust → WebAssembly. LightCrafts RAW-dekoder, kameraprofiler og grundtone. Hentes først, når du åbner en RAW-fil. |
 | `web/js/gpu.js` | Tegner fotoet med WebGPU, ellers WebGL 2, ellers processoren. |
 | `web/library/` | De færdige LUT'er og presets. |
-| `web/profiles/` | Frit licenserede DCP-profiler til 53 kameraer. |
+| `web/profiles/` | Frit licenserede DCP-profiler til 91 kameraer: 53 fra RawTherapee og 38 fra `library/cameras.py`. |
+| `library/cameras.py` | Laver neutrale kameraprofiler af laboratoriemålinger af kameraernes farvefølsomhed. |
 | `library/generate.py` | Laver biblioteket forfra. |
 
 **Preview:** LightCrafts motor regner presettet ud for et gitter af farver (49 × 49 × 49), og GPU'en lægger resultatet på alle billedpunkter. LightCrafts egne GPU-programmer bruger compute shaders, som WebGL ikke har. Derfor er det gitteret, GPU'en får.
@@ -68,11 +69,11 @@ cargo install wasm-bindgen-cli --version 0.2.129
 ./build-wasm.sh
 ```
 
-Biblioteket laves forfra sådan (presettene tager omkring en time på to kerner):
+Biblioteket laves forfra sådan (`~/film` skal indeholde kilderne, der står i [CLAUDE.md](CLAUDE.md); kun nye looks regnes om til presets):
 
 ```sh
 pip install spectral_film_lut==0.20.1
-python library/generate.py
+python library/generate.py ~/film
 (cd engine && cargo run --release --example fit_library -- ../web/library)
 ```
 

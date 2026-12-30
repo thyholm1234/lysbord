@@ -2,11 +2,31 @@
 // The tables come from LightCraft's colour engine (WebAssembly); the GPU applies them to every pixel.
 // Interpolation is tetrahedral, as LightCraft applies a .cube, so greys stay on the grey axis.
 
-/** What happens to the photo before the look: exposure gain and white balance gains. */
-const NONE = { gain: 1, wb: [1, 1, 1], on: 0 };
+/* LightCraft's standard RAW curve: scene light (2^-10 to 2^3 of the sensor's white, quarter stops) to picture. */
+const RAW_CURVE = [.00111,.00132,.00157,.00186,.00221,.00263,.00313,.00372,.00442,.00526,.00625,.00743,.00882,.01049,.01246,.0148,.01758,.02088,.02478,.02941,.0349,.04138,.04905,.0581,.06878,.08136,.09616,.11353,.1339,.15772,.18553,.21792,.25556,.29922,.34974,.40812,.47548,.55315,.64268,.74592,.82693,.87451,.90543,.92686,.94238,.954,.96289,.96983,.97532,.97971,.98325,.98613,.98848];
+/** What Exposure multiplies a pixel by, at 32 levels of its largest channel (sRGB code 0 to 1), as LightCraft does it:
+    on a RAW the light changes before the RAW curve; on a finished picture it is a plain gain up to 0.5, then a shoulder
+    that keeps white on white. */
+export function exposure(ev, raw) {
+  const gain = 2 ** ev, last = RAW_CURVE.length - 1, at = x => { const c = Math.max(0, Math.min(last - 1e-6, x)), i = c | 0; return RAW_CURVE[i] + (RAW_CURVE[i + 1] - RAW_CURVE[i]) * (c - i); };
+  return Float32Array.from({ length: 32 }, (_, k) => {
+    if (!ev) return 1;
+    const e = Math.max(k, .5) / 31, m = e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4, y = m * gain;
+    if (raw) {
+      if (m < .0015) return gain;
+      let i = 0; while (i < last - 1 && RAW_CURVE[i + 1] < m) i++;
+      const x = Math.min(last, i + (m - RAW_CURVE[i]) / (RAW_CURVE[i + 1] - RAW_CURVE[i])), to = x + ev * 4;
+      return to < 0 ? gain : at(to) / at(x);
+    }
+    if (gain <= 1 || y <= .5) return gain;
+    const w = 2 * gain - 1, z = 2 * y - 1; return (.5 + .5 * z * (1 + z / (w * w)) / (1 + z)) / m;
+  });
+}
+/** What happens to the photo before the look: `scale` from exposure(), white balance gains and saturation (`on` is 0 or saturation + 1). */
+const NONE = { scale: new Float32Array(32).fill(1), wb: [1, 1, 1], on: 0 };
 
 const WGSL = /* wgsl */`
-struct U { uv: vec4f, split: f32, n: f32, two: f32, gain: f32, wb: vec4f }
+struct U { uv: vec4f, split: f32, n: f32, two: f32, pad: f32, wb: vec4f, scale: array<vec4f, 8> }
 @group(0) @binding(0) var<uniform> u: U;
 @group(0) @binding(1) var img: texture_2d<f32>;
 @group(0) @binding(2) var smp: sampler;
@@ -34,16 +54,16 @@ fn look(t: texture_3d<f32>, c: vec3f) -> vec3f {
   return textureLoad(t, i, 0).rgb * (1.0 - w.x) + textureLoad(t, i + a, 0).rgb * (w.x - w.y)
        + textureLoad(t, i + b, 0).rgb * (w.y - w.z) + textureLoad(t, i + vec3i(1), 0).rgb * w.z;
 }
-// LightCraft's Exposure on a finished picture: a plain gain up to the knee (0.5), then a shoulder that keeps white on white.
-// Then white balance: gains on linear Rec.2020
+// Exposure: a factor by the largest channel (see exposure()). Then white balance (gains) and saturation (distance
+// from the grey of the same luminance) on linear Rec.2020.
+fn factor(i: i32) -> f32 { return u.scale[i / 4][i % 4]; }
 fn expose(e: vec3f) -> vec3f {
-  if (u.gain == 1.0 && u.wb.w == 0.0) { return e; }
+  if (u.wb.w == 0.0) { return e; }
   let c = select(pow((e + 0.055) / 1.055, vec3f(2.4)), e / 12.92, e <= vec3f(0.04045));
   let q = vec3f(dot(c, vec3f(0.6274, 0.3293, 0.0433)), dot(c, vec3f(0.0691, 0.9195, 0.0114)), dot(c, vec3f(0.0164, 0.0880, 0.8956)));
-  let m = max(max(q.r, q.g), q.b);
-  let y = m * u.gain; var g = u.gain;
-  if (g > 1.0 && y > 0.5) { let w = 2.0 * g - 1.0; let z = 2.0 * y - 1.0; g = (0.5 + 0.5 * z * (1.0 + z / (w * w)) / (1.0 + z)) / m; }
-  let k = q * g * u.wb.rgb;
+  let m = max(max(q.r, q.g), q.b); let l = 31.0 * clamp(select(1.055 * pow(m, 1.0 / 2.4) - 0.055, m * 12.92, m <= 0.0031308), 0.0, 1.0);
+  let i = min(i32(l), 30); let g = mix(factor(i), factor(i + 1), l - f32(i));
+  let b = q * g * u.wb.rgb; let k = mix(vec3f(dot(b, vec3f(0.2627, 0.6780, 0.0593))), b, u.wb.w - 1.0);
   let o = clamp(vec3f(dot(k, vec3f(1.6605, -0.5876, -0.0728)), dot(k, vec3f(-0.1246, 1.1329, -0.0083)), dot(k, vec3f(-0.0182, -0.1006, 1.1187))), vec3f(0.0), vec3f(1.0));
   return select(1.055 * pow(o, vec3f(1.0 / 2.4)) - 0.055, o * 12.92, o <= vec3f(0.0031308));
 }
@@ -64,7 +84,7 @@ async function webgpu(lost) {
   ctx.configure({ device, format, alphaMode: 'opaque' });
   const module = device.createShaderModule({ code: WGSL });
   const pipe = await device.createRenderPipelineAsync({ layout: 'auto', vertex: { module }, fragment: { module, targets: [{ format }] } });
-  const ubo = device.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  const ubo = device.createBuffer({ size: 176, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
   const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' });
   device.lost.then(i => i.reason !== 'destroyed' && lost());
   return {
@@ -82,7 +102,7 @@ async function webgpu(lost) {
     free(x) { x?.t.destroy(); },
     draw(w, h, photo, a, b, split = 0, uv = [0, 0, 1, 1], pre = NONE) {
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      device.queue.writeBuffer(ubo, 0, new Float32Array([...uv, split, b.n, a ? 1 : 0, pre.gain, ...pre.wb, pre.on]));
+      device.queue.writeBuffer(ubo, 0, new Float32Array([...uv, split, b.n, a ? 1 : 0, 0, ...pre.wb, pre.on, ...pre.scale]));
       const group = device.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [
         { binding: 0, resource: { buffer: ubo } }, { binding: 1, resource: photo.t.createView() }, { binding: 2, resource: sampler },
         { binding: 3, resource: (a ?? b).t.createView() }, { binding: 4, resource: b.t.createView() }] });
@@ -99,7 +119,7 @@ out vec2 t; void main(){ vec2 q = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2);
 const FRAG = `#version 300 es
 precision highp float; precision highp int; precision highp sampler3D;
 in vec2 t; out vec4 o;
-uniform sampler2D img; uniform sampler3D ta, tb; uniform vec4 uv; uniform float split, gain; uniform vec4 wb; uniform bool two;
+uniform sampler2D img; uniform sampler3D ta, tb; uniform vec4 uv; uniform float split, scale[32]; uniform vec4 wb; uniform bool two;
 vec3 look(sampler3D s, vec3 c){
   int n = textureSize(s, 0).x;
   vec3 p = clamp(c, 0.0, 1.0) * float(n - 1); ivec3 i = min(ivec3(p), ivec3(n - 2)); vec3 f = p - vec3(i), w; ivec3 a, b;
@@ -116,12 +136,12 @@ vec3 look(sampler3D s, vec3 c){
        + texelFetch(s, i + b, 0).rgb * (w.y - w.z) + texelFetch(s, i + ivec3(1), 0).rgb * w.z;
 }
 vec3 expose(vec3 e){
-  if (gain == 1.0 && wb.w == 0.0) return e;
+  if (wb.w == 0.0) return e;
   vec3 c = mix(pow((e + 0.055) / 1.055, vec3(2.4)), e / 12.92, vec3(lessThanEqual(e, vec3(0.04045))));
   vec3 q = vec3(dot(c, vec3(0.6274, 0.3293, 0.0433)), dot(c, vec3(0.0691, 0.9195, 0.0114)), dot(c, vec3(0.0164, 0.0880, 0.8956)));
-  float m = max(max(q.r, q.g), q.b), y = m * gain, g = gain;
-  if (g > 1.0 && y > 0.5) { float w = 2.0 * g - 1.0, z = 2.0 * y - 1.0; g = (0.5 + 0.5 * z * (1.0 + z / (w * w)) / (1.0 + z)) / m; }
-  vec3 k = q * g * wb.rgb;
+  float m = max(max(q.r, q.g), q.b), l = 31.0 * clamp(m <= 0.0031308 ? m * 12.92 : 1.055 * pow(m, 1.0 / 2.4) - 0.055, 0.0, 1.0);
+  int i = min(int(l), 30); float g = mix(scale[i], scale[i + 1], l - float(i));
+  vec3 b = q * g * wb.rgb, k = mix(vec3(dot(b, vec3(0.2627, 0.6780, 0.0593))), b, wb.w - 1.0);
   vec3 o = clamp(vec3(dot(k, vec3(1.6605, -0.5876, -0.0728)), dot(k, vec3(-0.1246, 1.1329, -0.0083)), dot(k, vec3(-0.0182, -0.1006, 1.1187))), 0.0, 1.0);
   return mix(1.055 * pow(o, vec3(1.0 / 2.4)) - 0.055, o * 12.92, vec3(lessThanEqual(o, vec3(0.0031308))));
 }
@@ -141,7 +161,7 @@ function webgl(lost) {
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog); gl.bindVertexArray(gl.createVertexArray());
-  const at = n => gl.getUniformLocation(prog, n), loc = { uv: at('uv'), split: at('split'), two: at('two'), gain: at('gain'), wb: at('wb') };
+  const at = n => gl.getUniformLocation(prog, n), loc = { uv: at('uv'), split: at('split'), two: at('two'), scale: at('scale'), wb: at('wb') };
   ['img', 'ta', 'tb'].forEach((n, i) => gl.uniform1i(at(n), i));
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost(); });
   const tex = (target, filter) => {
@@ -170,7 +190,7 @@ function webgl(lost) {
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, photo.t);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_3D, (a ?? b).t);
       gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, b.t);
-      gl.uniform4fv(loc.uv, uv); gl.uniform1f(loc.split, split); gl.uniform1i(loc.two, a ? 1 : 0); gl.uniform1f(loc.gain, pre.gain); gl.uniform4f(loc.wb, ...pre.wb, pre.on);
+      gl.uniform4fv(loc.uv, uv); gl.uniform1f(loc.split, split); gl.uniform1i(loc.two, a ? 1 : 0); gl.uniform1fv(loc.scale, pre.scale); gl.uniform4f(loc.wb, ...pre.wb, pre.on);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
@@ -178,10 +198,10 @@ function webgl(lost) {
 
 const dec = Float32Array.from({ length: 256 }, (_, i) => i <= 10 ? i / 255 / 12.92 : ((i / 255 + .055) / 1.055) ** 2.4);
 const enc = v => 255 * (v <= .0031308 ? Math.max(0, v) * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - .055);
-function expose(d, k, { gain, wb }) {
-  const r = dec[d[k]], g = dec[d[k + 1]], b = dec[d[k + 2]], x = .6274 * r + .3293 * g + .0433 * b, y = .0691 * r + .9195 * g + .0114 * b, z = .0164 * r + .088 * g + .8956 * b, m = Math.max(x, y, z), t = m * gain;
-  if (gain > 1 && t > .5) { const w = 2 * gain - 1, q = 2 * t - 1; gain = (.5 + .5 * q * (1 + q / (w * w)) / (1 + q)) / m; }
-  const R = x * gain * wb[0], G = y * gain * wb[1], B = z * gain * wb[2];
+function expose(d, k, { scale, wb, on }) {
+  const r = dec[d[k]], g = dec[d[k + 1]], b = dec[d[k + 2]], x = .6274 * r + .3293 * g + .0433 * b, y = .0691 * r + .9195 * g + .0114 * b, z = .0164 * r + .088 * g + .8956 * b, e = enc(Math.max(x, y, z)) / 255 * 31, i = Math.min(e | 0, 30), gain = scale[i] + (scale[i + 1] - scale[i]) * (e - i);
+  let R = x * gain * wb[0], G = y * gain * wb[1], B = z * gain * wb[2]; const l = .2627 * R + .678 * G + .0593 * B, s = on - 1;
+  R = l + (R - l) * s; G = l + (G - l) * s; B = l + (B - l) * s;
   return [enc(1.6605 * R - .5876 * G - .0728 * B), enc(-.1246 * R + 1.1329 * G - .0083 * B), enc(-.0182 * R - .1006 * G + 1.1187 * B)];
 }
 function cpu() {

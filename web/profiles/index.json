@@ -1,10 +1,57 @@
 [
 {
+"model": "Canon EOS 100D",
+"name": "Canon EOS 100D",
+"file": "Canon EOS 100D.dcp",
+"profile": "dcp:canon-eos-100d-canon-eos-100d",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS REBEL SL1",
+"Canon EOS Kiss X7"
+]
+},
+{
+"model": "Canon EOS 200D",
+"name": "Canon EOS 200D",
+"file": "Canon EOS 200D.dcp",
+"profile": "dcp:canon-eos-200d-canon-eos-200d",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS Rebel SL2",
+"Canon EOS Kiss X9"
+]
+},
+{
+"model": "Canon EOS 400D DIGITAL",
+"name": "Canon EOS 400D",
+"file": "Canon EOS 400D DIGITAL.dcp",
+"profile": "dcp:canon-eos-400d-digital-canon-eos-400d-digital",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS DIGITAL REBEL XTi",
+"Canon EOS Kiss Digital X"
+]
+},
+{
+"model": "Canon EOS 5D",
+"name": "Canon EOS 5D",
+"file": "Canon EOS 5D.dcp",
+"profile": "dcp:canon-eos-5d-canon-eos-5d",
+"licence": "Apache-2.0"
+},
+{
 "model": "Canon EOS 5D Mark II",
 "name": "Canon EOS 5D Mark II",
 "file": "Canon EOS 5D Mark II.dcp",
 "profile": "dcp:canon-eos-5d-mark-ii-canon-eos-5d-mark-ii",
 "licence": "RawTherapee CC0"
+},
+{
+"model": "Canon EOS 5D Mark III",
+"name": "Canon EOS 5D Mark III",
+"file": "Canon EOS 5D Mark III.dcp",
+"profile": "dcp:canon-eos-5d-mark-iii-canon-eos-5d-mark-iii",
+"licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS 5D MARK IV",
@@ -14,11 +61,50 @@
 "licence": "public domain"
 },
 {
+"model": "Canon EOS 5DS",
+"name": "Canon EOS 5DS",
+"file": "Canon EOS 5DS.dcp",
+"profile": "dcp:canon-eos-5ds-canon-eos-5ds",
+"licence": "Apache-2.0"
+},
+{
+"model": "Canon EOS 5DS R",
+"name": "Canon EOS 5DS R",
+"file": "Canon EOS 5DS R.dcp",
+"profile": "dcp:canon-eos-5ds-r-canon-eos-5ds-r",
+"licence": "Apache-2.0"
+},
+{
+"model": "Canon EOS 600D",
+"name": "Canon EOS 600D",
+"file": "Canon EOS 600D.dcp",
+"profile": "dcp:canon-eos-600d-canon-eos-600d",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS REBEL T3i",
+"Canon EOS Kiss X5"
+]
+},
+{
+"model": "Canon EOS 6D Mark II",
+"name": "Canon EOS 6D Mark II",
+"file": "Canon EOS 6D Mark II.dcp",
+"profile": "dcp:canon-eos-6d-mark-ii-canon-eos-6d-mark-ii",
+"licence": "Apache-2.0"
+},
+{
 "model": "CANON EOS 800D",
 "name": "Canon EOS 800D",
 "file": "CANON EOS 800D.dcp",
 "profile": "dcp:canon-eos-800d-canon-eos-800d",
 "licence": "public domain"
+},
+{
+"model": "Canon EOS M",
+"name": "Canon EOS M",
+"file": "Canon EOS M.dcp",
+"profile": "dcp:canon-eos-m-canon-eos-m",
+"licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS M50",
@@ -42,11 +128,42 @@
 "licence": "public domain"
 },
 {
+"model": "Canon EOS R10",
+"name": "Canon EOS R10",
+"file": "Canon EOS R10.dcp",
+"profile": "dcp:canon-eos-r10-canon-eos-r10",
+"licence": "Apache-2.0"
+},
+{
 "model": "CANON EOS R5",
 "name": "Canon EOS R5",
 "file": "Canon EOS R5.dcp",
 "profile": "dcp:canon-eos-r5-canon-eos-r5",
 "licence": "public domain"
+},
+{
+"model": "Canon EOS R5 C",
+"name": "Canon EOS R5 C",
+"file": "Canon EOS R5 C.dcp",
+"profile": "dcp:canon-eos-r5-c-canon-eos-r5-c",
+"licence": "Apache-2.0"
+},
+{
+"model": "Canon EOS R5m2",
+"name": "Canon EOS R5 Mark II",
+"file": "Canon EOS R5m2.dcp",
+"profile": "dcp:canon-eos-r5m2-canon-eos-r5m2",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS R5 Mark II"
+]
+},
+{
+"model": "Canon EOS R50",
+"name": "Canon EOS R50",
+"file": "Canon EOS R50.dcp",
+"profile": "dcp:canon-eos-r50-canon-eos-r50",
+"licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS R6",
@@ -56,11 +173,28 @@
 "licence": "public domain"
 },
 {
+"model": "Canon EOS R6m2",
+"name": "Canon EOS R6 Mark II",
+"file": "Canon EOS R6m2.dcp",
+"profile": "dcp:canon-eos-r6m2-canon-eos-r6m2",
+"licence": "Apache-2.0",
+"also": [
+"Canon EOS R6 Mark II"
+]
+},
+{
 "model": "Canon EOS R8",
 "name": "Canon EOS R8",
 "file": "Canon EOS R8.dcp",
 "profile": "dcp:canon-eos-r8-canon-eos-r8",
 "licence": "RawTherapee CC0"
+},
+{
+"model": "CANON EOS REBEL SL3",
+"name": "Canon EOS Rebel SL3",
+"file": "CANON EOS 250D.dcp",
+"profile": "dcp:canon-eos-rebel-sl3-canon-eos-250d",
+"licence": "public domain"
 },
 {
 "model": "Canon EOS RP",
@@ -70,11 +204,11 @@
 "licence": "RawTherapee CC0"
 },
 {
-"model": "CANON EOS REBEL SL3",
-"name": "Canon EOS Rebel SL3",
-"file": "CANON EOS 250D.dcp",
-"profile": "dcp:canon-eos-rebel-sl3-canon-eos-250d",
-"licence": "public domain"
+"model": "Canon EOS-1D X Mark II",
+"name": "Canon EOS-1D X Mark II",
+"file": "Canon EOS-1D X Mark II.dcp",
+"profile": "dcp:canon-eos-1d-x-mark-ii-canon-eos-1d-x-mark-ii",
+"licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS-1D X Mark III",
@@ -91,6 +225,13 @@
 "licence": "RawTherapee CC0"
 },
 {
+"model": "Canon EOS-1Ds Mark III",
+"name": "Canon EOS-1Ds Mark III",
+"file": "Canon EOS-1Ds Mark III.dcp",
+"profile": "dcp:canon-eos-1ds-mark-iii-canon-eos-1ds-mark-iii",
+"licence": "Apache-2.0"
+},
+{
 "model": "CANON POWERSHOT G1 X MARK II",
 "name": "Canon PowerShot G1 X Mark II",
 "file": "Canon PowerShot G1 X Mark II.dcp",
@@ -103,6 +244,27 @@
 "file": "CANON POWERSHOT G5 X MARK II.dcp",
 "profile": "dcp:canon-powershot-g5-x-mark-ii-canon-powershot-g5-x-mark-ii",
 "licence": "public domain"
+},
+{
+"model": "Canon PowerShot S90",
+"name": "Canon PowerShot S90",
+"file": "Canon PowerShot S90.dcp",
+"profile": "dcp:canon-powershot-s90-canon-powershot-s90",
+"licence": "Apache-2.0"
+},
+{
+"model": "FUJIFILM GFX 100",
+"name": "Fujifilm GFX 100",
+"file": "FUJIFILM GFX 100.dcp",
+"profile": "dcp:fujifilm-gfx-100-fujifilm-gfx-100",
+"licence": "Apache-2.0"
+},
+{
+"model": "FUJIFILM GFX100S",
+"name": "Fujifilm GFX 100S",
+"file": "FUJIFILM GFX100S.dcp",
+"profile": "dcp:fujifilm-gfx100s-fujifilm-gfx100s",
+"licence": "Apache-2.0"
 },
 {
 "model": "FUJIFILM X-A5",
@@ -161,6 +323,27 @@
 "licence": "RawTherapee CC0"
 },
 {
+"model": "Hasselblad L1D-20c",
+"name": "Hasselblad L1D-20c (DJI Mavic 2 Pro)",
+"file": "Hasselblad L1D-20c.dcp",
+"profile": "dcp:hasselblad-l1d-20c-hasselblad-l1d-20c",
+"licence": "Apache-2.0"
+},
+{
+"model": "Hasselblad L2D-20c",
+"name": "Hasselblad L2D-20c (DJI Mavic 3)",
+"file": "Hasselblad L2D-20c.dcp",
+"profile": "dcp:hasselblad-l2d-20c-hasselblad-l2d-20c",
+"licence": "Apache-2.0"
+},
+{
+"model": "NIKON D200",
+"name": "Nikon D200",
+"file": "NIKON D200.dcp",
+"profile": "dcp:nikon-d200-nikon-d200",
+"licence": "Apache-2.0"
+},
+{
 "model": "NIKON D3300",
 "name": "Nikon D3300",
 "file": "NIKON D3300.dcp",
@@ -175,6 +358,13 @@
 "licence": "public domain"
 },
 {
+"model": "NIKON D5100",
+"name": "Nikon D5100",
+"file": "NIKON D5100.dcp",
+"profile": "dcp:nikon-d5100-nikon-d5100",
+"licence": "Apache-2.0"
+},
+{
 "model": "NIKON D5300",
 "name": "Nikon D5300",
 "file": "NIKON D5300.dcp",
@@ -187,6 +377,27 @@
 "file": "NIKON D610.dcp",
 "profile": "dcp:nikon-d610-nikon-d610",
 "licence": "public domain"
+},
+{
+"model": "NIKON D70",
+"name": "Nikon D70",
+"file": "NIKON D70.dcp",
+"profile": "dcp:nikon-d70-nikon-d70",
+"licence": "Apache-2.0"
+},
+{
+"model": "NIKON D700",
+"name": "Nikon D700",
+"file": "NIKON D700.dcp",
+"profile": "dcp:nikon-d700-nikon-d700",
+"licence": "Apache-2.0"
+},
+{
+"model": "NIKON D7000",
+"name": "Nikon D7000",
+"file": "NIKON D7000.dcp",
+"profile": "dcp:nikon-d7000-nikon-d7000",
+"licence": "Apache-2.0"
 },
 {
 "model": "NIKON D7100",
@@ -208,6 +419,20 @@
 "file": "NIKON D800.dcp",
 "profile": "dcp:nikon-d800-nikon-d800",
 "licence": "public domain"
+},
+{
+"model": "NIKON D800E",
+"name": "Nikon D800E",
+"file": "NIKON D800E.dcp",
+"profile": "dcp:nikon-d800e-nikon-d800e",
+"licence": "Apache-2.0"
+},
+{
+"model": "NIKON D810",
+"name": "Nikon D810",
+"file": "NIKON D810.dcp",
+"profile": "dcp:nikon-d810-nikon-d810",
+"licence": "Apache-2.0"
 },
 {
 "model": "NIKON D850",
@@ -287,6 +512,13 @@
 "licence": "public domain"
 },
 {
+"model": "Panasonic DC-GX9",
+"name": "Panasonic DC-GX9",
+"file": "Panasonic DC-GX9.dcp",
+"profile": "dcp:panasonic-dc-gx9-panasonic-dc-gx9",
+"licence": "Apache-2.0"
+},
+{
 "model": "PANASONIC DC-S5M2",
 "name": "Panasonic DC-S5M2",
 "file": "PANASONIC DC-S5M2.dcp",
@@ -329,6 +561,13 @@
 "licence": "public domain"
 },
 {
+"model": "SONY ILCE-7M3",
+"name": "Sony A7 III (ILCE-7M3)",
+"file": "SONY ILCE-7M3.dcp",
+"profile": "dcp:sony-ilce-7m3-sony-ilce-7m3",
+"licence": "Apache-2.0"
+},
+{
 "model": "SONY ILCE-7M4",
 "name": "Sony A7 IV (ILCE-7M4)",
 "file": "SONY ILCE-7M4.dcp",
@@ -343,11 +582,56 @@
 "licence": "public domain"
 },
 {
+"model": "SONY ILCE-7CM2",
+"name": "Sony A7C II (ILCE-7CM2)",
+"file": "SONY ILCE-7CM2.dcp",
+"profile": "dcp:sony-ilce-7cm2-sony-ilce-7cm2",
+"licence": "Apache-2.0"
+},
+{
+"model": "SONY ILCE-7RM2",
+"name": "Sony A7R II (ILCE-7RM2)",
+"file": "SONY ILCE-7RM2.dcp",
+"profile": "dcp:sony-ilce-7rm2-sony-ilce-7rm2",
+"licence": "Apache-2.0"
+},
+{
+"model": "SONY ILCE-7RM3",
+"name": "Sony A7R III (ILCE-7RM3)",
+"file": "SONY ILCE-7RM3.dcp",
+"profile": "dcp:sony-ilce-7rm3-sony-ilce-7rm3",
+"licence": "Apache-2.0",
+"also": [
+"SONY ILCE-7RM3A"
+]
+},
+{
 "model": "SONY ILCE-7RM4",
 "name": "Sony A7R IV (ILCE-7RM4)",
 "file": "SONY ILCE-7RM4.dcp",
 "profile": "dcp:sony-ilce-7rm4-sony-ilce-7rm4",
 "licence": "public domain"
+},
+{
+"model": "SONY ILCE-7RM4A",
+"name": "Sony A7R IV A (ILCE-7RM4A)",
+"file": "SONY ILCE-7RM4A.dcp",
+"profile": "dcp:sony-ilce-7rm4a-sony-ilce-7rm4a",
+"licence": "Apache-2.0"
+},
+{
+"model": "SONY ILCE-7RM5",
+"name": "Sony A7R V (ILCE-7RM5)",
+"file": "SONY ILCE-7RM5.dcp",
+"profile": "dcp:sony-ilce-7rm5-sony-ilce-7rm5",
+"licence": "Apache-2.0"
+},
+{
+"model": "SONY ILCE-7SM2",
+"name": "Sony A7S II (ILCE-7SM2)",
+"file": "SONY ILCE-7SM2.dcp",
+"profile": "dcp:sony-ilce-7sm2-sony-ilce-7sm2",
+"licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7SM3",
@@ -362,6 +646,13 @@
 "file": "SONY ILCE-9.dcp",
 "profile": "dcp:sony-ilce-9-sony-ilce-9",
 "licence": "public domain"
+},
+{
+"model": "SONY DSC-RX100M4",
+"name": "Sony DSC-RX100M4",
+"file": "SONY DSC-RX100M4.dcp",
+"profile": "dcp:sony-dsc-rx100m4-sony-dsc-rx100m4",
+"licence": "Apache-2.0"
 },
 {
 "model": "SONY DSC-RX100M6",

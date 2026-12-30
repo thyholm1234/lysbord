@@ -1,0 +1,43 @@
+# Lysbord: noter til den, der udvikler videre
+
+Webapp med filmlooks (LUT'er og LightCraft-presets), som prøves på eget foto. Al behandling sker på brugerens enhed. README.md forklarer brug og opbygning, THIRD_PARTY.md licenserne.
+
+## Aftaler med ejeren
+- Svar og skriv brugerflade på dansk. Kode og kodekommentarer er på engelsk.
+- Meget simpelt, lækkert UI, der virker på mobil og computer. Følg <https://developer.chrome.com/docs/modern-web-guidance>.
+- Preview bruger LightCrafts egen motor. Presets skal ramme deres LUT så præcist som muligt (mål: 99 %).
+- Eksponering, hvidbalance og mætning er kun til visningen. De må aldrig ind i presets eller LUT-filer. Der skal ikke være skydere til afrulning.
+- Kun data med klar, fri licens. Hver kilde skrives i THIRD_PARTY.md og `tools/licenser-top.txt`; kør derefter `python3 tools/licenses.py`.
+- Repoet er offentligt: ingen private fotos, stier eller nøgler. Ejeren fotograferer med Sony A7 IV.
+
+## Kør
+```sh
+python3 -m http.server -d web 8078      # hurtig udvikling, ingen byggetrin for web/
+docker compose up -d --build            # som i drift, port 8080
+python3 tools/check/app.py http://localhost:8078/ /usr/bin/google-chrome [foto.dng]   # røgtest, kræver playwright
+./build-wasm.sh engine|camera           # kun efter ændringer i Rust; første gang tager det længe
+```
+Rust 1.95+ (seneste byg: 1.97), mål `wasm32-unknown-unknown`, `wasm-bindgen-cli` 0.2.129. LightCraft hentes som git-afhængighed, v0.24.0.
+
+## Biblioteket
+- `library/generate.py <mappe>` laver LUT'erne. Mappen skal indeholde tre kloner: `fotufilm-engine` (DhaliwalX, ad0eec95), `spektrafilm` (andreavolpato, 3bb2c2d2) og `negs` (noahhaasis, 1eeef541). Kræver `spectral_film_lut==0.20.1`.
+- `library/more_films.py` omregner de tre kilder, `classics.py` er Technicolor og sølvprint, `colours.py` er farvelooks.
+- `cargo run --release --example fit_library -- ../web/library` (i `engine/`) finder presets. Resultaterne ligger i `engine/fits`, så kun nye looks regnes. Slet et looks fil for at regne det igen. `<id>.skin.json` er udgaven med ægte hudfarve (`engine/src/skin.rs`).
+- `library/cameras.py <rawtoaces-data v1.1.0>` laver de 38 kameraprofiler af laboratoriemålinger. `tools/check/profiles.py` kører dem gennem LightCrafts egen kode.
+
+## Værd at vide
+- `web/js/gpu.js` har tre tegnemetoder (WebGPU, WebGL 2, processor), der skal give det samme. Ret altid alle tre.
+- Eksponering: `exposure()` i gpu.js er hurtigvisningen. For RAW fremkalder `camera.wasm` derefter fotoet igen med eksponeringen. Hvidbalance og mætning klarer GPU'en alene.
+- LightCrafts RAW-kurve er stejl op til ca. 230 af 255 og flader brat ud (`tools/check/tone.rs` skriver den ud). Hæves eksponeringen, presses skyer sammen dér, før filmlooket ser dem. LightCrafts Highlights-skyder henter en del tilbage.
+- LUT'erne regner LightCrafts standardkurve baglæns først (`engine/examples/untone.rs`), fordi filmene forventer scenelys.
+- Presets er bundet til LightCrafts proces 28. En ny LightCraft-udgave kan kræve nye fits.
+- `tools/artifact/build.py <mappe>` laver udgaven til claude.ai (filerne samlet i pakker, hentning via Claude).
+
+## Ikke afprøvet
+Ægte ARW fra A7 IV i testene, presets i selve LightCraft-programmet, ægte hudfarve på mange hudtoner.
+
+## Idéer, der er foreslået, men ikke besluttet
+- Højlys-skyder til visningen. En målt profil til A7 IV af samme slags som de 38.
+- Sort-hvid: Ilford Delta 100/400, Pan F Plus, XP2 Super, SFX 200, Ortho Plus, Kodak T-Max 400, P3200, Kentmere 100/400. Farve: Ektachrome E100VS.
+- Looks: krydsfremkaldt, tonet sort-hvid, falmet print, dag som nat, tofarvet Technicolor, pushet film. Filmkorn.
+- Leica: ingen åben licens fundet til Leicas profiler eller Leica Looks.

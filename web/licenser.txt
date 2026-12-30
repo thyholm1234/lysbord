@@ -33,7 +33,9 @@ Fuji Provia 400X, Fuji Sensia 100, Fuji Sensia 200, Fuji Sensia 400, Fuji Superi
 Fuji True Definition 400, Fuji Velvia 100F, Fujifilm Reala Ace 100, Kodak Portra 400NC,
 Kodak Portra 400VC, Konica Professional 160.
 Farvemotor: LightCraft og craft-libs, MIT eller Apache-2.0. Her bruges MIT.
-Kameraprofiler: RawTherapee. Hver fil er selv mærket "public domain" eller "RawTherapee CC0".
+Kameraprofiler: RawTherapee. 53 filer, som selv er mærket "public domain" eller "RawTherapee CC0".
+38 profiler er lavet af Lysbord ud fra målinger i rawtoaces-data v1.1.0 (Academy Software Foundation, Apache-2.0)
+og CIE 1931 (CIE, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Målingerne er regnet om til DCP-profiler.
 Kameramatricer: afledt af rawtoaces-data (Academy Software Foundation), Apache-2.0, og af
 CIE 1931-farvefunktionerne (CIE), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 JPEG: This software is based in part on the work of the Independent JPEG Group.

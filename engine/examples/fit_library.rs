@@ -4,7 +4,7 @@ use rayon::prelude::*;
 fn gunzip(b: &[u8]) -> Vec<u8> { miniz_oxide::inflate::decompress_to_vec(&b[10..b.len() - 8]).expect("gzip without optional fields") }
 fn main() {
     let dir = std::path::PathBuf::from(std::env::args().nth(1).expect("library folder"));
-    let cache = dir.join("../../engine/target/fits");
+    let cache = dir.join("../../engine/fits");
     std::fs::create_dir_all(&cache).unwrap();
     let looks: Vec<serde_json::Value> = serde_json::from_slice(&std::fs::read(dir.join("looks.json")).unwrap()).unwrap();
     for skin in [false, true] { pass(&dir, &cache, &looks, skin); }

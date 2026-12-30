@@ -42,6 +42,7 @@
       <label><input type="checkbox" id="every"><span>Vis alle papirer</span></label>
       <label><input type="checkbox" class="skin"><span>Ægte hudfarve</span></label>
       <button type="button" id="adjOpen" aria-expanded="false" aria-controls="adjHome"><span>Justér</span></button>
+      <label class="size"><span>Størrelse</span><input type="range" id="size" min="1" max="4" step="1" value="1"></label>
     </div>
     <output id="total" for="q every"></output>
   </form>
@@ -50,6 +51,7 @@
       <label><span>Eksponering</span><input type="range" name="ev" min="-2" max="2" step="0.1" value="0" style="--a:#222;--b:#ddd"><output>0</output></label>
       <label><span>Temperatur</span><input type="range" name="temp" min="-100" max="100" step="1" value="0" style="--a:#4a7dd0;--b:#d9a441"><output>0</output></label>
       <label><span>Farvetone</span><input type="range" name="tint" min="-100" max="100" step="1" value="0" style="--a:#5aa858;--b:#b85ab0"><output>0</output></label>
+      <label><span>Mætning</span><input type="range" name="sat" min="-100" max="100" step="1" value="0" style="--a:#888;--b:#d0563f"><output>0</output></label>
       <p>Kun til visningen, for alle looks. <button type="button" id="adjReset" hidden>Nulstil alt</button></p>
     </div>
   </section>
@@ -112,7 +114,7 @@
   <p>Lysbord er fri software under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>, uden garanti. <a href="https://github.com/thyholm1234/lysbord">Hent kildekoden</a>.</p>
   <p><b>Brug alle looks frit på dine fotos og videoer, også i betalt arbejde.</b> Resultatet er dit.</p>
   <p>Selve filerne er under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: Del dem gerne, nævn Lysbord, men sælg dem ikke. Film med data fra <a href="https://fotufilm.com">Fotufilm</a>, <a href="https://github.com/noahhaasis/negs">Negs</a> eller <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> er under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>: Nævn også kilden, og behold licensen. Kilden står ved hver film.</p>
-  <p>Eksempelfoto: <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">Daniel Büchele</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Kameraprofiler: RawTherapee, public domain og CC0. Filmsimulering og farvemotor: MIT.</p>
+  <p>Eksempelfoto: <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">Daniel Büchele</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Kameraprofiler: RawTherapee (public domain og CC0) og Lysbord ud fra målinger i rawtoaces-data (Apache-2.0). Filmsimulering og farvemotor: MIT.</p>
   <pre id="licenceText" tabindex="0" aria-label="Alle licenstekster"></pre>
 </details></footer>
 <input type="file" id="lutFile" accept=".cube,.png,image/png" multiple hidden>

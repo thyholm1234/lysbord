@@ -1,4 +1,4 @@
-import { createGpu } from './gpu.js';
+import { createGpu, exposure } from './gpu.js';
 import { spawn } from './worker.js';
 import { fileName, lcpreset, save, zip } from './export.js';
 import * as store from './store.js';
@@ -45,13 +45,13 @@ async function setSkin(on) {
 }
 
 /* ---------- corrections, the same for every look ---------- */
-/* Exposure and white balance work on the photo before the look, in the preview only: presets and LUT files are the
+/* Exposure, white balance and saturation work on the photo before the look, in the preview only: presets and LUT files are the
    look alone. The formulas are LightCraft's Exposure and gains on linear Rec.2020. */
-const adj = { ev: 0, temp: 0, tint: 0 };
+const adj = { ev: 0, temp: 0, tint: 0, sat: 0 };
+const satur = () => 1 + adj.sat * (adj.sat > 0 ? .008 : .01), LUMA = [.2627, .678, .0593];
 const signed = (v, d) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('da-DK', { minimumFractionDigits: v ? d : 0 })}`;
 const gains = () => { const g = [2 ** (adj.temp * .004), 2 ** (-adj.tint * .003), 2 ** (-adj.temp * .007)], y = .2627 * g[0] + .678 * g[1] + .0593 * g[2]; return g.map(v => v / y); };
-const preKey = () => `${adj.ev}|${adj.temp}|${adj.tint}`;
-const mixer = () => { const [r, g, b] = gains().map(v => Math.round(v * 1000) / 10); return { red: { red: r }, green: { green: g }, blue: { blue: b } }; };
+const preKey = () => `${adj.ev}|${adj.temp}|${adj.tint}|${adj.sat}`;
 function redraw() { for (const c of cards.values()) c.dirty = true; paintVisible(); if (current) drawBig(); }
 function setAdjust(name, v, done) {
   if (name) adj[name] = v; else for (const k in adj) adj[k] = 0;
@@ -64,14 +64,14 @@ function setAdjust(name, v, done) {
   }
 }
 /** The photo to put looks on, and what the GPU still has to do to it. */
-const corrected = (p, size) => p.exp?.key === preKey() ? [p.exp[size]] : [p[size], { gain: 2 ** adj.ev, wb: gains(), on: preKey() === '0|0|0' ? 0 : 1 }];
-/** A RAW holds more light than the picture shows, so LightCraft develops it again with the corrections. */
+const corrected = (p, size) => { const x = p.exp?.ev === adj.ev; return [(x ? p.exp : p)[size], { scale: exposure(x ? 0 : adj.ev, p.raw), wb: gains(), on: preKey() === '0|0|0|0' ? 0 : 1 + satur() }]; };
+/** A RAW holds more light than the picture shows, so LightCraft develops it again with the exposure. The GPU does the rest. */
 async function adjustRaw() {
-  const p = photo, key = preKey(); if (!p?.raw || key === '0|0|0' || p.exp?.key === key) return;
-  const src = await developed({ light: { exposure: adj.ev }, channel_mixer: mixer() }); if (photo !== p || preKey() !== key) return;
-  const [big, small] = await Promise.all([scaled(src, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(src, 640)]); if (photo !== p || preKey() !== key) return;
+  const p = photo, ev = adj.ev; if (!p?.raw || !ev || p.exp?.ev === ev) return;
+  const src = await developed({ light: { exposure: ev } }); if (photo !== p || adj.ev !== ev) return;
+  const [big, small] = await Promise.all([scaled(src, Math.min(gpu.slow ? 1200 : 2400, gpu.max)), scaled(src, 640)]); if (photo !== p || adj.ev !== ev) return;
   if (p.exp) { gpu.free(p.exp.tBig); gpu.free(p.exp.tSmall); }
-  p.exp = { key, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
+  p.exp = { ev, tBig: gpu.photo(big), tSmall: gpu.photo(small) }; redraw();
 }
 /* ---------- photo ---------- */
 async function scaled(src, edge) {
@@ -101,7 +101,7 @@ async function openPhoto(file) {
       say('Åbner RAW-filen …');
       cameraWorker ??= spawn(here('camera-worker.js'));
       const bytes = await file.arrayBuffer(), model = await cameraWorker.ask('open', { bytes }, { transfer: [bytes] });
-      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), hit = cameras.find(c => norm(c.model) === norm(model) || norm(model).endsWith(norm(c.model.replace(/^\S+ /, ''))) && norm(model).startsWith(norm(c.model.split(' ')[0])));
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), hit = cameras.find(c => [c.model, ...c.also ?? []].some(m => norm(m) === norm(model))) ?? cameras.find(c => norm(model).endsWith(norm(c.model.replace(/^\S+ /, ''))) && norm(model).startsWith(norm(c.model.split(' ')[0])));
       setCamera(hit, false);                       // (none for a camera without a profile here: another camera's would be wrong)
       photoRaw = file.name; await develop();
       const shown = model.replace(/ CORPORATION/i, '').replace(/^(\S+) \1/i, '$1');
@@ -139,12 +139,25 @@ async function paintVisible() {
       try {
         const t = await lookTable(l, THUMB), cv = c.canvas, r = Math.min(2, devicePixelRatio), w = Math.round((cv.clientWidth || 290) * r), h = Math.round(w * 2 / 3);
         const a = photo.w / photo.h, k = 1.5 / a, uv = k < 1 ? [(1 - k) / 2, 0, k, 1] : [0, (1 - 1 / k) * .35, 1, 1 / k];
-        const [pic, e] = corrected(photo, 'tSmall'); gpu.draw(w, h, pic, null, t, 0, uv, e);
+        const [pic, e] = corrected(photo, w > 760 ? 'tBig' : 'tSmall'); gpu.draw(w, h, pic, null, t, 0, uv, e);
         if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         cv.getContext('2d').drawImage(gpu.canvas, 0, 0);
       } catch (e) { console.warn(e); c.failed = true; }
     }
   } finally { painting = false; }
+}
+/* The slider counts in columns, so every step does something on every screen. The size is kept in pixels, for screens of another width. */
+const wide = () => $('grid').clientWidth, most = () => Math.max(2, Math.min(12, Math.floor(wide() / 112)));
+let cardWidth = 0;
+function sizeGrid(cols, by) {
+  const max = most(); cols = Math.max(1, Math.min(max, cols ?? Math.round(wide() / (cardWidth || (wide() < 540 ? 180 : 308)))));
+  const s = $('size'); s.max = max; s.value = max + 1 - cols; s.setAttribute('aria-valuetext', cols === 1 ? '1 pr. række' : `${cols} pr. række`);
+  if ($('grid').style.getPropertyValue('--cols') === String(cols)) return;
+  const at = by && [...$('grid').children].find(l => l.getBoundingClientRect().bottom > 120), top = at?.getBoundingClientRect().top;
+  $('grid').style.setProperty('--cols', cols); $('grid').style.setProperty('--high', `${Math.round(wide() / cols * .67 + 45)}px`);
+  if (at && top < 120) scrollBy(0, at.getBoundingClientRect().top - Math.max(top, 80));      // stay by the same film
+  if (by) { cardWidth = wide() / cols; try { localStorage.cardWidth = cardWidth; } catch { /* private mode */ } }
+  clearTimeout(sizeGrid.t); sizeGrid.t = setTimeout(() => { for (const c of cards.values()) c.dirty = true; paintVisible(); }, 120);
 }
 function card(film) {
   const canvas = el('canvas', { width: 480, height: 320 }), name = el('b', { textContent: film.title }), sub = el('small');
@@ -315,11 +328,11 @@ $('getCam').addEventListener('click', async () => save(camera.file, await (await
 /* ---------- wiring ---------- */
 function setTab(t) {
   tab = t; for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-pressed', b.dataset.tab === t);
-  $('filter').hidden = t === 'mine'; $('mineTop').hidden = t !== 'mine'; $('status').textContent = '';
+  $('filter').hidden = t === 'mine'; $('mineTop').hidden = t !== 'mine'; (t === 'mine' ? $('mineTop') : document.querySelector('#filter .opts')).append($('adjOpen'), $('size').parentElement); $('status').textContent = '';
   list();
 }
 document.querySelector('nav').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.tab; if (t) setTab(t); });
-$('filter').addEventListener('input', e => { if (!e.target.matches('.skin, #adjust input')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
+$('filter').addEventListener('input', e => { if (!e.target.matches('.skin, #size, #adjust input')) list(); }); $('filter').addEventListener('submit', e => e.preventDefault());
 $('clear').addEventListener('click', () => { for (const l of [...picked.values()]) pick(l); });
 $('photoBtn').addEventListener('click', () => { $('photoMsg').textContent = ''; $('photo').showModal(); });
 $('addPhoto').addEventListener('click', () => $('photoFile').click());
@@ -332,6 +345,7 @@ $('pick').addEventListener('click', () => pick(look()));
 for (const i of document.querySelectorAll('#adjust input')) {
   i.addEventListener('input', () => setAdjust(i.name, +i.value)); i.addEventListener('change', () => setAdjust(i.name, +i.value, true)); i.addEventListener('dblclick', () => setAdjust(i.name, 0, true));
 }
+$('size').addEventListener('input', () => sizeGrid(+$('size').max + 1 - $('size').value, true)); addEventListener('resize', () => sizeGrid());
 $('adjReset').addEventListener('click', () => setAdjust(null, 0, true));
 $('adjOpen').addEventListener('click', () => { const open = $('adjHome').hidden; $('adjHome').hidden = !open; $('adjOpen').setAttribute('aria-expanded', open); });
 for (const b of document.querySelectorAll('.skin')) b.addEventListener('change', e => { e.stopPropagation(); setSkin(b.checked); });
@@ -393,7 +407,8 @@ try {
   mine = own.sort((a, b) => b.at - a.at).map(ownFilm);
   let saved = ''; try { saved = localStorage.camera ?? ''; } catch { /* private mode */ }
   try { const a = JSON.parse(localStorage.adjust ?? '{}'); for (const k in adj) adj[k] = Math.max(k === 'ev' ? -2 : -100, Math.min(k === 'ev' ? 2 : 100, +a[k] || 0)); } catch { /* private mode */ }
-  setAdjust('ev', adj.ev);
+  try { cardWidth = +localStorage.cardWidth || 0; } catch { /* private mode */ }
+  sizeGrid(); setAdjust('ev', adj.ev);
   if (saved) setCamera(cameras.find(c => c.model === saved), false);
   list();
   const img = await createImageBitmap(await (await fetch(here('../img/eksempel.webp'))).blob());
