@@ -104,3 +104,4 @@ body.drop::after{content:"Slip for at tilføje";position:fixed;inset:12px;z-inde
 #filter .opts{display:flex;gap:4px;margin-inline-start:-14px}
 #filter label{flex:none}
 .check input{flex:none}
+#filter fieldset{min-inline-size:0;max-inline-size:calc(100% + 2*var(--pad))}
