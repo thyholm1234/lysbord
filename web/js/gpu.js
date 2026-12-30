@@ -4,18 +4,20 @@
 
 /* LightCraft's standard RAW curve: scene light (2^-10 to 2^3 of the sensor's white, quarter stops) to picture. */
 const RAW_CURVE = [.00111,.00132,.00157,.00186,.00221,.00263,.00313,.00372,.00442,.00526,.00625,.00743,.00882,.01049,.01246,.0148,.01758,.02088,.02478,.02941,.0349,.04138,.04905,.0581,.06878,.08136,.09616,.11353,.1339,.15772,.18553,.21792,.25556,.29922,.34974,.40812,.47548,.55315,.64268,.74592,.82693,.87451,.90543,.92686,.94238,.954,.96289,.96983,.97532,.97971,.98325,.98613,.98848];
+/* The same with a camera profile from here, which has the soft curve of library/soft_curve.py. */
+const SOFT_CURVE = [.00224,.00246,.00269,.00294,.00322,.00351,.00384,.00415,.00452,.00496,.0055,.0062,.00711,.00823,.00961,.01134,.01382,.01706,.02149,.02751,.03528,.04605,.05945,.07591,.09815,.12511,.15777,.19963,.24958,.30888,.37117,.43983,.5116,.5822,.65472,.71444,.76459,.80944,.83974,.86545,.88675,.90745,.92398,.93729,.9481,.95693,.96418,.97015,.97509,.97919,.98259,.98543,.98779];
 /** What Exposure multiplies a pixel by, at 32 levels of its largest channel (sRGB code 0 to 1), as LightCraft does it:
     on a RAW the light changes before the RAW curve; on a finished picture it is a plain gain up to 0.5, then a shoulder
     that keeps white on white. */
-export function exposure(ev, raw) {
-  const gain = 2 ** ev, last = RAW_CURVE.length - 1, at = x => { const c = Math.max(0, Math.min(last - 1e-6, x)), i = c | 0; return RAW_CURVE[i] + (RAW_CURVE[i + 1] - RAW_CURVE[i]) * (c - i); };
+export function exposure(ev, raw, profile) {
+  const curve = profile ? SOFT_CURVE : RAW_CURVE, gain = 2 ** ev, last = curve.length - 1, at = x => { const c = Math.max(0, Math.min(last - 1e-6, x)), i = c | 0; return curve[i] + (curve[i + 1] - curve[i]) * (c - i); };
   return Float32Array.from({ length: 32 }, (_, k) => {
     if (!ev) return 1;
     const e = Math.max(k, .5) / 31, m = e <= .04045 ? e / 12.92 : ((e + .055) / 1.055) ** 2.4, y = m * gain;
     if (raw) {
-      if (m < .0015) return gain;
-      let i = 0; while (i < last - 1 && RAW_CURVE[i + 1] < m) i++;
-      const x = Math.min(last, i + (m - RAW_CURVE[i]) / (RAW_CURVE[i + 1] - RAW_CURVE[i])), to = x + ev * 4;
+      if (m < curve[0] * 1.3) return gain;
+      let i = 0; while (i < last - 1 && curve[i + 1] < m) i++;
+      const x = Math.min(last, i + (m - curve[i]) / (curve[i + 1] - curve[i])), to = x + ev * 4;
       return to < 0 ? gain : at(to) / at(x);
     }
     if (gain <= 1 || y <= .5) return gain;

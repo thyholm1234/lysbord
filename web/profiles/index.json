@@ -2,8 +2,8 @@
 {
 "model": "Canon EOS 100D",
 "name": "Canon EOS 100D",
-"file": "Canon EOS 100D.dcp",
-"profile": "dcp:canon-eos-100d-canon-eos-100d",
+"file": "Canon EOS 100D Lysbord.dcp",
+"profile": "dcp:canon-eos-100d-canon-eos-100d-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS REBEL SL1",
@@ -13,8 +13,8 @@
 {
 "model": "Canon EOS 200D",
 "name": "Canon EOS 200D",
-"file": "Canon EOS 200D.dcp",
-"profile": "dcp:canon-eos-200d-canon-eos-200d",
+"file": "Canon EOS 200D Lysbord.dcp",
+"profile": "dcp:canon-eos-200d-canon-eos-200d-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS Rebel SL2",
@@ -24,8 +24,8 @@
 {
 "model": "Canon EOS 400D DIGITAL",
 "name": "Canon EOS 400D",
-"file": "Canon EOS 400D DIGITAL.dcp",
-"profile": "dcp:canon-eos-400d-digital-canon-eos-400d-digital",
+"file": "Canon EOS 400D DIGITAL Lysbord.dcp",
+"profile": "dcp:canon-eos-400d-digital-canon-eos-400d-digital-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS DIGITAL REBEL XTi",
@@ -35,50 +35,50 @@
 {
 "model": "Canon EOS 5D",
 "name": "Canon EOS 5D",
-"file": "Canon EOS 5D.dcp",
-"profile": "dcp:canon-eos-5d-canon-eos-5d",
+"file": "Canon EOS 5D Lysbord.dcp",
+"profile": "dcp:canon-eos-5d-canon-eos-5d-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS 5D Mark II",
 "name": "Canon EOS 5D Mark II",
-"file": "Canon EOS 5D Mark II.dcp",
-"profile": "dcp:canon-eos-5d-mark-ii-canon-eos-5d-mark-ii",
+"file": "Canon EOS 5D Mark II Lysbord.dcp",
+"profile": "dcp:canon-eos-5d-mark-ii-canon-eos-5d-mark-ii-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "Canon EOS 5D Mark III",
 "name": "Canon EOS 5D Mark III",
-"file": "Canon EOS 5D Mark III.dcp",
-"profile": "dcp:canon-eos-5d-mark-iii-canon-eos-5d-mark-iii",
+"file": "Canon EOS 5D Mark III Lysbord.dcp",
+"profile": "dcp:canon-eos-5d-mark-iii-canon-eos-5d-mark-iii-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS 5D MARK IV",
 "name": "Canon EOS 5D Mark IV",
-"file": "Canon EOS 5D Mark IV.dcp",
-"profile": "dcp:canon-eos-5d-mark-iv-canon-eos-5d-mark-iv",
+"file": "Canon EOS 5D Mark IV Lysbord.dcp",
+"profile": "dcp:canon-eos-5d-mark-iv-canon-eos-5d-mark-iv-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS 5DS",
 "name": "Canon EOS 5DS",
-"file": "Canon EOS 5DS.dcp",
-"profile": "dcp:canon-eos-5ds-canon-eos-5ds",
+"file": "Canon EOS 5DS Lysbord.dcp",
+"profile": "dcp:canon-eos-5ds-canon-eos-5ds-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS 5DS R",
 "name": "Canon EOS 5DS R",
-"file": "Canon EOS 5DS R.dcp",
-"profile": "dcp:canon-eos-5ds-r-canon-eos-5ds-r",
+"file": "Canon EOS 5DS R Lysbord.dcp",
+"profile": "dcp:canon-eos-5ds-r-canon-eos-5ds-r-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS 600D",
 "name": "Canon EOS 600D",
-"file": "Canon EOS 600D.dcp",
-"profile": "dcp:canon-eos-600d-canon-eos-600d",
+"file": "Canon EOS 600D Lysbord.dcp",
+"profile": "dcp:canon-eos-600d-canon-eos-600d-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS REBEL T3i",
@@ -88,71 +88,71 @@
 {
 "model": "Canon EOS 6D Mark II",
 "name": "Canon EOS 6D Mark II",
-"file": "Canon EOS 6D Mark II.dcp",
-"profile": "dcp:canon-eos-6d-mark-ii-canon-eos-6d-mark-ii",
+"file": "Canon EOS 6D Mark II Lysbord.dcp",
+"profile": "dcp:canon-eos-6d-mark-ii-canon-eos-6d-mark-ii-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS 800D",
 "name": "Canon EOS 800D",
-"file": "CANON EOS 800D.dcp",
-"profile": "dcp:canon-eos-800d-canon-eos-800d",
+"file": "CANON EOS 800D Lysbord.dcp",
+"profile": "dcp:canon-eos-800d-canon-eos-800d-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS M",
 "name": "Canon EOS M",
-"file": "Canon EOS M.dcp",
-"profile": "dcp:canon-eos-m-canon-eos-m",
+"file": "Canon EOS M Lysbord.dcp",
+"profile": "dcp:canon-eos-m-canon-eos-m-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS M50",
 "name": "Canon EOS M50",
-"file": "CANON EOS M50.dcp",
-"profile": "dcp:canon-eos-m50-canon-eos-m50",
+"file": "CANON EOS M50 Lysbord.dcp",
+"profile": "dcp:canon-eos-m50-canon-eos-m50-lysbord",
 "licence": "public domain"
 },
 {
 "model": "CANON EOS M6 MARK II",
 "name": "Canon EOS M6 Mark II",
-"file": "Canon EOS M6 Mark II.dcp",
-"profile": "dcp:canon-eos-m6-mark-ii-canon-eos-m6-mark-ii",
+"file": "Canon EOS M6 Mark II Lysbord.dcp",
+"profile": "dcp:canon-eos-m6-mark-ii-canon-eos-m6-mark-ii-lysbord",
 "licence": "public domain"
 },
 {
 "model": "CANON EOS R",
 "name": "Canon EOS R",
-"file": "Canon EOS R.dcp",
-"profile": "dcp:canon-eos-r-canon-eos-r",
+"file": "Canon EOS R Lysbord.dcp",
+"profile": "dcp:canon-eos-r-canon-eos-r-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS R10",
 "name": "Canon EOS R10",
-"file": "Canon EOS R10.dcp",
-"profile": "dcp:canon-eos-r10-canon-eos-r10",
+"file": "Canon EOS R10 Lysbord.dcp",
+"profile": "dcp:canon-eos-r10-canon-eos-r10-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS R5",
 "name": "Canon EOS R5",
-"file": "Canon EOS R5.dcp",
-"profile": "dcp:canon-eos-r5-canon-eos-r5",
+"file": "Canon EOS R5 Lysbord.dcp",
+"profile": "dcp:canon-eos-r5-canon-eos-r5-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS R5 C",
 "name": "Canon EOS R5 C",
-"file": "Canon EOS R5 C.dcp",
-"profile": "dcp:canon-eos-r5-c-canon-eos-r5-c",
+"file": "Canon EOS R5 C Lysbord.dcp",
+"profile": "dcp:canon-eos-r5-c-canon-eos-r5-c-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS R5m2",
 "name": "Canon EOS R5 Mark II",
-"file": "Canon EOS R5m2.dcp",
-"profile": "dcp:canon-eos-r5m2-canon-eos-r5m2",
+"file": "Canon EOS R5m2 Lysbord.dcp",
+"profile": "dcp:canon-eos-r5m2-canon-eos-r5m2-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS R5 Mark II"
@@ -161,22 +161,22 @@
 {
 "model": "Canon EOS R50",
 "name": "Canon EOS R50",
-"file": "Canon EOS R50.dcp",
-"profile": "dcp:canon-eos-r50-canon-eos-r50",
+"file": "Canon EOS R50 Lysbord.dcp",
+"profile": "dcp:canon-eos-r50-canon-eos-r50-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON EOS R6",
 "name": "Canon EOS R6",
-"file": "Canon EOS R6.dcp",
-"profile": "dcp:canon-eos-r6-canon-eos-r6",
+"file": "Canon EOS R6 Lysbord.dcp",
+"profile": "dcp:canon-eos-r6-canon-eos-r6-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS R6m2",
 "name": "Canon EOS R6 Mark II",
-"file": "Canon EOS R6m2.dcp",
-"profile": "dcp:canon-eos-r6m2-canon-eos-r6m2",
+"file": "Canon EOS R6m2 Lysbord.dcp",
+"profile": "dcp:canon-eos-r6m2-canon-eos-r6m2-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "Canon EOS R6 Mark II"
@@ -185,421 +185,421 @@
 {
 "model": "Canon EOS R8",
 "name": "Canon EOS R8",
-"file": "Canon EOS R8.dcp",
-"profile": "dcp:canon-eos-r8-canon-eos-r8",
+"file": "Canon EOS R8 Lysbord.dcp",
+"profile": "dcp:canon-eos-r8-canon-eos-r8-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "CANON EOS REBEL SL3",
 "name": "Canon EOS Rebel SL3",
-"file": "CANON EOS 250D.dcp",
-"profile": "dcp:canon-eos-rebel-sl3-canon-eos-250d",
+"file": "CANON EOS 250D Lysbord.dcp",
+"profile": "dcp:canon-eos-rebel-sl3-canon-eos-250d-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon EOS RP",
 "name": "Canon EOS RP",
-"file": "Canon EOS RP.dcp",
-"profile": "dcp:canon-eos-rp-canon-eos-rp",
+"file": "Canon EOS RP Lysbord.dcp",
+"profile": "dcp:canon-eos-rp-canon-eos-rp-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "Canon EOS-1D X Mark II",
 "name": "Canon EOS-1D X Mark II",
-"file": "Canon EOS-1D X Mark II.dcp",
-"profile": "dcp:canon-eos-1d-x-mark-ii-canon-eos-1d-x-mark-ii",
+"file": "Canon EOS-1D X Mark II Lysbord.dcp",
+"profile": "dcp:canon-eos-1d-x-mark-ii-canon-eos-1d-x-mark-ii-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Canon EOS-1D X Mark III",
 "name": "Canon EOS-1D X Mark III",
-"file": "Canon EOS-1D X Mark III.dcp",
-"profile": "dcp:canon-eos-1d-x-mark-iii-canon-eos-1d-x-mark-iii",
+"file": "Canon EOS-1D X Mark III Lysbord.dcp",
+"profile": "dcp:canon-eos-1d-x-mark-iii-canon-eos-1d-x-mark-iii-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "Canon EOS-1Ds Mark II",
 "name": "Canon EOS-1Ds Mark II",
-"file": "Canon EOS-1Ds Mark II.dcp",
-"profile": "dcp:canon-eos-1ds-mark-ii-canon-eos-1ds-mark-ii",
+"file": "Canon EOS-1Ds Mark II Lysbord.dcp",
+"profile": "dcp:canon-eos-1ds-mark-ii-canon-eos-1ds-mark-ii-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "Canon EOS-1Ds Mark III",
 "name": "Canon EOS-1Ds Mark III",
-"file": "Canon EOS-1Ds Mark III.dcp",
-"profile": "dcp:canon-eos-1ds-mark-iii-canon-eos-1ds-mark-iii",
+"file": "Canon EOS-1Ds Mark III Lysbord.dcp",
+"profile": "dcp:canon-eos-1ds-mark-iii-canon-eos-1ds-mark-iii-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "CANON POWERSHOT G1 X MARK II",
 "name": "Canon PowerShot G1 X Mark II",
-"file": "Canon PowerShot G1 X Mark II.dcp",
-"profile": "dcp:canon-powershot-g1-x-mark-ii-canon-powershot-g1-x-mark-ii",
+"file": "Canon PowerShot G1 X Mark II Lysbord.dcp",
+"profile": "dcp:canon-powershot-g1-x-mark-ii-canon-powershot-g1-x-mark-ii-lysbord",
 "licence": "public domain"
 },
 {
 "model": "CANON POWERSHOT G5 X MARK II",
 "name": "Canon PowerShot G5 X Mark II",
-"file": "CANON POWERSHOT G5 X MARK II.dcp",
-"profile": "dcp:canon-powershot-g5-x-mark-ii-canon-powershot-g5-x-mark-ii",
+"file": "CANON POWERSHOT G5 X MARK II Lysbord.dcp",
+"profile": "dcp:canon-powershot-g5-x-mark-ii-canon-powershot-g5-x-mark-ii-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Canon PowerShot S90",
 "name": "Canon PowerShot S90",
-"file": "Canon PowerShot S90.dcp",
-"profile": "dcp:canon-powershot-s90-canon-powershot-s90",
+"file": "Canon PowerShot S90 Lysbord.dcp",
+"profile": "dcp:canon-powershot-s90-canon-powershot-s90-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "FUJIFILM GFX 100",
 "name": "Fujifilm GFX 100",
-"file": "FUJIFILM GFX 100.dcp",
-"profile": "dcp:fujifilm-gfx-100-fujifilm-gfx-100",
+"file": "FUJIFILM GFX 100 Lysbord.dcp",
+"profile": "dcp:fujifilm-gfx-100-fujifilm-gfx-100-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "FUJIFILM GFX100S",
 "name": "Fujifilm GFX 100S",
-"file": "FUJIFILM GFX100S.dcp",
-"profile": "dcp:fujifilm-gfx100s-fujifilm-gfx100s",
+"file": "FUJIFILM GFX100S Lysbord.dcp",
+"profile": "dcp:fujifilm-gfx100s-fujifilm-gfx100s-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "FUJIFILM X-A5",
 "name": "Fujifilm X-A5",
-"file": "FUJIFILM X-A5.dcp",
-"profile": "dcp:fujifilm-x-a5-fujifilm-x-a5",
+"file": "FUJIFILM X-A5 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-a5-fujifilm-x-a5-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-A7",
 "name": "Fujifilm X-A7",
-"file": "FUJIFILM X-A7.dcp",
-"profile": "dcp:fujifilm-x-a7-fujifilm-x-a7",
+"file": "FUJIFILM X-A7 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-a7-fujifilm-x-a7-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-E3",
 "name": "Fujifilm X-E3",
-"file": "FUJIFILM X-E3.dcp",
-"profile": "dcp:fujifilm-x-e3-fujifilm-x-e3",
+"file": "FUJIFILM X-E3 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-e3-fujifilm-x-e3-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-H1",
 "name": "Fujifilm X-H1",
-"file": "FUJIFILM X-H1.dcp",
-"profile": "dcp:fujifilm-x-h1-fujifilm-x-h1",
+"file": "FUJIFILM X-H1 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-h1-fujifilm-x-h1-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-PRO3",
 "name": "Fujifilm X-PRO3",
-"file": "FUJIFILM X-Pro3.dcp",
-"profile": "dcp:fujifilm-x-pro3-fujifilm-x-pro3",
+"file": "FUJIFILM X-Pro3 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-pro3-fujifilm-x-pro3-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-S10",
 "name": "Fujifilm X-S10",
-"file": "FUJIFILM X-S10.dcp",
-"profile": "dcp:fujifilm-x-s10-fujifilm-x-s10",
+"file": "FUJIFILM X-S10 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-s10-fujifilm-x-s10-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-T3",
 "name": "Fujifilm X-T3",
-"file": "FUJIFILM X-T3.dcp",
-"profile": "dcp:fujifilm-x-t3-fujifilm-x-t3",
+"file": "FUJIFILM X-T3 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-t3-fujifilm-x-t3-lysbord",
 "licence": "public domain"
 },
 {
 "model": "FUJIFILM X-T4",
 "name": "Fujifilm X-T4",
-"file": "FUJIFILM X-T4.dcp",
-"profile": "dcp:fujifilm-x-t4-fujifilm-x-t4",
+"file": "FUJIFILM X-T4 Lysbord.dcp",
+"profile": "dcp:fujifilm-x-t4-fujifilm-x-t4-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "Hasselblad L1D-20c",
 "name": "Hasselblad L1D-20c (DJI Mavic 2 Pro)",
-"file": "Hasselblad L1D-20c.dcp",
-"profile": "dcp:hasselblad-l1d-20c-hasselblad-l1d-20c",
+"file": "Hasselblad L1D-20c Lysbord.dcp",
+"profile": "dcp:hasselblad-l1d-20c-hasselblad-l1d-20c-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "Hasselblad L2D-20c",
 "name": "Hasselblad L2D-20c (DJI Mavic 3)",
-"file": "Hasselblad L2D-20c.dcp",
-"profile": "dcp:hasselblad-l2d-20c-hasselblad-l2d-20c",
+"file": "Hasselblad L2D-20c Lysbord.dcp",
+"profile": "dcp:hasselblad-l2d-20c-hasselblad-l2d-20c-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D200",
 "name": "Nikon D200",
-"file": "NIKON D200.dcp",
-"profile": "dcp:nikon-d200-nikon-d200",
+"file": "NIKON D200 Lysbord.dcp",
+"profile": "dcp:nikon-d200-nikon-d200-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D3300",
 "name": "Nikon D3300",
-"file": "NIKON D3300.dcp",
-"profile": "dcp:nikon-d3300-nikon-d3300",
+"file": "NIKON D3300 Lysbord.dcp",
+"profile": "dcp:nikon-d3300-nikon-d3300-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D500",
 "name": "Nikon D500",
-"file": "NIKON D500.dcp",
-"profile": "dcp:nikon-d500-nikon-d500",
+"file": "NIKON D500 Lysbord.dcp",
+"profile": "dcp:nikon-d500-nikon-d500-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D5100",
 "name": "Nikon D5100",
-"file": "NIKON D5100.dcp",
-"profile": "dcp:nikon-d5100-nikon-d5100",
+"file": "NIKON D5100 Lysbord.dcp",
+"profile": "dcp:nikon-d5100-nikon-d5100-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D5300",
 "name": "Nikon D5300",
-"file": "NIKON D5300.dcp",
-"profile": "dcp:nikon-d5300-nikon-d5300",
+"file": "NIKON D5300 Lysbord.dcp",
+"profile": "dcp:nikon-d5300-nikon-d5300-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D610",
 "name": "Nikon D610",
-"file": "NIKON D610.dcp",
-"profile": "dcp:nikon-d610-nikon-d610",
+"file": "NIKON D610 Lysbord.dcp",
+"profile": "dcp:nikon-d610-nikon-d610-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D70",
 "name": "Nikon D70",
-"file": "NIKON D70.dcp",
-"profile": "dcp:nikon-d70-nikon-d70",
+"file": "NIKON D70 Lysbord.dcp",
+"profile": "dcp:nikon-d70-nikon-d70-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D700",
 "name": "Nikon D700",
-"file": "NIKON D700.dcp",
-"profile": "dcp:nikon-d700-nikon-d700",
+"file": "NIKON D700 Lysbord.dcp",
+"profile": "dcp:nikon-d700-nikon-d700-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D7000",
 "name": "Nikon D7000",
-"file": "NIKON D7000.dcp",
-"profile": "dcp:nikon-d7000-nikon-d7000",
+"file": "NIKON D7000 Lysbord.dcp",
+"profile": "dcp:nikon-d7000-nikon-d7000-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D7100",
 "name": "Nikon D7100",
-"file": "NIKON D7100.dcp",
-"profile": "dcp:nikon-d7100-nikon-d7100",
+"file": "NIKON D7100 Lysbord.dcp",
+"profile": "dcp:nikon-d7100-nikon-d7100-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D7500",
 "name": "Nikon D7500",
-"file": "NIKON D7500.dcp",
-"profile": "dcp:nikon-d7500-nikon-d7500",
+"file": "NIKON D7500 Lysbord.dcp",
+"profile": "dcp:nikon-d7500-nikon-d7500-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D800",
 "name": "Nikon D800",
-"file": "NIKON D800.dcp",
-"profile": "dcp:nikon-d800-nikon-d800",
+"file": "NIKON D800 Lysbord.dcp",
+"profile": "dcp:nikon-d800-nikon-d800-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON D800E",
 "name": "Nikon D800E",
-"file": "NIKON D800E.dcp",
-"profile": "dcp:nikon-d800e-nikon-d800e",
+"file": "NIKON D800E Lysbord.dcp",
+"profile": "dcp:nikon-d800e-nikon-d800e-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D810",
 "name": "Nikon D810",
-"file": "NIKON D810.dcp",
-"profile": "dcp:nikon-d810-nikon-d810",
+"file": "NIKON D810 Lysbord.dcp",
+"profile": "dcp:nikon-d810-nikon-d810-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "NIKON D850",
 "name": "Nikon D850",
-"file": "NIKON D850.dcp",
-"profile": "dcp:nikon-d850-nikon-d850",
+"file": "NIKON D850 Lysbord.dcp",
+"profile": "dcp:nikon-d850-nikon-d850-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 5",
 "name": "Nikon Z 5",
-"file": "NIKON Z 5.dcp",
-"profile": "dcp:nikon-z-5-nikon-z-5",
+"file": "NIKON Z 5 Lysbord.dcp",
+"profile": "dcp:nikon-z-5-nikon-z-5-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 50",
 "name": "Nikon Z 50",
-"file": "NIKON Z 50.dcp",
-"profile": "dcp:nikon-z-50-nikon-z-50",
+"file": "NIKON Z 50 Lysbord.dcp",
+"profile": "dcp:nikon-z-50-nikon-z-50-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 6",
 "name": "Nikon Z 6",
-"file": "NIKON Z 6.dcp",
-"profile": "dcp:nikon-z-6-nikon-z-6",
+"file": "NIKON Z 6 Lysbord.dcp",
+"profile": "dcp:nikon-z-6-nikon-z-6-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 6_2",
 "name": "Nikon Z 6_2",
-"file": "NIKON Z 6_2.dcp",
-"profile": "dcp:nikon-z-6-2-nikon-z-6-2",
+"file": "NIKON Z 6_2 Lysbord.dcp",
+"profile": "dcp:nikon-z-6-2-nikon-z-6-2-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 7",
 "name": "Nikon Z 7",
-"file": "NIKON Z 7.dcp",
-"profile": "dcp:nikon-z-7-nikon-z-7",
+"file": "NIKON Z 7 Lysbord.dcp",
+"profile": "dcp:nikon-z-7-nikon-z-7-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 8",
 "name": "Nikon Z 8",
-"file": "NIKON Z 8.dcp",
-"profile": "dcp:nikon-z-8-nikon-z-8",
+"file": "NIKON Z 8 Lysbord.dcp",
+"profile": "dcp:nikon-z-8-nikon-z-8-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z 9",
 "name": "Nikon Z 9",
-"file": "NIKON Z 9.dcp",
-"profile": "dcp:nikon-z-9-nikon-z-9",
+"file": "NIKON Z 9 Lysbord.dcp",
+"profile": "dcp:nikon-z-9-nikon-z-9-lysbord",
 "licence": "public domain"
 },
 {
 "model": "NIKON Z F",
 "name": "Nikon Z F",
-"file": "NIKON Z F.dcp",
-"profile": "dcp:nikon-z-f-nikon-z-f",
+"file": "NIKON Z F Lysbord.dcp",
+"profile": "dcp:nikon-z-f-nikon-z-f-lysbord",
 "licence": "public domain"
 },
 {
 "model": "OLYMPUS E-M1",
 "name": "Olympus E-M1",
-"file": "OLYMPUS E-M1.dcp",
-"profile": "dcp:olympus-e-m1-olympus-e-m1",
+"file": "OLYMPUS E-M1 Lysbord.dcp",
+"profile": "dcp:olympus-e-m1-olympus-e-m1-lysbord",
 "licence": "public domain"
 },
 {
 "model": "OLYMPUS E-M5MARKII",
 "name": "Olympus E-M5MARKII",
-"file": "OLYMPUS E-M5MarkII.dcp",
-"profile": "dcp:olympus-e-m5markii-olympus-e-m5markii",
+"file": "OLYMPUS E-M5MarkII Lysbord.dcp",
+"profile": "dcp:olympus-e-m5markii-olympus-e-m5markii-lysbord",
 "licence": "public domain"
 },
 {
 "model": "Panasonic DC-GX9",
 "name": "Panasonic DC-GX9",
-"file": "Panasonic DC-GX9.dcp",
-"profile": "dcp:panasonic-dc-gx9-panasonic-dc-gx9",
+"file": "Panasonic DC-GX9 Lysbord.dcp",
+"profile": "dcp:panasonic-dc-gx9-panasonic-dc-gx9-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "PANASONIC DC-S5M2",
 "name": "Panasonic DC-S5M2",
-"file": "PANASONIC DC-S5M2.dcp",
-"profile": "dcp:panasonic-dc-s5m2-panasonic-dc-s5m2",
+"file": "PANASONIC DC-S5M2 Lysbord.dcp",
+"profile": "dcp:panasonic-dc-s5m2-panasonic-dc-s5m2-lysbord",
 "licence": "public domain"
 },
 {
 "model": "PANASONIC DMC-LX100",
 "name": "Panasonic DMC-LX100",
-"file": "PANASONIC DMC-LX100.dcp",
-"profile": "dcp:panasonic-dmc-lx100-panasonic-dmc-lx100",
+"file": "PANASONIC DMC-LX100 Lysbord.dcp",
+"profile": "dcp:panasonic-dmc-lx100-panasonic-dmc-lx100-lysbord",
 "licence": "public domain"
 },
 {
 "model": "PENTAX K-50",
 "name": "Pentax K-50",
-"file": "PENTAX K-50.dcp",
-"profile": "dcp:pentax-k-50-pentax-k-50",
+"file": "PENTAX K-50 Lysbord.dcp",
+"profile": "dcp:pentax-k-50-pentax-k-50-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-6400",
 "name": "Sony A6400 (ILCE-6400)",
-"file": "SONY ILCE-6400.dcp",
-"profile": "dcp:sony-ilce-6400-sony-ilce-6400",
+"file": "SONY ILCE-6400 Lysbord.dcp",
+"profile": "dcp:sony-ilce-6400-sony-ilce-6400-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-6600",
 "name": "Sony A6600 (ILCE-6600)",
-"file": "SONY ILCE-6600.dcp",
-"profile": "dcp:sony-ilce-6600-sony-ilce-6600",
+"file": "SONY ILCE-6600 Lysbord.dcp",
+"profile": "dcp:sony-ilce-6600-sony-ilce-6600-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-7",
 "name": "Sony A7 (ILCE-7)",
-"file": "SONY ILCE-7.dcp",
-"profile": "dcp:sony-ilce-7-sony-ilce-7",
+"file": "SONY ILCE-7 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7-sony-ilce-7-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-7M3",
 "name": "Sony A7 III (ILCE-7M3)",
-"file": "SONY ILCE-7M3.dcp",
-"profile": "dcp:sony-ilce-7m3-sony-ilce-7m3",
+"file": "SONY ILCE-7M3 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7m3-sony-ilce-7m3-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7M4",
 "name": "Sony A7 IV (ILCE-7M4)",
-"file": "SONY ILCE-7M4.dcp",
-"profile": "dcp:sony-ilce-7m4-sony-ilce-7m4",
+"file": "SONY ILCE-7M4 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7m4-sony-ilce-7m4-lysbord",
 "licence": "RawTherapee CC0"
 },
 {
 "model": "SONY ILCE-7C",
 "name": "Sony A7C (ILCE-7C)",
-"file": "SONY ILCE-7C.dcp",
-"profile": "dcp:sony-ilce-7c-sony-ilce-7c",
+"file": "SONY ILCE-7C Lysbord.dcp",
+"profile": "dcp:sony-ilce-7c-sony-ilce-7c-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-7CM2",
 "name": "Sony A7C II (ILCE-7CM2)",
-"file": "SONY ILCE-7CM2.dcp",
-"profile": "dcp:sony-ilce-7cm2-sony-ilce-7cm2",
+"file": "SONY ILCE-7CM2 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7cm2-sony-ilce-7cm2-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7RM2",
 "name": "Sony A7R II (ILCE-7RM2)",
-"file": "SONY ILCE-7RM2.dcp",
-"profile": "dcp:sony-ilce-7rm2-sony-ilce-7rm2",
+"file": "SONY ILCE-7RM2 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7rm2-sony-ilce-7rm2-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7RM3",
 "name": "Sony A7R III (ILCE-7RM3)",
-"file": "SONY ILCE-7RM3.dcp",
-"profile": "dcp:sony-ilce-7rm3-sony-ilce-7rm3",
+"file": "SONY ILCE-7RM3 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7rm3-sony-ilce-7rm3-lysbord",
 "licence": "Apache-2.0",
 "also": [
 "SONY ILCE-7RM3A"
@@ -608,57 +608,57 @@
 {
 "model": "SONY ILCE-7RM4",
 "name": "Sony A7R IV (ILCE-7RM4)",
-"file": "SONY ILCE-7RM4.dcp",
-"profile": "dcp:sony-ilce-7rm4-sony-ilce-7rm4",
+"file": "SONY ILCE-7RM4 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7rm4-sony-ilce-7rm4-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-7RM4A",
 "name": "Sony A7R IV A (ILCE-7RM4A)",
-"file": "SONY ILCE-7RM4A.dcp",
-"profile": "dcp:sony-ilce-7rm4a-sony-ilce-7rm4a",
+"file": "SONY ILCE-7RM4A Lysbord.dcp",
+"profile": "dcp:sony-ilce-7rm4a-sony-ilce-7rm4a-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7RM5",
 "name": "Sony A7R V (ILCE-7RM5)",
-"file": "SONY ILCE-7RM5.dcp",
-"profile": "dcp:sony-ilce-7rm5-sony-ilce-7rm5",
+"file": "SONY ILCE-7RM5 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7rm5-sony-ilce-7rm5-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7SM2",
 "name": "Sony A7S II (ILCE-7SM2)",
-"file": "SONY ILCE-7SM2.dcp",
-"profile": "dcp:sony-ilce-7sm2-sony-ilce-7sm2",
+"file": "SONY ILCE-7SM2 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7sm2-sony-ilce-7sm2-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY ILCE-7SM3",
 "name": "Sony A7S III (ILCE-7SM3)",
-"file": "SONY ILCE-7SM3.dcp",
-"profile": "dcp:sony-ilce-7sm3-sony-ilce-7sm3",
+"file": "SONY ILCE-7SM3 Lysbord.dcp",
+"profile": "dcp:sony-ilce-7sm3-sony-ilce-7sm3-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY ILCE-9",
 "name": "Sony A9 (ILCE-9)",
-"file": "SONY ILCE-9.dcp",
-"profile": "dcp:sony-ilce-9-sony-ilce-9",
+"file": "SONY ILCE-9 Lysbord.dcp",
+"profile": "dcp:sony-ilce-9-sony-ilce-9-lysbord",
 "licence": "public domain"
 },
 {
 "model": "SONY DSC-RX100M4",
 "name": "Sony DSC-RX100M4",
-"file": "SONY DSC-RX100M4.dcp",
-"profile": "dcp:sony-dsc-rx100m4-sony-dsc-rx100m4",
+"file": "SONY DSC-RX100M4 Lysbord.dcp",
+"profile": "dcp:sony-dsc-rx100m4-sony-dsc-rx100m4-lysbord",
 "licence": "Apache-2.0"
 },
 {
 "model": "SONY DSC-RX100M6",
 "name": "Sony DSC-RX100M6",
-"file": "SONY DSC-RX100M6.dcp",
-"profile": "dcp:sony-dsc-rx100m6-sony-dsc-rx100m6",
+"file": "SONY DSC-RX100M6 Lysbord.dcp",
+"profile": "dcp:sony-dsc-rx100m6-sony-dsc-rx100m6-lysbord",
 "licence": "public domain"
 }
 ]

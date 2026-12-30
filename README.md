@@ -42,6 +42,7 @@ Browsere slår kun WebGPU til på `localhost` og på HTTPS. Over almindelig HTTP
 | `web/library/` | De færdige LUT'er og presets. |
 | `web/profiles/` | Frit licenserede DCP-profiler til 91 kameraer: 53 fra RawTherapee og 38 fra `library/cameras.py`. |
 | `library/cameras.py` | Laver neutrale kameraprofiler af laboratoriemålinger af kameraernes farvefølsomhed. |
+| `library/soft_curve.py` | Giver alle kameraprofiler en blød, filmisk grundkurve i stedet for LightCrafts, som klipper hårdt i hvid og sort. |
 | `library/generate.py` | Laver biblioteket forfra. |
 
 **Preview:** LightCrafts motor regner presettet ud for et gitter af farver (49 × 49 × 49), og GPU'en lægger resultatet på alle billedpunkter. LightCrafts egne GPU-programmer bruger compute shaders, som WebGL ikke har. Derfor er det gitteret, GPU'en får.

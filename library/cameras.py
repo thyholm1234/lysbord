@@ -149,7 +149,7 @@ def solve(ssf):
     return res, tags
 
 def main():
-    index = json.loads((OUT / 'index.json').read_text()); index = [c for c in index if not c['licence'].startswith('Apache')]; report = {}
+    index = json.loads((OUT / 'index.json').read_text()); index = [c for c in index if not c['licence'].startswith('Apache')]; [f.unlink() for f in OUT.glob('* Lysbord.dcp') if f.name not in {c['file'] for c in index}]; report = {}
     with ProcessPoolExecutor() as pool: solved = list(pool.map(solve, [table(ROOT / f'data/camera/{s}_380_780_5.json', 3) for s in CAMERAS]))
     for (src, models), (res, tags) in zip(CAMERAS.items(), solved):
         report[src] = res
@@ -162,4 +162,4 @@ def main():
     index.sort(key=lambda c: c['name'].lower())
     (OUT / 'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=0) + '\n'); print(len(index), 'kameraer')
     return report
-if __name__ == '__main__': main()
+if __name__ == '__main__': main(); import soft_curve; soft_curve.main()

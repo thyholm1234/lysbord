@@ -64,7 +64,7 @@ function setAdjust(name, v, done) {
   }
 }
 /** The photo to put looks on, and what the GPU still has to do to it. */
-const corrected = (p, size) => { const x = p.exp?.ev === adj.ev; return [(x ? p.exp : p)[size], { scale: exposure(x ? 0 : adj.ev, p.raw), wb: gains(), on: preKey() === '0|0|0|0' ? 0 : 1 + satur() }]; };
+const corrected = (p, size) => { const x = p.exp?.ev === adj.ev; return [(x ? p.exp : p)[size], { scale: exposure(x ? 0 : adj.ev, p.raw, camera), wb: gains(), on: preKey() === '0|0|0|0' ? 0 : 1 + satur() }]; };
 /** A RAW holds more light than the picture shows, so LightCraft develops it again with the exposure. The GPU does the rest. */
 async function adjustRaw() {
   const p = photo, ev = adj.ev; if (!p?.raw || !ev || p.exp?.ev === ev) return;
@@ -122,7 +122,7 @@ async function developed(settings) {
 async function develop() { await usePhoto(await developed({}), photoRaw, true, true); await adjustRaw(); }
 async function setCamera(c, redo = true) {
   camera = c ?? null; $('camera').value = c?.model ?? ''; $('getCam').hidden = !c;
-  $('camNote').textContent = c ? 'Profilen følger med, når du henter presets. Den bruges på RAW-filer, før filmlooket lægges på. LUT-filer kan ikke indeholde den.' : 'Vælg dit kamera, så følger en neutral farveprofil med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.';
+  $('camNote').textContent = c ? 'Profilen følger med, når du henter presets. Den giver neutrale farver og bløde overgange mod hvid og sort på RAW-filer, før filmlooket lægges på. LUT-filer kan ikke indeholde den.' : 'Vælg dit kamera, så følger en neutral profil med bløde overgange mod hvid og sort med dine presets. Den bruges på RAW-filer, før filmlooket lægges på.';
   try { localStorage.camera = c?.model ?? ''; } catch { /* private mode */ }
   if (redo && photoRaw) { $('photoMsg').textContent = 'Fremkalder igen …'; await develop(); $('photoMsg').textContent = ''; }
 }

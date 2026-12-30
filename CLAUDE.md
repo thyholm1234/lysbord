@@ -28,7 +28,8 @@ Rust 1.95+ (seneste byg: 1.97), mål `wasm32-unknown-unknown`, `wasm-bindgen-cli
 ## Værd at vide
 - `web/js/gpu.js` har tre tegnemetoder (WebGPU, WebGL 2, processor), der skal give det samme. Ret altid alle tre.
 - Eksponering: `exposure()` i gpu.js er hurtigvisningen. For RAW fremkalder `camera.wasm` derefter fotoet igen med eksponeringen. Hvidbalance og mætning klarer GPU'en alene.
-- LightCrafts RAW-kurve er stejl op til ca. 230 af 255 og flader brat ud (`tools/check/tone.rs` skriver den ud). Hæves eksponeringen, presses skyer sammen dér, før filmlooket ser dem. LightCrafts Highlights-skyder henter en del tilbage.
+- LightCrafts egne RAW-kurver er hårde: standardkurven under en kameraprofil er hvid ved sensorens hvidpunkt (2,5 trin over mellemgrå) og sort 6,5 trin under, og en profil med en ret linje som kurve klipper helt. Derfor har alle profiler kurven fra `library/soft_curve.py`: som standardkurven i mellemtonerne, blød i enderne. Uden profil bruges LightCrafts generelle kurve. De to står som `SOFT_CURVE` og `RAW_CURVE` i gpu.js og skrives ud af `tools/check/tone.rs`.
+- Ændres kurven i en profil, skal filnavnet (og dermed `profile` i index.json) også ændres. Ellers kobler LightCraft presettene til den gamle profil.
 - LUT'erne regner LightCrafts standardkurve baglæns først (`engine/examples/untone.rs`), fordi filmene forventer scenelys.
 - Presets er bundet til LightCrafts proces 28. En ny LightCraft-udgave kan kræve nye fits.
 - `tools/artifact/build.py <mappe>` laver udgaven til claude.ai (filerne samlet i pakker, hentning via Claude).
