@@ -232,15 +232,21 @@ async function fitNext() {
 }
 
 /* ---------- downloads ---------- */
-const NOTICE = 'Lysbord, https://github.com/thyholm1234/lysbord\nCC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/\n';
-const fromLibrary = l => !mine.some(f => f.looks.includes(l));
-const cube = async l => (fromLibrary(l) ? NOTICE.replace(/^/gm, '# ').replace(/# $/, '') : '') + await engine.ask('text', { src: l.src, title: l.name });
+const NOTICE = {
+  own: 'Lysbord, https://github.com/thyholm1234/lysbord\nCC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/\nMay also be used on photos and video in paid work. The file itself may not be sold.',
+  Fotufilm: 'Derived from Fotufilm film data, https://fotufilm.com, https://github.com/DhaliwalX/fotufilm-engine\nCopyright 2026 MUAStudio Inc. CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nModified by Lysbord, https://github.com/thyholm1234/lysbord',
+  spektrafilm: 'Derived from spektrafilm by Andrea Volpato, https://github.com/andreavolpato/spektrafilm\nCC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/\nModified by Lysbord, https://github.com/thyholm1234/lysbord',
+};
+const notice = l => mine.some(f => f.looks.includes(l)) ? '' : NOTICE[l.source ?? 'own'];
+/** One block per licence, with the looks it covers. */
+const notices = looks => [...Map.groupBy(looks.filter(notice), notice)].map(([n, ls]) => `${n}\n${ls.map(l => `- ${l.name}`).join('\n')}\n`).join('\n');
+const cube = async l => (notice(l) && notice(l).replace(/^/gm, '# ') + '\n') + await engine.ask('text', { src: l.src, title: l.name });
 const files = async (looks, { presets = true, luts = true }) => {
   const out = [];
-  if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera) });
+  if (presets) out.push({ name: 'Lysbord.lcpreset', data: lcpreset(looks, camera, notices(looks)) });
   if (presets && camera) out.push({ name: camera.file, data: new Uint8Array(await (await fetch(here(`../profiles/${encodeURIComponent(camera.file)}`))).arrayBuffer()) });
   if (luts) for (const l of looks) out.push({ name: `LUT/${fileName(l.name)}.cube`, data: await cube(l) });
-  if (looks.some(fromLibrary)) out.push({ name: 'LICENS.txt', data: `Gælder LUT'er og presets fra biblioteket:\n${NOTICE}` });
+  if (notices(looks)) out.push({ name: 'LICENS.txt', data: notices(looks) });
   return out;
 };
 async function busy(button, text, f) {
@@ -250,7 +256,7 @@ async function busy(button, text, f) {
 }
 $('getPreset').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => {
   const l = look();
-  camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l]));
+  camera ? save(`${fileName(l.name)}.zip`, await zip(await files([l], { luts: false }))) : save(`${fileName(l.name)}.lcpreset`, lcpreset([l], null, notices([l])));
 }));
 $('getLut').addEventListener('click', e => busy(e.currentTarget, 'Henter …', async () => { const l = look(); save(`${fileName(l.name)}.cube`, await cube(l)); }));
 $('getAll').addEventListener('click', e => busy(e.currentTarget, 'Pakker …', async () => save('Lysbord.zip', await zip(await files([...picked.values()], {})))));
@@ -313,13 +319,13 @@ try {
   const KIND = { negative: 'Farvenegativ', slide: 'Diasfilm', cine: 'Biograffilm', bw: 'Sort-hvid' }, films = new Map();
   for (const l of looks) {
     if (!presets[l.id]) continue;
-    const sub = [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year].filter(Boolean).join(' · ');
-    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => { const n = films.get(l.film).looks.length - 1, on = x.paper ? `På ${x.paper}` : sub; return n ? `${on} + ${n} ${n > 1 ? 'andre' : 'anden'}` : on; } });
-    const f = films.get(l.film); f.looks.push({ id: l.id, name: l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, src: { lib: l.id }, ...presets[l.id] });
+    const sub = [KIND[l.kind], l.iso && `ISO ${l.iso}`, l.year, l.source && `Data fra ${l.source}`].filter(Boolean).join(' · ');
+    if (!films.has(l.film)) films.set(l.film, { key: l.film, title: l.film, kind: l.kind, maker: l.maker, looks: [], meta: sub, search: '', sub: x => { const n = films.get(l.film).looks.length - 1, on = x.paper ? `På ${x.paper}` : sub.replace(/ · Data fra .*/, ''); return n ? `${on} + ${n} ${n > 1 ? 'andre' : 'anden'}` : on; } });
+    const f = films.get(l.film); f.looks.push({ id: l.id, name: l.print ? `${l.film} på ${l.print}` : l.film, paper: l.print, group: `Film · ${KIND[l.kind]}`, source: l.source, src: { lib: l.id }, ...presets[l.id] });
     f.search = `${f.title} ${f.meta} ${f.looks.map(x => x.paper).join(' ')}`.toLowerCase();
   }
   for (const f of films.values()) f.at = Math.max(0, f.looks.findIndex(l => l.paper === 'Polymax Grade 2'));   // the normal grade
-  const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'Kodak Vision3 500T 5219'];
+  const first = ['Kodak Portra 400', 'Kodak Vision3 250D 5207', 'Kodachrome 64', 'Fuji Superia X-Tra 400', 'Kodak Tri-X 400', 'Fuji Velvia 50', 'Kodak Gold 200', 'Kodak Ektar 100', 'Fuji Pro 400H', 'CineStill 800T', 'Ilford HP5 Plus 400', 'Fuji Velvia 100', 'Kodachrome 25', 'Kodak Vision3 500T 5219'];
   const rank = f => { const i = first.indexOf(f.key); return i < 0 ? 99 : i; };
   library = [...films.values()].sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title, 'da', { numeric: true }));
   every = library.flatMap(f => f.looks.map((l, at) => ({ ...f, key: `alle:${l.id}`, single: true, at, search: `${f.title} ${f.meta} ${l.paper ?? ''}`.toLowerCase(), sub: x => x.paper ? `På ${x.paper}` : 'Selve filmen' })));

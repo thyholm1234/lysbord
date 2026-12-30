@@ -3,7 +3,7 @@
 
 Stops with an error if a crate has a licence that isn't on the list below, or no licence text can be found.
 """
-import json, os, re, subprocess, sys
+import json, re, subprocess, sys, textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,12 +51,16 @@ def main():
     if bad: sys.exit("\n".join(bad))
     line = "=" * 78
     head = (ROOT / "tools/licenser-top.txt").read_text().strip()
+    looks = json.loads((ROOT / "web/library/looks.json").read_text())
+    for s in ("Fotufilm", "spektrafilm"):
+        head = head.replace(f"@{s.upper()}@", textwrap.fill(", ".join(sorted({l["film"] for l in looks if l.get("source") == s})) + ".", 90))
     part = [head, f"{line}\nSpectral Film LUT 0.20.1\n{line}\n\n" + (ROOT / "LICENSE-SPECTRAL-FILM-LUT").read_text().strip(),
             f"{line}\nLightCraft: tabellen med kameraers farvematricer (rawtoaces-data)\nApache License 2.0\n{line}\n\n" + (ROOT / "LICENSE-LIGHTCRAFT-APACHE").read_text().strip()]
     rust = "Permission is hereby granted" + lc.split("Permission is hereby granted", 1)[1]
     part.append(f"{line}\nRusts standardbibliotek\n{line}\n\nCopyright (c) The Rust Project Contributors\n\n{rust}")
     part += [f"{line}\n" + "\n".join(sorted(set(n))) + f"\n{line}\n\n{x}" for x, n in sorted(groups.values(), key=lambda g: g[1][0])]
-    if len(sys.argv) < 2: part[1:1] = [f"{line}\nLysbord: koden\n{line}\n\n{own}", f"{line}\nLysbord: bibliotekets LUT'er og presets\n{line}\n\n" + (ROOT / "LICENSE-LIBRARY").read_text().strip()]
+    if len(sys.argv) < 2: part[1:1] = [f"{line}\nLysbord: koden\n{line}\n\n{own}", f"{line}\nLysbord: bibliotekets LUT'er og presets\n{line}\n\n" + (ROOT / "LICENSE-LIBRARY-EXCEPTION").read_text().strip() + "\n\n" + (ROOT / "LICENSE-LIBRARY").read_text().strip(),
+                 f"{line}\nLysbord: looks fra Fotufilms data\n{line}\n\n" + (ROOT / "LICENSE-LIBRARY-BY-SA").read_text().strip(), f"{line}\nLysbord: look fra spektrafilms data\n{line}\n\n" + (ROOT / "LICENSE-SPEKTRAFILM.txt").read_text().strip()]
     out.write_text("\n\n\n".join(part) + "\n")
     print(out, len(allp), "crates,", len(groups), "texts,", out.stat().st_size, "bytes")
 main()

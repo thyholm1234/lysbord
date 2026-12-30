@@ -14,9 +14,10 @@ fn main() {
         let file = cache.join(format!("{id}.json"));
         if let Ok(b) = std::fs::read(&file) { return (id, serde_json::from_slice(&b).unwrap()); }
         let cube = library::decode(&gunzip(&std::fs::read(dir.join(format!("luts/{id}.bin.gz"))).unwrap())).unwrap();
-        let o = fit::fit(&cube, 6, &[], &mut |_| {});
-        let s = o.p.settings();
-        let t = fit::typical_score(&cube, &s);
+        let run = |grid| { let o = fit::fit(&cube, grid, &[], &mut |_| {}); let s = o.p.settings(); let t = fit::typical_score(&cube, &s); (o, s, t) };
+        let (mut o, mut s, mut t) = run(6);
+        // a poor result can be a dead end: start over on other colours and keep the better one
+        if t.within2 < 90.0 { let b = run(7); if b.2.within2 > t.within2 { (o, s, t) = b; } }
         let mut v = serde_json::to_value(&s).unwrap();
         round(&mut v);
         let pick = |k: &str| v[k].clone();

@@ -3,8 +3,8 @@ export const fileName = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/\s+
 const slug = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'look';
 
 /** LightCraft's own preset file. With a camera, the presets also choose its neutral colour profile. */
-export function lcpreset(items, camera) {
-  return JSON.stringify({ format: 'lightcraft.preset', version: 1, presets: items.map(({ id, name, group, settings }) => ({
+export function lcpreset(items, camera, notice) {
+  return JSON.stringify({ format: 'lightcraft.preset', version: 1, notice: notice || undefined, presets: items.map(({ id, name, group, settings }) => ({
     id: `user.lysbord-${slug(id)}${camera ? '-' + slug(camera.model) : ''}`, name, group: camera ? `${group} · ${camera.name.replace(/ \(.*/, '')}` : group, favorite: false, builtin: false,
     settings: camera ? { ...settings, profile: { id: camera.profile, amount: 100 } } : settings })) });
 }

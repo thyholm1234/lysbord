@@ -1,22 +1,31 @@
 """Generates the film library from Spectral Film LUT (https://github.com/JanLohse/spectral_film_lut, MIT).
 
     pip install spectral_film_lut==0.20.1
-    python library/generate.py
+    git clone https://github.com/DhaliwalX/fotufilm-engine films/fotufilm-engine
+    git clone https://github.com/andreavolpato/spektrafilm films/spektrafilm
+    python library/generate.py films
+
+The two clones hold the data for the films in more_films.py. Only their JSON files are read, none of their code is run.
 
 A photo is already developed: its tones carry a display curve. Film wants scene light. So every grid colour is
 first taken back to scene light through the inverse of LightCraft's default tone curve (scene33.f32, written by
 `cargo run --example untone`), exposed so that middle grey stays middle grey, and then sent through negative and print.
 Writes web/library/luts/<id>.bin.gz (33³ × RGB, uint16 LE, red fastest, delta coded) and web/library/looks.json.
 """
-import gzip, json, pathlib, re
+import gzip, json, pathlib, re, sys
 import numpy as np
 from spectral_film_lut.core.utils import film_conversion
 from spectral_film_lut.data.film_loader import load_filmstocks
+from spectral_film_lut.film_spectral import FilmSpectral
+import more_films
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent / "web" / "library"
 N = 33
 films = load_filmstocks(lambda *a: None)
+source = {}
+for name, data in [*more_films.fotufilm(pathlib.Path(sys.argv[1]) / "fotufilm-engine"), *more_films.spektrafilm(pathlib.Path(sys.argv[1]) / "spektrafilm")]:
+    films[data.name] = FilmSpectral(data, gray_value=None); source[data.name] = name
 scene = np.fromfile(HERE / "scene33.f32", "<f4").reshape(N, N, N, 3).astype(np.float64)
 # linear Rec.2020 -> CIE XYZ (D65)
 M = np.array([[0.6369580483, 0.1446169036, 0.1688809752], [0.2627002120, 0.6779980715, 0.0593017165], [0, 0.0280726930, 1.0609850577]])
@@ -49,7 +58,7 @@ for name, f in films.items():
         pairs += [(name, p) for p in ["Kodak Polymax Fine-Art Paper Grade 0", "Kodak Polymax Fine-Art Paper Grade 2", "Kodak Polymax Fine-Art Paper Grade 4", "Kodak 2302"]]
     elif f.film_type == "positive":
         pairs.append((name, None))
-        if name in ("Kodachrome 64", "Fuji Velvia 50", "Fuji Provia 100F", "Kodak Ektachrome 100D"):
+        if name in ("Kodachrome 64", "Fuji Velvia 50", "Fuji Provia 100F", "Kodak Ektachrome 100D") or name in source:
             pairs += [(name, "Ilfochrome Micrographic M"), (name, "Kodak Ektachrome Radiance III Paper")]
     else:
         pairs += [(name, p) for p in ([PERIOD[name]] if name in PERIOD else []) + (CINE if f.medium.lower() == "cine" else PHOTO)]
@@ -70,6 +79,6 @@ for neg, pr in pairs:
     raw = raw[0::2] + raw[1::2]                                                # low bytes, then high bytes
     (OUT / "luts" / f"{ident}.bin.gz").write_bytes(gzip.compress(raw, 9, mtime=0))
     kind = "bw" if f.density_measure == "bw" else "slide" if f.film_type == "positive" else "cine" if f.medium.lower() == "cine" else "negative"
-    looks.append({"id": ident, "film": neg, "print": short(pr) if pr else None, "maker": (f.manufacturer or "Kodak").replace("Fujifilm", "Fuji"), "kind": kind, "year": f.year, "iso": f.iso, "ev": round(ev, 2)})
+    looks.append({"id": ident, "film": neg, "print": short(pr) if pr else None, "maker": (f.manufacturer or "Kodak").replace("Fujifilm", "Fuji"), "kind": kind, "year": f.year, "iso": f.iso, "ev": round(ev, 2)} | ({"source": source[neg]} if neg in source else {}))
 (OUT / "looks.json").write_text(json.dumps(looks, ensure_ascii=False, indent=0))
 print(len(looks), "looks", sum(p.stat().st_size for p in (OUT / "luts").iterdir()) / 1e6, "MB")

@@ -3,8 +3,9 @@ LICENSER
 Lysbord, copyright (C) 2026 thyholm1234.
 Koden: GNU AGPL version 3 eller senere, uden nogen garanti.
 Kildekode: https://github.com/thyholm1234/lysbord
-Bibliotekets LUT'er og presets: Creative Commons Navngivelse-IkkeKommerciel-DelPåSammeVilkår 4.0,
+LUT'er og presets, der ikke er nævnt herunder: Creative Commons Navngivelse-IkkeKommerciel-DelPåSammeVilkår 4.0,
 https://creativecommons.org/licenses/by-nc-sa/4.0/
+med ekstra tilladelse til brug på fotos og video, også i betalt arbejde.
 
 Appen bruger materiale fra andre. Her står, hvem der har lavet det, og hvilke vilkår der gælder.
 
@@ -14,6 +15,12 @@ Creative Commons Navngivelse 2.0, https://creativecommons.org/licenses/by/2.0/
 Hentet fra scikit-learns eksempelbilleder og gemt som WebP. Film-looks lægges oven på i appen.
 
 Filmsimulering: Spectral Film LUT af Jan Lohse, MIT.
+LUT'er og presets, der er regnet om fra Fotufilms filmdata: https://fotufilm.com,
+https://github.com/DhaliwalX/fotufilm-engine, copyright 2026 MUAStudio Inc., CC BY-SA 4.0,
+https://creativecommons.org/licenses/by-sa/4.0/
+@FOTUFILM@
+LUT og preset, der er regnet om fra spektrafilm af Andrea Volpato: @SPEKTRAFILM@
+https://github.com/andreavolpato/spektrafilm, CC BY-SA 4.0. Ændret af Lysbord.
 Farvemotor: LightCraft og craft-libs, MIT eller Apache-2.0. Her bruges MIT.
 Kameraprofiler: RawTherapee. Hver fil er selv mærket "public domain" eller "RawTherapee CC0".
 Kameramatricer: afledt af rawtoaces-data (Academy Software Foundation), Apache-2.0, og af
