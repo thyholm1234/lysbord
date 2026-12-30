@@ -16,18 +16,6 @@ export class Lut {
         wasm.__wbg_lut_free(ptr, 0);
     }
     /**
-     * The same LUT with the corrections built in (`adjust::Adjust` as JSON).
-     * @param {string} a
-     */
-    adjust(a) {
-        const ptr0 = passStringToWasm0(a, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.lut_adjust(this.__wbg_ptr, ptr0, len0);
-        if (ret[1]) {
-            throw takeFromExternrefTable0(ret[0]);
-        }
-    }
-    /**
      * @param {number} n
      * @returns {Uint16Array}
      */

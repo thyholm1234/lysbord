@@ -26,7 +26,7 @@ addEventListener('message', async ({ data: m }) => {
   let lut;
   try {
     await ready;
-    if (m.src) { lut = await open(m.src); if (m.src.cineon) lut.cineon(); if (m.src.skin) lut.keep_skin(); if (m.src.adjust) lut.adjust(JSON.stringify(m.src.adjust)); }
+    if (m.src) { lut = await open(m.src); if (m.src.cineon) lut.cineon(); if (m.src.skin) lut.keep_skin(); }
     const result = jobs[m.job](m, lut);
     postMessage({ id: m.id, result }, result?.buffer ? [result.buffer] : []);
   } catch (e) { postMessage({ id: m.id, error: String(e?.message ?? e) }); }
